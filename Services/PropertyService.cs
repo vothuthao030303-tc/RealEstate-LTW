@@ -1,0 +1,95 @@
+using Microsoft.EntityFrameworkCore;
+using RealEstate.Models;
+using RealEstate.Repositories.Interfaces;
+using RealEstate.Services.Interfaces;
+using RealEstate.ViewModels;
+
+namespace RealEstate.Services
+{
+    public class PropertyService : IPropertyService
+    {
+        private readonly IPropertyRepository _repository;
+        private readonly ICategoryService _categoryService;
+
+        public PropertyService(IPropertyRepository repository,
+            ICategoryService categoryService)
+        {
+            _repository = repository;
+            _categoryService = categoryService;
+        }
+
+        public async Task<PropertyListViewModel> GetListAsync(PropertyFilterViewModel filter)
+        {
+            var query = _repository.GetAvailableProperties();
+            // Tìm kiếm theo tên, địa chỉ
+            if (!string.IsNullOrWhiteSpace(filter.Keyword))
+            {
+                string keyword = filter.Keyword.Trim();
+                query = query.Where(p => p.Name.Contains(keyword) ||
+                                    p.Address.Contains(keyword) ||
+                                    p.Province.Contains(keyword));
+            }
+            // Lọc theo danh mục
+            if (filter.CategoryId.HasValue)
+                query = query.Where(p => p.CategoryId == filter.CategoryId.Value);
+            // Lọc theo tỉnh, thành phố
+            if (!string.IsNullOrWhiteSpace(filter.Province))
+                query = query.Where(p => p.Province == filter.Province);
+            // Lọc theo khoảng giá
+            if (filter.MinPrice.HasValue)
+                query = query.Where(p => p.Price >= filter.MinPrice.Value);
+            if (filter.MaxPrice.HasValue)
+                query = query.Where(p => p.Price <= filter.MaxPrice.Value);
+            // Lọc theo diện tích
+            if (filter.MinArea.HasValue)
+                query = query.Where(p => p.Area >= filter.MinArea.Value);
+            if (filter.MaxArea.HasValue)
+                query = query.Where(p => p.Area <= filter.MaxArea.Value);
+            // Sắp xếp
+            query = filter.SortBy switch
+            {
+                "price-asc" => query.OrderBy(p => p.Price).ThenBy(p => p.Id),
+                "price-desc" => query.OrderByDescending(p => p.Price).ThenBy(p => p.Id),
+                "area-asc" => query.OrderBy(p => p.Area).ThenBy(p => p.Id),
+                "area-desc" => query.OrderByDescending(p => p.Area).ThenBy(p => p.Id),
+                _ => query.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id)
+            };
+            // Phân trang
+            int pageSize = 9;
+            int totalItems = await query.CountAsync();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+            int currentPage = Math.Clamp(filter.Page, 1, Math.Max(1, totalPages));
+            var properties = await query
+                .Skip((currentPage - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+            var categories = await _categoryService.GetActiveCategoriesAsync();
+            filter.Page = currentPage;
+            return new PropertyListViewModel
+            {
+                Properties = properties,
+                Categories = categories,
+                Filter = filter,
+                CurrentPage = currentPage,
+                TotalPages = totalPages,
+                TotalItems = totalItems,
+                PageSize = pageSize
+            };
+        }
+
+        public async Task<Property?> GetDetailAsync(int id)
+        {
+            return await _repository.GetDetailAsync(id);
+        }
+
+        public async Task<List<Property>> GetFeaturedAsync(int count)
+        {
+            return await _repository.GetFeaturedAsync(count);
+        }
+
+        public async Task<List<Property>> GetRelatedAsync(int id, int categoryId, int count)
+        {
+            return await _repository.GetRelatedAsync(id, categoryId, count);
+        }
+    }
+}

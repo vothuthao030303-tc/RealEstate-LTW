@@ -1,0 +1,63 @@
+<div class="top_nav">
+    <div class="container top_nav_container">
+        <p class="top_nav_p">HomeViet - Kiến tạo không gian, nâng tầm cuộc sống</p>
+    </div>
+</div>
+
+<header class="site-header">
+    <nav class="nav">
+        <div class="container nav_container">
+            <a asp-area="" asp-controller="Home" asp-action="Index" class="nav_logo" aria-label="Trang chủ HomeViet">
+                <span class="brand-logo">
+                    <img src="~/images/logo.png" alt="Bất động sản Home Việt Nam" asp-append-version="true" />
+                </span>
+            </a>
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+            <ul class="nav_list" id="mainMenu">
+                <li class="nav_item">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="nav_link">Trang chủ</a>
+                </li>
+                <li class="nav_item has-dropdown">
+                    <div class="dropdown-heading">
+                        <a asp-area="" asp-controller="Property" asp-action="Index" class="nav_link">Bất động sản</a>
+                        <button type="button" class="dropdown-toggle" aria-label="Mở danh mục" aria-expanded="false"></button>
+                    </div>
+                    <div class="nav_dropdown">
+                        @await Component.InvokeAsync("CategoryMenu")
+                    </div>
+                </li>
+                <li class="nav_item">
+                    <a asp-area="" asp-controller="Property" asp-action="Index" asp-route-SortBy="price-asc" class="nav_link">Giá tốt</a>
+                </li>
+                <li class="nav_item">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="about" class="nav_link">Giới thiệu</a>
+                </li>
+                <li class="nav_item">
+                    <a href="#contact" class="nav_link">Liên hệ</a>
+                </li>
+            </ul>
+
+            <div class="nav_items">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="account-name">@User.Identity.Name</span>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="nav-register">Quản trị</a>
+                    }
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="nav-account">Đăng xuất</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-area="" asp-controller="Account" asp-action="Login" class="nav-account">Đăng nhập</a>
+                    <a asp-area="" asp-controller="Account" asp-action="Register" class="nav-register">Đăng ký</a>
+                }
+                <a asp-area="" asp-controller="Cart" asp-action="Index" class="nav-cart" aria-label="Giỏ hàng">
+                    <img src="~/client/exclusive/image/cart.png" alt="Giỏ hàng" />
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>

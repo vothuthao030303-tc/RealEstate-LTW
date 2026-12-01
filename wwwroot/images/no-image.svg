@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+    <rect width="640" height="400" fill="#F4F7F8"/>
+    <path d="M220 190 L320 110 L420 190 V290 H220 Z" fill="#B5D5D8"/>
+    <rect x="295" y="220" width="50" height="70" fill="#0B747B"/>
+    <text x="320" y="340" text-anchor="middle" font-family="Arial" font-size="25" fill="#08374E">HomeViet</text>
+</svg>

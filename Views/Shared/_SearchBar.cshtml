@@ -1,0 +1,5 @@
+<form asp-area="" asp-controller="Property" asp-action="Index" method="get" class="property-search">
+    <input type="search" name="Keyword" value="@Context.Request.Query["Keyword"]"
+        placeholder="Nhập tên, địa chỉ bất động sản..." aria-label="Tìm kiếm bất động sản" />
+    <button type="submit">Tìm kiếm</button>
+</form>

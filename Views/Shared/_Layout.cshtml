@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HomeViet</title>
+    <link rel="icon" type="image/png" href="~/images/favicon.png" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/client/exclusive/css/styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/homeviet.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+    <partial name="~/Views/Shared/_Header.cshtml" />
+
+    <main class="site-main">
+        <div class="container">
+            <partial name="~/Views/Shared/_StatusMessage.cshtml" />
+        </div>
+        @RenderBody()
+    </main>
+
+    <div id="pageLoading" class="page-loading" role="status" hidden>
+        <div class="loading-spinner"></div>
+        <p>Đang tải dữ liệu...</p>
+    </div>
+
+    <partial name="~/Views/Shared/_Footer.cshtml" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/homeviet.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+@model IEnumerable<RealEstate.Models.Category>
+
+<ul class="category-menu">
+    @foreach (var item in Model)
+    {
+        <li>
+            <a asp-area="" asp-controller="Property" asp-action="Index" asp-route-CategoryId="@item.Id">@item.Name</a>
+        </li>
+    }
+</ul>

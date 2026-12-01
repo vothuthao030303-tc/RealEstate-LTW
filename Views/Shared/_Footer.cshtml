@@ -1,0 +1,59 @@
+<footer class="footer" id="contact">
+    <div class="container footer_container">
+        <div class="footer_item">
+            <div class="footer-brand">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.png" alt="HomeViet" class="footer-logo" asp-append-version="true" />
+                </a>
+                <p class="footer-slogan">Kiến tạo không gian, nâng tầm cuộc sống.</p>
+                <p>HomeViet - Website quản lý mua bán bất động sản, giúp khách hàng tìm kiếm không gian sống phù hợp với
+                    nhu cầu và ngân sách.</p>
+            </div>
+        </div>
+        <div class="footer_item">
+            <h3 class="footer_item_title">Khám phá</h3>
+            <ul class="footer_list">
+                <li>
+                    <a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Property" asp-action="Index">Bất động sản</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="about">Giới thiệu</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer_item">
+            <h3 class="footer_item_title">Tài khoản</h3>
+            <ul class="footer_list">
+                <li>
+                    <a asp-area="" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                </li>
+                <li>
+                    <a asp-area="" asp-controller="Cart" asp-action="Index">Giỏ hàng</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer_item">
+            <h3 class="footer_item_title">Thông tin dự án</h3>
+            <ul class="footer_list">
+                <li>Đề tài 33</li>
+                <li>Website quản lý mua bán bất động sản</li>
+                <li>Học phần: Lập trình Web</li>
+                <li>Sinh viên: Võ Thu Thảo</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer_bottom">
+        <div class="container">
+            <p>&copy; @DateTime.Now.Year HomeViet - Bất động sản Home Việt Nam.</p>
+        </div>
+    </div>
+</footer>

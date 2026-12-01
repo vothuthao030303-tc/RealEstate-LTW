@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="home-hero">
+    <div class="container home-hero-container">
+        <aside class="home-categories">
+            <h3>Danh mục bất động sản</h3>
+            @await Component.InvokeAsync("CategoryMenu")
+
+        </aside>
+        <div class="hero-banner">
+            <div class="hero-content">
+                <span class="hero-label">HOMEVIET REAL ESTATE</span>
+                <h1>Kiến tạo không gian, nâng tầm cuộc sống</h1>
+                <p>Khám phá những bất động sản phù hợp với nhu cầu, phong cách sống và ngân sách của bạn.</p>
+                <a asp-controller="Property" asp-action="Index" class="hero-button">Khám phá ngay →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-search">
+    <div class="container">
+        <h2>Bạn đang tìm bất động sản nào?</h2>
+        <p>Tìm kiếm không gian sống phù hợp cùng HomeViet.</p>
+        <partial name="~/Views/Shared/_SearchBar.cshtml" />
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="container">
+        <div class="section_category">
+            <span class="section_category_p">KHÁM PHÁ HOMEVIET</span>
+        </div>
+        @await Component.InvokeAsync("FeaturedProperties", new { count = 8 })
+        <div class="view-all">
+            <a asp-controller="Property" asp-action="Index" class="hero-button">Xem tất cả bất động sản</a>
+        </div>
+    </div>
+</section>
+
+<section class="home-section about-section" id="about">
+    <div class="container">
+        <h2>Tại sao lựa chọn HomeViet?</h2>
+        <div class="benefit-grid">
+            <div class="benefit-item">
+                <span class="benefit-icon">⌂</span>
+                <h3>Đa dạng bất động sản</h3>
+                <p>Nhiều loại hình bất động sản phù hợp với nhu cầu của khách hàng.</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">⌕</span>
+                <h3>Tìm kiếm thuận tiện</h3>
+                <p>Dễ dàng tìm kiếm và lọc theo danh mục, mức giá, diện tích.</p>
+            </div>
+            <div class="benefit-item">
+                <span class="benefit-icon">✓</span>
+                <h3>Thông tin rõ ràng</h3>
+                <p>Hiển thị đầy đủ giá bán và thông tin chi tiết bất động sản.</p>
+            </div>
+        </div>
+    </div>
+</section>

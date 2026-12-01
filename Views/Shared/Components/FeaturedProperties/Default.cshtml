@@ -1,0 +1,21 @@
+@model IEnumerable<RealEstate.Models.Property>
+
+<section class="featured-properties">
+    <h2>Bất động sản nổi bật</h2>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <h3>Chưa có bất động sản nổi bật</h3>
+            <p>Vui lòng quay lại sau để xem các bất động sản mới.</p>
+        </div>
+    }
+    else
+    {
+        <div class="property-grid">
+            @foreach (var item in Model)
+            {
+                <partial name="~/Views/Shared/_PropertyCard.cshtml" model="item" />
+            }
+        </div>
+    }
+</section>

@@ -1,0 +1,20 @@
+﻿@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+}
+
+<section class="home-section">
+    <div class="container">
+        <div class="empty-state">
+            <h2>Đã xảy ra lỗi</h2>
+            <p>HomeViet chưa thể xử lý yêu cầu của bạn.</p>
+            <p>Vui lòng thử lại sau.</p>
+            @if (Model.ShowRequestId)
+            {
+                <p>Mã yêu cầu: @Model.RequestId</p>
+            }
+            <a asp-controller="Home" asp-action="Index" class="hero-button">Quay về trang chủ</a>
+        </div>
+    </div>
+</section>

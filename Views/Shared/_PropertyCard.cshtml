@@ -1,0 +1,28 @@
+@model RealEstate.Models.Property
+
+<article class="property-card">
+    <div class="property-image">
+        <img src="@Url.Content(Model.Thumbnail ?? "~/images/no-image.svg")" alt="@Model.Name" loading="lazy"
+             onerror="this.onerror=null;this.src='@Url.Content("~/images/no-image.svg")';" />
+        @if (Model.IsFeatured)
+        {
+            <span class="featured-label">Nổi bật</span>
+        }
+    </div>
+
+    <div class="property-content">
+        <span class="property-category">@Model.Category.Name</span>
+        <h3>@Model.Name</h3>
+        <p class="property-address">@Model.Address</p>
+        <div class="property-info">
+            <span>@Model.Area.ToString("N0") m²</span>
+            <span>@Model.Bedrooms phòng ngủ</span>
+        </div>
+        <div class="property-price">
+            @Model.Price.ToString("N0") đ
+        </div>
+        <a asp-area="" asp-controller="Property" asp-action="Detail" asp-route-id="@Model.Id" class="property-button">
+            Xem chi tiết
+        </a>
+    </div>
+</article>
