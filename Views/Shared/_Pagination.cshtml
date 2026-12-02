@@ -1,0 +1,11 @@
+@model PropertyListViewModel
+@{ var f = Model.Filter; }
+@if (Model.TotalPages > 1)
+{
+    <nav class="hv-pages" aria-label="Phân trang">
+        @foreach (var i in Enumerable.Range(Math.Max(1, Model.CurrentPage - 2), Math.Min(Model.TotalPages, Model.CurrentPage + 2) - Math.Max(1, Model.CurrentPage - 2) + 1).Prepend(1).Append(Model.TotalPages).Distinct())
+        {
+            <a asp-action="Index" asp-route-Page="@i" asp-route-Keyword="@f.Keyword" asp-route-CategoryId="@f.CategoryId" asp-route-Province="@f.Province" asp-route-MinPrice="@f.MinPrice" asp-route-MaxPrice="@f.MaxPrice" asp-route-MinArea="@f.MinArea" asp-route-MaxArea="@f.MaxArea" asp-route-SortBy="@f.SortBy" class="@(i == Model.CurrentPage ? "active" : "")" aria-current="@(i == Model.CurrentPage ? "page" : null)">@i</a>
+        }
+    </nav>
+}

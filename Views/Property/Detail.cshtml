@@ -1,0 +1,5 @@
+@model Property
+@{ ViewData["Title"] = Model.Name; }
+<div class="container py-4"><a asp-action="Index">← Danh sách bất động sản</a><h1>@Model.Name</h1>
+<img src="@Url.Content(Model.Thumbnail ?? "~/images/no-image.svg")" alt="@Model.Name" style="max-height:420px;object-fit:contain" />
+<p>@Model.Price.ToString("N0") đ · @Model.Area m²</p><p>@Model.Address · @Model.Province</p><p>@Model.Description</p></div>

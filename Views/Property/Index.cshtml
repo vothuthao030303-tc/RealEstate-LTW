@@ -1,101 +1,32 @@
-@model RealEstate.ViewModels.PropertyListViewModel
-
-@{
-    ViewData["Title"] = "Danh sách bất động sản";
-}
-
-<h2>Danh sách bất động sản</h2>
-<form asp-controller="Property" asp-action="Index" method="get" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <label>Tìm kiếm</label>
-        <input name="Keyword" value="@Model.Filter.Keyword" class="form-control" placeholder="Nhập tên bất động sản" />
-    </div>
-
-    <div class="col-md-4">
-        <label>Danh mục</label>
-        <select name="CategoryId" class="form-select">
-            <option value="">Tất cả danh mục</option>
-            @foreach (var c in Model.Categories)
+@model PropertyListViewModel
+@{ ViewData["Title"] = "Danh sách bất động sản"; }
+@section Styles { <link rel="stylesheet" href="~/css/property-list.css" asp-append-version="true" /> }
+<div class="container hv-listing">
+    <h1>Khám phá bất động sản</h1>
+    <p>Tìm kiếm không gian sống phù hợp với bạn</p>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="hv-list-layout">
+        <aside><partial name="_PropertyFilter" model="Model" /></aside>
+        <section aria-label="Kết quả tìm kiếm">
+            <h2>@Model.TotalItems bất động sản</h2>
+            @if (Model.Properties.Count == 0)
             {
-                <option value="@c.Id" selected="@(Model.Filter.CategoryId == c.Id)">@c.Name</option>
+                <div class="hv-empty"><h3>Không tìm thấy bất động sản phù hợp.</h3><a asp-action="Index">Xóa bộ lọc</a></div>
             }
-        </select>
-    </div>
-
-    <div class="col-md-4">
-        <label>Sắp xếp</label>
-        <select name="SortBy" class="form-select">
-            <option value="">Mới nhất</option>
-            <option value="price-asc" selected="@(Model.Filter.SortBy == "price-asc")">Giá tăng dần</option>
-            <option value="price-desc" selected="@(Model.Filter.SortBy == "price-desc")">Giá giảm dần</option>
-        </select>
-    </div>
-
-    <div class="col-md-4">
-        <label>Giá từ (VNĐ)</label>
-        <input type="number" name="MinPrice" min="0" value="@Model.Filter.MinPrice" class="form-control" />
-    </div>
-
-    <div class="col-md-4">
-        <label>Giá đến (VNĐ)</label>
-        <input type="number" name="MaxPrice" min="0" value="@Model.Filter.MaxPrice" class="form-control" />
-    </div>
-
-    <div class="col-md-4 d-flex align-items-end gap-2">
-        <button class="btn btn-primary">Tìm kiếm</button>
-        <a asp-action="Index" class="btn btn-secondary">Đặt lại</a>
-    </div>
-</form>
-
-<p>Tìm thấy @Model.TotalItems bất động sản.</p>
-
-@if (Model.Properties.Count == 0)
-{
-    <div class="alert alert-info">Không tìm thấy bất động sản phù hợp.</div>
-}
-else
-{
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover">
-            <thead class="table-dark">
-                <tr>
-                    <th>Mã</th>
-                    <th>Tên bất động sản</th>
-                    <th>Danh mục</th>
-                    <th>Giá bán</th>
-                    <th>Diện tích</th>
-                    <th>Khu vực</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var p in Model.Properties)
-                {
-                    <tr>
-                        <td>@p.Id</td>
-                        <td>@p.Name</td>
-                        <td>@p.Category.Name</td>
-                        <td>@p.Price.ToString("N0") đ</td>
-                        <td>@p.Area m²</td>
-                        <td>@p.Province</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-
-    <nav>
-        <ul class="pagination">
-            @for (int i = 1; i <= Model.TotalPages; i++)
+            else
             {
-                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
-                    <a class="page-link" asp-action="Index" asp-route-Page="@i" asp-route-Keyword="@Model.Filter.Keyword"
-                       asp-route-CategoryId="@Model.Filter.CategoryId" asp-route-Province="@Model.Filter.Province"
-                       asp-route-MinPrice="@Model.Filter.MinPrice" asp-route-MaxPrice="@Model.Filter.MaxPrice"
-                       asp-route-MinArea="@Model.Filter.MinArea" asp-route-MaxArea="@Model.Filter.MaxArea" asp-route-SortBy="@Model.Filter.SortBy">
-                        @i
-                    </a>
-                </li>
+                <div class="hv-property-grid">
+                    @foreach (var p in Model.Properties) { <partial name="_PropertyCard" model="p" /> }
+                </div>
+                <partial name="_Pagination" model="Model" />
             }
-        </ul>
-    </nav>
-}
+        </section>
+    </div>
+    @if (Model.Recommendations.Count > 0)
+    {
+        <section class="hv-recommendations"><h2>Có thể bạn sẽ thích</h2><div class="hv-property-grid">
+            @foreach (var p in Model.Recommendations) { <partial name="_PropertyCard" model="p" /> }
+        </div></section>
+    }
+</div>
+@section Scripts { <script src="~/js/property-filter.js" asp-append-version="true"></script> }

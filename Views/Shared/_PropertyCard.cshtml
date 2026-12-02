@@ -11,9 +11,9 @@
     </div>
 
     <div class="property-content">
-        <span class="property-category">@Model.Category.Name</span>
+        <span class="property-category">Đang bán · @Model.Category.Name</span>
         <h3>@Model.Name</h3>
-        <p class="property-address">@Model.Address</p>
+        <p class="property-address">@Model.Address · @Model.Province</p>
         <div class="property-info">
             <span>@Model.Area.ToString("N0") m²</span>
             <span>@Model.Bedrooms phòng ngủ</span>
