@@ -1,0 +1,66 @@
+name: HomeViet CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homeviet-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore RealEstate.csproj
+
+      - name: Build
+        run: dotnet build RealEstate.csproj -c Release --no-restore
+
+      - name: Publish
+        run: dotnet publish RealEstate.csproj -c Release --no-build --self-contained false -o ./publish
+
+      - name: Configure database
+        shell: pwsh
+        env:
+          DB_CONNECTION_STRING: "${{ secrets.DB_CONNECTION_STRING }}"
+        run: |
+          if (-not $env:DB_CONNECTION_STRING) {
+            exit 1
+          }
+
+          $config = @{
+            ConnectionStrings = @{
+              DefaultConnection = $env:DB_CONNECTION_STRING
+            }
+          }
+
+          $config | ConvertTo-Json -Depth 5 | Set-Content ./publish/appsettings.Production.json -Encoding utf8
+
+          Remove-Item ./publish/appsettings.Development.json -ErrorAction SilentlyContinue
+
+      - name: Deploy to Somee
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: "${{ secrets.FTP_SERVER }}"
+          username: "${{ secrets.FTP_USERNAME }}"
+          password: "${{ secrets.FTP_PASSWORD }}"
+          server-dir: "${{ secrets.FTP_SERVER_DIR }}"
+          protocol: ftps
+          port: 21
+          local-dir: ./publish/
