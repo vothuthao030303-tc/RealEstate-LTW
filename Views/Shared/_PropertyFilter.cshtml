@@ -1,23 +1,104 @@
 @model PropertyListViewModel
 @using System.Globalization
-@{ var f = Model.Filter; var ceiling = Math.Max(1m, Math.Max(Model.PriceCeiling, f.MaxPrice ?? 0m)); }
-<form asp-area="" asp-controller="Property" asp-action="Index" method="get" class="hv-filter property-search">
-    <h2>Bộ lọc tìm kiếm</h2>
-    <label for="Keyword">Từ khóa</label><input id="Keyword" name="Keyword" maxlength="200" value="@f.Keyword" placeholder="Tên, địa chỉ..." />
-    <label for="CategoryId">Loại bất động sản</label><select id="CategoryId" name="CategoryId"><option value="">Tất cả</option>
-        @foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(f.CategoryId == c.Id)">@c.Name</option> }
-    </select>
-    <label for="Province">Tỉnh / Thành phố</label><select id="Province" name="Province"><option value="">Tất cả</option>
-        @foreach (var p in Model.Provinces) { <option value="@p" selected="@(f.Province == p)">@p</option> }
-    </select>
-    <label for="MinPrice">Giá từ (VNĐ)</label><input type="number" id="MinPrice" name="MinPrice" min="0" step="any" value="@(f.MinPrice?.ToString(CultureInfo.InvariantCulture))" />
-    <label for="priceLow">Kéo giá tối thiểu</label><input type="range" id="priceLow" min="0" max="@ceiling.ToString(CultureInfo.InvariantCulture)" step="any" value="@((f.MinPrice ?? 0).ToString(CultureInfo.InvariantCulture))" />
-    <label for="MaxPrice">Giá đến (VNĐ)</label><input type="number" id="MaxPrice" name="MaxPrice" min="0" step="any" value="@(f.MaxPrice?.ToString(CultureInfo.InvariantCulture))" />
-    <label for="priceHigh">Kéo giá tối đa</label><input type="range" id="priceHigh" min="0" max="@ceiling.ToString(CultureInfo.InvariantCulture)" step="any" value="@((f.MaxPrice ?? ceiling).ToString(CultureInfo.InvariantCulture))" />
-    <label for="MinArea">Diện tích từ (m²)</label><input type="number" id="MinArea" name="MinArea" min="0" step="any" value="@(f.MinArea?.ToString(CultureInfo.InvariantCulture))" />
-    <label for="MaxArea">Diện tích đến (m²)</label><input type="number" id="MaxArea" name="MaxArea" min="0" step="any" value="@(f.MaxArea?.ToString(CultureInfo.InvariantCulture))" />
-    <label for="SortBy">Sắp xếp</label><select id="SortBy" name="SortBy">
-        <option value="">Mới nhất</option><option value="price-asc" selected="@(f.SortBy == "price-asc")">Giá tăng dần</option><option value="price-desc" selected="@(f.SortBy == "price-desc")">Giá giảm dần</option><option value="area-asc" selected="@(f.SortBy == "area-asc")">Diện tích tăng dần</option><option value="area-desc" selected="@(f.SortBy == "area-desc")">Diện tích giảm dần</option>
-    </select>
-    <button type="submit">Áp dụng bộ lọc</button><a asp-action="Index">Xóa bộ lọc</a>
-</form>
+
+@{
+    var f = Model.Filter;
+    var priceStep = 50000000m;
+    var ceiling = Math.Max(Model.PriceCeiling, Math.Max(f.MinPrice ?? 0m, f.MaxPrice ?? 0m));
+    ceiling = Math.Max(priceStep, Math.Ceiling(ceiling / priceStep) * priceStep);
+}
+
+<div class="hv-filter-wrapper">
+    <button type="button" class="hv-filter-toggle" id="filterToggle" aria-controls="propertyFilter"
+            aria-expanded="false">
+        <svg class="hv-filter-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+            <circle cx="8" cy="6" r="2" fill="currentColor" />
+            <circle cx="16" cy="12" r="2" fill="currentColor" />
+            <circle cx="10" cy="18" r="2" fill="currentColor" />
+        </svg>
+        <span id="filterToggleText">Bộ lọc tìm kiếm</span>
+        <svg class="hv-filter-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+        </svg>
+    </button>
+
+    <form asp-area="" asp-controller="Property" asp-action="Index" method="get" id="propertyFilter"
+          class="hv-filter property-search">
+        <h2>Bộ lọc tìm kiếm</h2>
+        <label for="Keyword">Từ khóa</label>
+        <input id="Keyword" name="Keyword" maxlength="200" value="@f.Keyword" placeholder="Tên, địa chỉ..." />
+
+        <label for="CategoryId">Loại bất động sản</label>
+        <select id="CategoryId" name="CategoryId">
+            <option value="">Tất cả</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id" selected="@(f.CategoryId == c.Id)">@c.Name</option>
+            }
+        </select>
+
+        <label for="Province">Tỉnh / Thành phố</label>
+        <select id="Province" name="Province">
+            <option value="">Tất cả</option>
+            @foreach (var p in Model.Provinces)
+            {
+                <option value="@p" selected="@(f.Province == p)">@p</option>
+            }
+        </select>
+
+        <label for="minPriceDisplay">Giá từ (VNĐ)</label>
+        <div class="hv-price-input">
+            <input type="text" id="minPriceDisplay" inputmode="numeric" placeholder="Không giới hạn" />
+            <span>đ</span>
+        </div>
+        <input type="hidden" id="MinPrice" name="MinPrice"
+               value="@(f.MinPrice?.ToString(CultureInfo.InvariantCulture))" />
+        <span id="minPriceText" class="hv-price-text"></span>
+
+        <label for="priceLow">Kéo giá tối thiểu</label>
+        <input type="range" id="priceLow" min="0" max="@ceiling.ToString(CultureInfo.InvariantCulture)"
+               step="@priceStep.ToString(CultureInfo.InvariantCulture)"
+               value="@((f.MinPrice ?? 0).ToString(CultureInfo.InvariantCulture))" />
+
+        <label for="maxPriceDisplay">Giá đến (VNĐ)</label>
+        <div class="hv-price-input">
+            <input type="text" id="maxPriceDisplay" inputmode="numeric" placeholder="Không giới hạn" />
+            <span>đ</span>
+        </div>
+        <input type="hidden" id="MaxPrice" name="MaxPrice"
+               value="@(f.MaxPrice?.ToString(CultureInfo.InvariantCulture))" />
+        <span id="maxPriceText" class="hv-price-text"></span>
+
+        <label for="priceHigh">Kéo giá tối đa</label>
+        <input type="range" id="priceHigh" min="0" max="@ceiling.ToString(CultureInfo.InvariantCulture)"
+               step="@priceStep.ToString(CultureInfo.InvariantCulture)"
+               value="@((f.MaxPrice ?? ceiling).ToString(CultureInfo.InvariantCulture))" />
+        <div class="hv-price-limit">
+            <span>0 đ</span>
+            <span id="priceCeilingText"></span>
+        </div>
+
+        <label for="MinArea">Diện tích từ (m²)</label>
+        <input type="number" id="MinArea" name="MinArea" min="0" step="any"
+               value="@(f.MinArea?.ToString(CultureInfo.InvariantCulture))" />
+
+        <label for="MaxArea">Diện tích đến (m²)</label>
+        <input type="number" id="MaxArea" name="MaxArea" min="0" step="any"
+               value="@(f.MaxArea?.ToString(CultureInfo.InvariantCulture))" />
+
+        <label for="SortBy">Sắp xếp</label>
+        <select id="SortBy" name="SortBy">
+            <option value="">Mới nhất</option>
+            <option value="price-asc" selected="@(f.SortBy == "price-asc")">Giá tăng dần</option>
+            <option value="price-desc" selected="@(f.SortBy == "price-desc")">Giá giảm dần</option>
+            <option value="area-asc" selected="@(f.SortBy == "area-asc")">Diện tích tăng dần</option>
+            <option value="area-desc" selected="@(f.SortBy == "area-desc")">Diện tích giảm dần</option>
+        </select>
+
+        <button type="submit">Áp dụng bộ lọc</button>
+        <a asp-action="Index">Xóa bộ lọc</a>
+    </form>
+</div>

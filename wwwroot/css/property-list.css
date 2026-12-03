@@ -1,1 +1,445 @@
- .hv-listing{padding-block:32px}.hv-listing h1,.hv-listing h2{color:var(--primary)}.hv-listing h1{font-size:3rem}.hv-listing h2{font-size:2rem;margin-bottom:16px}.hv-list-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}.hv-filter{display:grid;gap:8px;padding:20px;background:white;border:1px solid var(--border);border-radius:var(--radius)}.hv-filter input:not([type=range]),.hv-filter select{width:100%;min-width:0;padding:9px;border:1px solid var(--border);border-radius:6px;background:white}.hv-filter input[type=range]{width:100%;accent-color:var(--secondary)}.hv-filter button,.hv-listing .property-button{background:var(--secondary);color:white;border:0;border-radius:6px;padding:10px;text-align:center;display:block}.hv-filter a{text-align:center}.hv-property-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hv-listing .property-card{min-width:0;overflow:hidden;background:white;border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column}.hv-listing .property-image{position:relative;aspect-ratio:16/10;overflow:hidden}.hv-listing .property-image img{width:100%;height:100%;object-fit:cover}.hv-listing .featured-label{position:absolute;top:10px;left:10px;background:var(--secondary);color:white;padding:4px 8px;border-radius:4px}.hv-listing .property-content{padding:14px;display:flex;flex-direction:column;flex:1;overflow-wrap:anywhere}.hv-listing .property-content h3{font-size:1.7rem}.hv-listing .property-info{display:flex;gap:8px;flex-wrap:wrap}.hv-listing .property-price{color:var(--secondary);font-weight:700;margin:10px 0}.hv-listing .property-button{margin-top:auto}.hv-pages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0}.hv-pages a{padding:8px 14px;background:white;border:1px solid var(--border);border-radius:6px}.hv-pages a.active{background:var(--secondary);color:white}.hv-empty{padding:32px;background:white;border-radius:var(--radius)}.hv-recommendations{margin-top:32px}.hv-recommendations .hv-property-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.hv-property-grid,.hv-recommendations .hv-property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:767px){.hv-list-layout{grid-template-columns:1fr}.hv-property-grid,.hv-recommendations .hv-property-grid{grid-template-columns:1fr}.hv-listing h1{font-size:2.4rem}}
+/* Trang danh sách */
+.hv-listing {
+    padding-block: 32px;
+}
+
+.hv-listing h1,
+.hv-listing h2 {
+    color: var(--primary);
+}
+
+.hv-listing h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hv-listing h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.hv-list-heading {
+    margin-bottom: 24px;
+}
+
+.hv-list-heading p {
+    font-size: 1.5rem;
+    margin-top: 6px;
+}
+
+.hv-list-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* Bộ lọc tìm kiếm */
+.hv-filter {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.hv-filter h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hv-filter label {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.hv-filter input:not([type=range]):not([type=hidden]),
+.hv-filter select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.hv-filter input:not([type=range]):focus,
+.hv-filter select:focus {
+    outline: 2px solid var(--secondary);
+    outline-offset: 1px;
+}
+
+.hv-filter input[type=range] {
+    width: 100%;
+    height: 24px;
+    margin: 4px 0 8px;
+    accent-color: var(--secondary);
+    cursor: pointer;
+}
+
+.hv-filter button,
+.hv-listing .property-button {
+    display: block;
+    background: var(--secondary);
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter 0.2s ease;
+}
+
+.hv-filter button:hover,
+.hv-listing .property-button:hover {
+    filter: brightness(0.9);
+}
+
+.hv-filter a {
+    text-align: center;
+}
+
+/* Định dạng bộ lọc giá */
+.hv-price-input {
+    position: relative;
+    width: 100%;
+}
+
+.hv-filter .hv-price-input input {
+    padding-right: 32px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.hv-price-input span {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.hv-price-text {
+    color: var(--secondary);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.hv-price-limit {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 1.2rem;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.hv-filter input[type=hidden] {
+    display: none;
+}
+
+/* Danh sách bất động sản */
+.hv-property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hv-listing .property-card {
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.hv-listing .property-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Hình ảnh bất động sản */
+.hv-listing .property-image {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.hv-listing .property-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hv-listing .featured-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--secondary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+/* Thông tin bất động sản */
+.hv-listing .property-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.hv-listing .property-content h3 {
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.hv-listing .property-address {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.hv-listing .property-info {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 1.4rem;
+}
+
+.hv-listing .property-price {
+    color: var(--secondary);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.hv-listing .property-button {
+    margin-top: auto;
+    font-weight: 500;
+}
+
+/* Phân trang */
+.hv-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 24px 0;
+}
+
+.hv-pages a {
+    padding: 8px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.hv-pages a:hover,
+.hv-pages a.active {
+    background: var(--secondary);
+    color: white;
+}
+
+/* Trạng thái rỗng */
+.hv-empty {
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+/* Có thể bạn sẽ thích */
+.hv-recommendations {
+    margin-top: 32px;
+}
+
+.hv-recommendations .hv-property-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Bật tắt bộ lọc */
+.hv-filter-wrapper {
+    min-width: 0;
+    width: 100%;
+}
+
+.hv-filter-toggle {
+    display: none;
+}
+
+/* Responsive - Tablet */
+@media (min-width: 768px) and (max-width: 1100px) {
+
+    .hv-property-grid,
+    .hv-recommendations .hv-property-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hv-list-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+    }
+
+    .hv-filter-toggle {
+        display: none;
+    }
+
+    .hv-filter-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .hv-filter-wrapper .hv-filter {
+        display: grid;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 767px) {
+    .hv-listing {
+        padding-block: 24px;
+        width: calc(100% - 28px);
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* Bố cục một cột */
+    .hv-listing .hv-list-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .hv-list-layout>* {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Danh sách bất động sản */
+    .hv-property-grid,
+    .hv-recommendations .hv-property-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 16px;
+    }
+
+    .hv-listing h1 {
+        font-size: 2.4rem;
+    }
+
+    .hv-listing h2 {
+        font-size: 1.8rem;
+    }
+
+    .hv-list-heading {
+        margin-bottom: 20px;
+    }
+
+    /* Card bất động sản */
+    .hv-listing .property-card {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .hv-listing .property-content {
+        padding: 14px;
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .hv-listing .property-price {
+        font-size: 2rem;
+    }
+
+    /* Khung bộ lọc */
+    .hv-filter-wrapper {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Nút bật/tắt bộ lọc */
+    .hv-filter-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px;
+        background: var(--secondary);
+        color: white;
+        border: 1px solid var(--secondary);
+        border-radius: 8px;
+        font-size: 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: background 0.2s ease;
+    }
+
+    .hv-filter-toggle:hover {
+        background: var(--hover);
+    }
+
+    .hv-filter-icon {
+        flex-shrink: 0;
+    }
+
+    .hv-filter-arrow {
+        flex-shrink: 0;
+        margin-left: auto;
+        transition: transform 0.2s ease;
+    }
+
+    .hv-filter-toggle[aria-expanded="true"] .hv-filter-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* Mặc định ẩn bộ lọc */
+    .hv-filter-wrapper .hv-filter {
+        display: none;
+    }
+
+    /* Mở bộ lọc và đẩy danh sách xuống dưới */
+    .hv-filter-wrapper.is-open .hv-filter {
+        display: grid;
+        position: static;
+        width: 100%;
+        margin-top: 12px;
+        box-sizing: border-box;
+    }
+
+    /* Tránh lặp tiêu đề bộ lọc */
+    .hv-filter-wrapper .hv-filter h2 {
+        display: none;
+    }
+}

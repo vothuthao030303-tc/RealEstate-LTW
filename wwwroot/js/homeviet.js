@@ -2,12 +2,31 @@ document.addEventListener("DOMContentLoaded", function () {
     // Menu mobile
     const mobileToggle = document.getElementById("mobileToggle");
     const mainMenu = document.getElementById("mainMenu");
+    function setMobileMenu(isOpen) {
+        if (!mobileToggle || !mainMenu)
+            return;
+        mainMenu.classList.toggle("is-open", isOpen);
+        mobileToggle.setAttribute("aria-expanded", String(isOpen));
+        mobileToggle.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
+    }
     if (mobileToggle && mainMenu) {
         mobileToggle.addEventListener("click", function () {
-            const isOpen = mainMenu.classList.toggle("is-open");
-            mobileToggle.setAttribute("aria-expanded", isOpen);
-            mobileToggle.textContent = isOpen ? "✕" : "☰";
+            const isOpen = mobileToggle.getAttribute("aria-expanded") === "true";
+            setMobileMenu(!isOpen);
+        });
 
+        // Đóng menu khi bấm bên ngoài header
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".site-header")) {
+                setMobileMenu(false);
+            }
+        });
+
+        // Reset menu khi chuyển sang Desktop
+        window.matchMedia("(max-width: 991px)").addEventListener("change", function (event) {
+            if (!event.matches) {
+                setMobileMenu(false);
+            }
         });
     }
 
@@ -26,10 +45,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // Đóng menu khi bấm ra ngoài
     document.addEventListener("click", function (event) {
         if (!event.target.closest(".has-dropdown")) {
-            document.querySelectorAll(".has-dropdown.is-open")
-                .forEach(function (item) {
-                    item.classList.remove("is-open");
-                });
+            document.querySelectorAll(".has-dropdown.is-open").forEach(function (item) {
+                item.classList.remove("is-open");
+            });
             dropdownButtons.forEach(function (button) {
                 button.setAttribute("aria-expanded", "false");
             });
@@ -39,18 +57,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // Đóng menu bằng phím Escape
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
-            document.querySelectorAll(".has-dropdown.is-open")
-                .forEach(function (item) {
-                    item.classList.remove("is-open");
-                });
+            document.querySelectorAll(".has-dropdown.is-open").forEach(function (item) {
+                item.classList.remove("is-open");
+            });
             dropdownButtons.forEach(function (button) {
                 button.setAttribute("aria-expanded", "false");
             });
-            if (mainMenu && mobileToggle) {
-                mainMenu.classList.remove("is-open");
-                mobileToggle.setAttribute("aria-expanded", "false");
-                mobileToggle.textContent = "☰";
-            }
+            setMobileMenu(false);
         }
     });
 
