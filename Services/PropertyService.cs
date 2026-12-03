@@ -20,7 +20,8 @@ namespace RealEstate.Services
 
         public async Task<PropertyListViewModel> GetListAsync(PropertyFilterViewModel filter)
         {
-            var query = _repository.GetAvailableProperties();
+            var available = _repository.GetAvailableProperties();
+            var query = available;
             // Tìm kiếm theo tên, địa chỉ
             if (!string.IsNullOrWhiteSpace(filter.Keyword))
             {
@@ -64,10 +65,19 @@ namespace RealEstate.Services
                 .Take(pageSize)
                 .ToListAsync();
             var categories = await _categoryService.GetActiveCategoriesAsync();
+            var provinces = await available.Select(p => p.Province).Distinct().OrderBy(p => p).ToListAsync();
+            var ceiling = await available.MaxAsync(p => (decimal?)p.Price) ?? 0m;
+            var ids = properties.Select(p => p.Id).ToList();
+            var recommendations = await available.Where(p => !ids.Contains(p.Id))
+                .OrderByDescending(p => p.IsFeatured).ThenByDescending(p => p.CreatedAt)
+                .ThenByDescending(p => p.Id).Take(4).ToListAsync();
             filter.Page = currentPage;
             return new PropertyListViewModel
             {
                 Properties = properties,
+                Provinces = provinces,
+                PriceCeiling = ceiling,
+                Recommendations = recommendations,
                 Categories = categories,
                 Filter = filter,
                 CurrentPage = currentPage,

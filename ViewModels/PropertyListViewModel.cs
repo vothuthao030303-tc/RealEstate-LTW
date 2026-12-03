@@ -10,6 +10,10 @@ namespace RealEstate.ViewModels
 
         public PropertyFilterViewModel Filter { get; set; } = new();
 
+        public List<string> Provinces { get; set; } = new();
+        public List<Property> Recommendations { get; set; } = new();
+        public decimal PriceCeiling { get; set; }
+
         public int CurrentPage { get; set; }
 
         public int TotalPages { get; set; }
