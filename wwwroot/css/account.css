@@ -1,0 +1,327 @@
+/* Account */
+.hv-account-page {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px 16px;
+    background: #f3f6f7;
+}
+
+.hv-account-card {
+    width: 100%;
+    padding: 36px;
+    background: #fff;
+    border: 1px solid #e0e7e9;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 52, 65, 0.06);
+}
+
+.hv-login-card {
+    max-width: 460px;
+}
+
+.hv-register-card,
+.hv-profile-card {
+    max-width: 760px;
+}
+
+/* Tiêu đề */
+.hv-account-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.hv-account-brand {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--secondary, #0b747b);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hv-account-heading h1,
+.hv-access-denied h1 {
+    margin-bottom: 10px;
+    color: var(--primary, #103b49);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hv-account-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Bố cục biểu mẫu */
+.hv-account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.hv-full-width {
+    grid-column: 1 / -1;
+}
+
+.hv-account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.hv-account-field label {
+    color: #263f49;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hv-account-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #d7e0e4;
+    border-radius: 8px;
+    background: #fff;
+    color: #263f49;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.hv-account-field input:focus {
+    border-color: var(--secondary, #0b747b);
+    box-shadow: 0 0 0 3px rgba(11, 116, 123, 0.1);
+}
+
+.hv-account-field input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Hiện và ẩn mật khẩu */
+.hv-password-field {
+    position: relative;
+}
+
+.hv-password-field input {
+    padding-right: 64px;
+}
+
+.hv-password-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-height: 36px;
+    padding: 6px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--secondary, #0b747b);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Ghi nhớ đăng nhập */
+.hv-remember-me {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    color: #475569;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.hv-remember-me input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--secondary, #0b747b);
+}
+
+/* Nút chức năng */
+.hv-account-submit {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--secondary, #0b747b);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .2s;
+}
+
+.hv-account-submit:hover {
+    color: #fff;
+    filter: brightness(.92);
+}
+
+.hv-account-submit:focus-visible,
+.hv-password-toggle:focus-visible,
+.hv-logout-button:focus-visible {
+    outline: 2px solid #0b747b;
+    outline-offset: 3px;
+}
+
+/* Liên kết cuối biểu mẫu */
+.hv-account-footer {
+    margin-top: 24px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.hv-account-footer a {
+    color: var(--secondary, #0b747b);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hv-account-footer a:hover {
+    text-decoration: underline;
+}
+
+.hv-account-back {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* Validation */
+.hv-account-card .text-danger {
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hv-account-card .input-validation-error {
+    border-color: #dc2626;
+}
+
+.hv-account-card .validation-summary-errors {
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+}
+
+.hv-account-card .validation-summary-errors ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.hv-account-card .validation-summary-valid,
+.hv-account-card .field-validation-valid {
+    display: none;
+}
+
+/* Thông tin cá nhân */
+.hv-profile-avatar {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #e0f2f1;
+    color: var(--secondary, #0b747b);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.hv-logout-button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    background: #fff;
+    color: #dc2626;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hv-logout-button:hover {
+    background: #fef2f2;
+}
+
+/* Trang AccessDenied */
+.hv-access-denied {
+    max-width: 520px;
+    text-align: center;
+}
+
+.hv-error-code {
+    color: var(--secondary, #0b747b);
+    font-size: 76px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hv-access-denied p {
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+/* Responsive - Tablet */
+@media (max-width: 991px) {
+    .hv-account-page {
+        padding: 32px 20px;
+    }
+
+    .hv-account-card {
+        padding: 28px;
+    }
+}
+
+/* Responsive - Moblie */
+@media (max-width: 575px) {
+    .hv-account-page {
+        padding: 24px 12px;
+        align-items: flex-start;
+    }
+
+    .hv-account-card {
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
+
+    .hv-account-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hv-account-heading h1,
+    .hv-access-denied h1 {
+        font-size: 24px;
+    }
+
+    .hv-account-field input {
+        font-size: 16px;
+    }
+
+    .hv-account-heading {
+        margin-bottom: 22px;
+    }
+
+    .hv-account-submit {
+        min-height: 46px;
+    }
+}

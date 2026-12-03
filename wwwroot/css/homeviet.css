@@ -729,6 +729,158 @@ input:focus-visible {
     margin-top: 15px;
 }
 
+/* Account dropdown */
+.hv-account-menu {
+    position: relative;
+    min-width: 0;
+}
+
+/* Nút tài khoản */
+.hv-account-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 14px;
+    background: #edf5f5;
+    border: 1px solid #d9e8e8;
+    border-radius: 8px;
+    color: #103b49;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+.hv-account-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.hv-account-trigger:hover {
+    background: #e1eeee;
+}
+
+.hv-account-trigger:focus-visible,
+.hv-account-item:focus-visible {
+    outline: 2px solid #0b747b;
+    outline-offset: 2px;
+}
+
+.hv-account-trigger svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.hv-account-name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Mũi tên */
+.hv-account-arrow {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+}
+
+.hv-account-menu[open] .hv-account-arrow {
+    transform: rotate(225deg);
+}
+
+/* Menu tài khoản */
+.hv-account-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 240px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-sizing: border-box;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    z-index: 1100;
+}
+
+/* Thông tin tài khoản */
+.hv-account-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 5px;
+}
+
+.hv-account-heading strong {
+    color: #103b49;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.hv-account-heading small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Các mục trong menu */
+.hv-account-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #334155;
+    font-size: 14px;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.hv-account-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.hv-account-item:hover {
+    background: #f0f6f6;
+    color: #0b747b;
+}
+
+.hv-account-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 5px 8px;
+}
+
+.hv-account-dropdown form {
+    margin: 0;
+}
+
+/* Đăng xuất */
+.hv-account-logout {
+    color: #dc2626;
+}
+
+.hv-account-logout:hover {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
 @keyframes loading-spin {
     to {
         transform: rotate(360deg);
@@ -752,7 +904,6 @@ input:focus-visible {
     .property-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
 }
 
 /* Responsive - Tablet và Mobile */
@@ -1097,6 +1248,69 @@ input:focus-visible {
     .home-search h2 {
         font-size: 2.4rem;
     }
+
+    /* Header thu gọn khi đã đăng nhập */
+    .nav_container.is-authenticated {
+        grid-template-columns: minmax(0, 1fr) auto 44px;
+        gap: 8px;
+    }
+
+    .is-authenticated .brand-logo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .brand-logo picture {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .is-authenticated .nav_items {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        width: auto;
+    }
+
+    .is-authenticated .mobile-toggle {
+        grid-column: 3;
+    }
+
+    .is-authenticated .nav_list {
+        grid-row: 2;
+    }
+
+    .hv-account-menu {
+        flex: 0 0 auto;
+    }
+
+    .hv-account-trigger {
+        width: 44px;
+        height: 44px;
+        padding: 6px;
+        gap: 4px;
+    }
+
+    .hv-account-name {
+        display: none;
+    }
+
+    .hv-account-arrow {
+        width: 5px;
+        height: 5px;
+        flex-shrink: 0;
+    }
+
+    .hv-account-dropdown {
+        left: auto;
+        right: -52px;
+        width: 220px;
+        max-width: calc(100vw - 28px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1106,6 +1320,10 @@ input:focus-visible {
 
     .property-card,
     .property-image img {
+        transition: none;
+    }
+
+    .hv-account-arrow {
         transition: none;
     }
 }

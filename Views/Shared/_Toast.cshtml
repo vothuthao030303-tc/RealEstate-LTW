@@ -1,0 +1,60 @@
+@{
+    var success = TempData["Success"]?.ToString();
+    var error = TempData["Error"]?.ToString();
+    var warning = TempData["Warning"]?.ToString();
+    var info = TempData["Info"]?.ToString();
+    // Lấy lỗi nghiệp vụ không thuộc trường nhập liệu cụ thể
+    var modelError = ViewData.ModelState
+        .Where(x => string.IsNullOrEmpty(x.Key))
+        .SelectMany(x => x.Value!.Errors)
+        .Select(x => x.ErrorMessage)
+        .FirstOrDefault(x => !string.IsNullOrWhiteSpace(x));
+    error ??= modelError;
+    var message = error ?? warning ?? success ?? info;
+    var type = error != null ? "error"
+        : warning != null ? "warning"
+        : success != null ? "success"
+        : "info";
+    var title = TempData["ToastTitle"]?.ToString()
+        ?? (type == "success" ? "Thành công"
+        : type == "error" ? "Thất bại"
+        : type == "warning" ? "Cảnh báo"
+        : "Thông báo");
+}
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <div class="hv-toast-container">
+        <div class="hv-toast hv-toast-@type" role="@(type == "error" ? "alert" : "status")" data-hv-toast>
+            <div class="hv-toast-icon" aria-hidden="true">
+
+                @if (type == "success")
+                {
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                              stroke-linejoin="round" />
+                    </svg>
+                }
+                else if (type == "error")
+                {
+                    <span>×</span>
+                }
+                else if (type == "warning")
+                {
+                    <span>!</span>
+                }
+                else
+                {
+                    <span>i</span>
+                }
+            </div>
+
+            <div class="hv-toast-content">
+                <div class="hv-toast-title">@title</div>
+                <div class="hv-toast-message">@message</div>
+            </div>
+
+            <button type="button" class="hv-toast-close" aria-label="Đóng thông báo">&times;</button>
+        </div>
+    </div>
+}
