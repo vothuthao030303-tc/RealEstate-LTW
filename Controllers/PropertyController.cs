@@ -20,12 +20,24 @@ namespace RealEstate.Controllers
             if (filter.MinArea > filter.MaxArea)
                 ModelState.AddModelError("", "Khoảng diện tích không hợp lệ.");
             if (!ModelState.IsValid)
-                {
+            {
                 Response.StatusCode = 400;
                 return View(await _service.GetListAsync(new PropertyFilterViewModel()));
             }
             var model = await _service.GetListAsync(filter);
             return View(model);
+        }
+
+        // Xem chi tiết bất động sản
+        [HttpGet]
+        public async Task<IActionResult> Detail(int id)
+        {
+            if (id <= 0)
+                return NotFound();
+            var property = await _service.GetDetailAsync(id);
+            if (property == null)
+                return NotFound();
+            return View(property);
         }
     }
 }
