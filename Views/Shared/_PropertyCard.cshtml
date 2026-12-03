@@ -16,10 +16,32 @@
         <p class="property-address">@Model.Address · @Model.Province</p>
         <div class="property-info">
             <span>@Model.Area.ToString("N0") m²</span>
-            <span>@Model.Bedrooms phòng ngủ</span>
+            @if (Model.Bedrooms > 0)
+            {
+                <span>@Model.Bedrooms phòng ngủ</span>
+            }
+            @if (Model.Bathrooms > 0)
+            {
+                <span>@Model.Bathrooms phòng tắm</span>
+            }
+            @if (Model.Floors > 0)
+            {
+                <span>@Model.Floors tầng</span>
+            }
         </div>
         <div class="property-price">
-            @Model.Price.ToString("N0") đ
+            @if (Model.Price >= 1000000000)
+            {
+                <span>@((Model.Price / 1000000000m).ToString("0.##")) tỷ</span>
+            }
+            else if (Model.Price >= 1000000)
+            {
+                <span>@((Model.Price / 1000000m).ToString("0.##")) triệu</span>
+            }
+            else
+            {
+                <span>@Model.Price.ToString("N0") đ</span>
+            }
         </div>
         <a asp-area="" asp-controller="Property" asp-action="Detail" asp-route-id="@Model.Id" class="property-button">
             Xem chi tiết
