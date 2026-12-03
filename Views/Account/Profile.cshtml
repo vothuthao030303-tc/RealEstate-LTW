@@ -1,0 +1,220 @@
+@model RealEstate.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Thông tin cá nhân";
+    var roleDisplay = Model.RoleName switch
+    {
+        "Admin" => "Quản trị viên",
+        "User" => "Khách hàng",
+        _ => Model.RoleName
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+}
+
+<section class="hv-profile-page">
+    <div class="hv-profile-container">
+        <!-- Breadcrumb -->
+        <nav class="hv-profile-breadcrumb" aria-label="Đường dẫn điều hướng">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span>/</span>
+            <span>Tài khoản</span>
+            <span>/</span>
+            <span aria-current="page">Thông tin cá nhân</span>
+        </nav>
+
+        <!-- Tiêu đề -->
+        <div class="hv-profile-heading">
+            <h1>Tài khoản của tôi</h1>
+            <p>Quản lý thông tin cá nhân và bảo mật tài khoản.</p>
+        </div>
+
+        <div class="hv-profile-grid">
+            <!-- Sidebar tài khoản -->
+            <aside class="hv-profile-sidebar">
+                <div class="hv-profile-card">
+                    <div class="hv-profile-identity">
+                        <!-- Avatar mặc định -->
+                        <div class="hv-profile-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                 aria-hidden="true">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                            </svg>
+                        </div>
+                        <h2>@Model.FullName</h2>
+                        <p class="hv-profile-username">@Model.Username</p>
+                        <span class="hv-profile-role">@roleDisplay</span>
+                        @if (Model.IsActive)
+                        {
+                            <span class="hv-profile-status is-active">
+                                <span class="hv-profile-status-dot"></span>
+                                Đang hoạt động
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="hv-profile-status is-inactive">
+                                <span class="hv-profile-status-dot"></span>
+                                Đã bị khóa
+                            </span>
+                        }
+                    </div>
+
+                    <!-- Menu tài khoản -->
+                    <nav class="hv-profile-menu" aria-label="Menu tài khoản">
+                        <a asp-controller="Account" asp-action="Profile" class="hv-profile-menu-item is-active"
+                           aria-current="page">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                 aria-hidden="true">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                            </svg>
+                            Thông tin cá nhân
+                        </a>
+
+                        <a asp-controller="Account" asp-action="ChangePassword" class="hv-profile-menu-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                 aria-hidden="true">
+                                <rect x="4" y="10" width="16" height="11" rx="2" />
+                                <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+                            </svg>
+                            Đổi mật khẩu
+                        </a>
+
+                        <!-- Đăng xuất bằng POST -->
+                        <form asp-controller="Account" asp-action="Logout" method="post" asp-antiforgery="true">
+                            <button type="submit" class="hv-profile-menu-item hv-profile-logout">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                     aria-hidden="true">
+                                    <path d="M10 17l5-5-5-5" />
+                                    <path d="M15 12H3" />
+                                    <path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" />
+                                </svg>
+                                Đăng xuất
+                            </button>
+                        </form>
+                    </nav>
+                </div>
+
+                <!-- Thông tin bổ sung -->
+                <div class="hv-profile-card hv-profile-meta" <h3>Thông tin tài khoản</h3>
+                    <div class="hv-profile-meta-item">
+                        <span>Loại tài khoản</span>
+                        <strong>@roleDisplay</strong>
+                    </div>
+                    <div class="hv-profile-meta-item">
+                        <span>Ngày tham gia</span>
+                        <strong>@Model.CreatedAt.ToString("dd/MM/yyyy")</strong>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Nội dung chính -->
+            <div class="hv-profile-main">
+                <div class="hv-profile-card hv-profile-form-card">
+                    <div class="hv-profile-card-heading">
+                        <h2>Thông tin cá nhân</h2>
+                        <p>Xem và cập nhật thông tin liên hệ của bạn.</p>
+                    </div>
+
+                    <form asp-controller="Account" asp-action="Profile" method="post" asp-antiforgery="true"
+                          class="hv-profile-form">
+                        <div class="hv-profile-fields">
+                            <!-- Username chỉ đọc -->
+                            <div class="hv-profile-field hv-profile-full">
+                                <label for="profileUsername">Tên đăng nhập</label>
+                                <input id="profileUsername" type="text" value="@Model.Username" class="hv-profile-input"
+                                       readonly />
+                                <small class="hv-profile-help">Tên đăng nhập không thể thay đổi.</small>
+                            </div>
+
+                            <!-- Họ tên -->
+                            <div class="hv-profile-field">
+                                <label asp-for="FullName">
+                                    Họ và tên
+                                    <span class="hv-profile-required">*</span>
+                                </label>
+                                <input asp-for="FullName" class="hv-profile-input" placeholder="Nhập họ và tên"
+                                       autocomplete="name" maxlength="50" />
+                                <span asp-validation-for="FullName" class="hv-profile-validation"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="hv-profile-field">
+                                <label asp-for="Email">
+                                    Email
+                                    <span class="hv-profile-required">*</span>
+                                </label>
+                                <input asp-for="Email" type="email" class="hv-profile-input"
+                                       placeholder="Nhập địa chỉ email" autocomplete="email" maxlength="150" />
+                                <span asp-validation-for="Email" class="hv-profile-validation"></span>
+                            </div>
+
+                            <!-- Số điện thoại -->
+                            <div class="hv-profile-field hv-profile-full">
+                                <label asp-for="Phone">
+                                    Số điện thoại
+                                </label>
+                                <input asp-for="Phone" type="tel" class="hv-profile-input"
+                                       placeholder="Nhập số điện thoại" autocomplete="tel" maxlength="15" />
+                                <span asp-validation-for="Phone" class="hv-profile-validation"></span>
+                            </div>
+
+                            <!-- Địa chỉ -->
+                            <div class="hv-profile-field hv-profile-full">
+                                <label asp-for="Address">
+                                    Địa chỉ
+                                </label>
+                                <textarea asp-for="Address" class="hv-profile-input hv-profile-textarea"
+                                          placeholder="Nhập địa chỉ của bạn" autocomplete="street-address" maxlength="255"
+                                          rows="3"></textarea>
+                                <span asp-validation-for="Address" class="hv-profile-validation"></span>
+                            </div>
+                        </div>
+
+                        <!-- Nút thao tác -->
+                        <div class="hv-profile-actions">
+                            <a asp-controller="Account" asp-action="Profile"
+                               class="hv-profile-btn hv-profile-btn-secondary"> Hủy thay đổi</a>
+                            <button type="submit" class="hv-profile-btn hv-profile-btn-primary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     aria-hidden="true">
+                                    <path d="M5 12l4 4L19 6" />
+                                </svg>
+                                Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Khu vực bảo mật -->
+                <div class="hv-profile-card hv-profile-security">
+                    <div class="hv-profile-security-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                             aria-hidden="true">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                            <path d="M9 12l2 2 4-4" />
+                        </svg>
+                    </div>
+
+                    <div class="hv-profile-security-content">
+                        <h3>Bảo mật tài khoản</h3>
+                        <p>Sử dụng mật khẩu mạnh để bảo vệ thông tin cá nhân của bạn.</p>
+                    </div>
+
+                    <a asp-controller="Account" asp-action="ChangePassword"
+                       class="hv-profile-btn hv-profile-btn-secondary">
+                        Đổi mật khẩu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -9,16 +9,15 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/client/exclusive/css/styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/homeviet.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/toast.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
+    <partial name="_Toast" />
     <partial name="~/Views/Shared/_Header.cshtml" />
 
     <main class="site-main">
-        <div class="container">
-            <partial name="~/Views/Shared/_StatusMessage.cshtml" />
-        </div>
         @RenderBody()
     </main>
 
@@ -32,6 +31,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/homeviet.js" asp-append-version="true"></script>
+    <script src="~/js/toast.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 

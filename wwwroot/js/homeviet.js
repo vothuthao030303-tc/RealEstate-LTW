@@ -84,3 +84,28 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+/* Account dropdown */
+document.addEventListener("DOMContentLoaded", function () {
+    const accountMenus = document.querySelectorAll(".hv-account-menu");
+    if (!accountMenus.length) return;
+    // Đóng khi nhấn bên ngoài
+    document.addEventListener("click", function (event) {
+        accountMenus.forEach(function (menu) {
+            if (!menu.contains(event.target)) {
+                menu.open = false;
+            }
+        });
+
+    });
+    // Đóng khi nhấn Escape
+    document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        accountMenus.forEach(function (menu) {
+            if (menu.open) {
+                menu.open = false;
+                menu.querySelector("summary")?.focus();
+            }
+        });
+    });
+});

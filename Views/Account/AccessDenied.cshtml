@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Không có quyền truy cập";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+}
+
+<div class="hv-account-page">
+    <div class="hv-account-card hv-access-denied">
+        <div class="hv-error-code">403</div>
+        <h1>Không có quyền truy cập</h1>
+        <p>Tài khoản của bạn không có quyền sử dụng chức năng này.</p>
+        <a asp-controller="Home" asp-action="Index" class="hv-account-submit"> Quay về trang chủ</a>
+    </div>
+</div>

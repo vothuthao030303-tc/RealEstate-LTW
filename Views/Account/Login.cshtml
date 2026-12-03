@@ -1,0 +1,57 @@
+@model RealEstate.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+}
+
+<div class="hv-account-page">
+    <div class="hv-account-card hv-login-card">
+        <div class="hv-account-heading">
+            <span class="hv-account-brand">HOMEVIET</span>
+            <h1>Chào mừng trở lại</h1>
+            <p>Đăng nhập để tiếp tục khám phá bất động sản</p>
+        </div>
+
+        <form asp-controller="Account" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div class="hv-account-field">
+                <label asp-for="Username"></label>
+                <input asp-for="Username" placeholder="Nhập tên đăng nhập" autocomplete="username" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+
+            <div class="hv-account-field">
+                <label asp-for="Password"></label>
+                <div class="hv-password-field">
+                    <input asp-for="Password" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+                    <button type="button" class="hv-password-toggle" data-password-toggle="Password"
+                            aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label">Ghi nhớ đăng nhập</label>
+            </div>
+
+            <button type="submit" class="hv-account-submit">Đăng nhập</button>
+
+        </form>
+
+        <div class="hv-account-footer">
+            Chưa có tài khoản?
+            <a asp-controller="Account" asp-action="Register">Đăng ký ngay</a>
+        </div>
+
+        <a asp-controller="Home" asp-action="Index" class="hv-account-back">Quay về trang chủ</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/account.js" asp-append-version="true"></script>
+}
