@@ -42,6 +42,28 @@ jobs:
       - name: Publish
         run: dotnet publish RealEstate.csproj -c Release --no-build --self-contained false -o ./publish
 
+
+      - name: Verify Admin4 icon assets
+        shell: pwsh
+        run: |
+          $requiredFiles = @(
+            "./publish/wwwroot/admin/icon/style.css",
+            "./publish/wwwroot/admin/icon/fonts/icomoon93d993d9.eot",
+            "./publish/wwwroot/admin/icon/fonts/icomoon93d993d9.svg",
+            "./publish/wwwroot/admin/icon/fonts/icomoon93d993d9.ttf",
+            "./publish/wwwroot/admin/icon/fonts/icomoon93d993d9.woff"
+          )
+
+          foreach ($file in $requiredFiles) {
+            if (-not (Test-Path $file -PathType Leaf)) {
+              throw "Missing required asset: $file"
+            }
+
+            Write-Host "Verified: $file"
+          }
+
+          Write-Host "All Admin4 icon assets are available."
+
       # 6. Cau hinh Database
       - name: Configure database
         shell: pwsh
