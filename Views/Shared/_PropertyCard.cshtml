@@ -1,8 +1,14 @@
+@using RealEstate.Helpers
 @model RealEstate.Models.Property
+
+@{
+    var safeImageUrl = ImageUrlHelper.Normalize(Model.Thumbnail);
+}
 
 <article class="property-card">
     <div class="property-image">
-        <img src="@Url.Content(Model.Thumbnail ?? "~/images/no-image.svg")" alt="@Model.Name" loading="lazy"
+
+        <img src="@Url.Content(safeImageUrl)" alt="@Model.Name" loading="lazy" decoding="async"
              onerror="this.onerror=null;this.src='@Url.Content("~/images/no-image.svg")';" />
         @if (Model.IsFeatured)
         {

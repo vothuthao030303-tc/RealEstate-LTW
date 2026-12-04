@@ -1,17 +1,387 @@
-@model Property
+@model PropertyDetailViewModel
+@using System.Globalization
 
 @{
-    ViewData["Title"] = Model.Name;
-    var imageUrl = string.IsNullOrWhiteSpace(Model.Thumbnail) ? "~/images/no-image.svg" : Model.Thumbnail;
+    var property = Model.Property;
+    ViewData["Title"] = property.Name;
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var fallback = Url.Content("~/images/no-image.svg");
+    var categoryName = property.Category?.Name ?? "Chưa cập nhật";
+    var address = string.Join(", ", new[]
+    {
+        property.Address,
+        property.Ward,
+        property.District,
+        property.Province
+    }
+    .Where(x => !string.IsNullOrWhiteSpace(x))
+    .Select(x => x!.Trim())
+    .Distinct(StringComparer.OrdinalIgnoreCase));
+    var direction = string.IsNullOrWhiteSpace(property.Direction) ? "Chưa cập nhật" : property.Direction;
+    var legalStatus = string.IsNullOrWhiteSpace(property.LegalStatus) ? "Chưa cập nhật" : property.LegalStatus;
+    var pricePerArea = property.Area > 0 ? FormatPrice(property.Price / property.Area) + "/m²" : "Chưa cập nhật";
+    // Xây dựng danh sách hình ảnh
+    var gallery = new List<(string Url, string Alt)>();
+    var usedUrls = new HashSet<string>(StringComparer.Ordinal);
+    // Ưu tiên ảnh đại diện
+    if (!string.IsNullOrWhiteSpace(Model.MainImageUrl))
+    {
+        var mainUrl = Url.Content(Model.MainImageUrl.Trim());
+        if (!string.IsNullOrWhiteSpace(mainUrl) && mainUrl != fallback && usedUrls.Add(mainUrl))
+        {
+            gallery.Add((mainUrl, property.Name));
+        }
+    }
+    // Bổ sung các hình ảnh còn lại
+    foreach (var image in Model.Images.OrderBy(i => i.SortOrder).ThenBy(i => i.Id))
+    {
+        if (string.IsNullOrWhiteSpace(image.ImageUrl))
+            continue;
+        var url = Url.Content(image.ImageUrl.Trim());
+        if (string.IsNullOrWhiteSpace(url) || url == fallback || !usedUrls.Add(url))
+        {
+            continue;
+        }
+        var alt = string.IsNullOrWhiteSpace(image.AltText) ? property.Name : image.AltText;
+        gallery.Add((url, alt));
+    }
+    // Không có hình ảnh
+    if (gallery.Count == 0)
+    {
+        gallery.Add((fallback!, property.Name));
+    }
 }
 
-<div class="container py-4">
-    <a asp-action="Index">← Danh sách bất động sản</a>
-    <h1>@Model.Name</h1>
-    <img src="@Url.Content(imageUrl)" alt="@Model.Name" class="img-fluid rounded mb-3"
-         style="max-height:420px; object-fit:contain;"
-         onerror="this.onerror=null;this.src='@Url.Content("~/images/no-image.svg")';" />
-    <p>@Model.Price.ToString("N0") đ · @Model.Area.ToString("N0") m²</p>
-    <p>@Model.Address · @Model.Province</p>
-    <p>@Model.Description</p>
-</div>
+@functions {
+    private string FormatPrice(decimal price)
+    {
+        var vi = CultureInfo.GetCultureInfo("vi-VN");
+        if (price >= 1000000000m)
+        {
+            return (price / 1000000000m).ToString("0.##", vi) + " tỷ";
+        }
+        if (price >= 1000000m)
+        {
+            return (price / 1000000m).ToString("0.##", vi) + " triệu";
+        }
+        return price.ToString("N0", vi) + " đ";
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/property-detail.css" asp-append-version="true" />
+}
+
+<div class="hv-detail">
+    <div class="container">
+        <!-- Breadcrumb Desktop -->
+        <nav class="hv-detail-breadcrumb" aria-label="Điều hướng">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <a asp-controller="Property" asp-action="Index">Bất động sản</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Chi tiết</span>
+        </nav>
+        <!-- Điều hướng Mobile -->
+        <a asp-controller="Property" asp-action="Index" class="hv-detail-mobile-back">
+            <span aria-hidden="true">←</span>
+            Danh sách bất động sản
+        </a>
+
+        <!-- Tiêu đề bất động sản -->
+        <section class="hv-detail-card hv-detail-heading">
+            <div class="hv-detail-heading-content">
+                <h1 class="hv-detail-title">@property.Name</h1>
+                <div class="hv-detail-address">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                         aria-hidden="true">
+                        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <span>
+                        @(string.IsNullOrWhiteSpace(address) ? "Địa chỉ đang cập nhật" : address)
+                    </span>
+                    <span class="hv-detail-view-count">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                             aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7 -3.5 7-10 7-10-7-10-7Z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <span>@property.ViewCount.ToString("N0") lượt xem</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hv-detail-badges">
+                <span class="hv-detail-status">Đang bán</span>
+                @if (property.IsFeatured)
+                {
+                    <span class="hv-detail-featured">Nổi bật</span>
+                }
+            </div>
+        </section>
+
+        <!-- Ảnh và thông tin bất động sản -->
+        <div class="row g-4 align-items-start">
+            <!-- Cột bên trái -->
+            <div class="col-12 col-lg-8">
+                <section class="hv-detail-gallery" id="propertyGallery" aria-label="Thư viện hình ảnh bất động sản"
+                         data-fallback="@fallback">
+                    <!-- Ảnh chính -->
+                    <div class="hv-detail-main-image">
+                        <div class="hv-gallery-loading" id="galleryLoading" role="status" hidden>
+                            <span class="spinner-border" aria-hidden="true">
+                            </span>
+                            <span>Đang tải hình ảnh...</span>
+                        </div>
+                        <img id="propertyMainImage" src="@gallery[0].Url" alt="@gallery[0].Alt" fetchpriority="high"
+                             draggable="false" data-fallback="@fallback"
+                             onerror="this.onerror=null;this.src=this.dataset.fallback;" />
+                        <!-- Điều hướng ảnh -->
+                        @if (gallery.Count > 1)
+                        {
+                            <button type="button" class="hv-gallery-arrow hv-gallery-prev" id="galleryPrev"
+                                    aria-label="Ảnh trước">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6" />
+                                </svg>
+                            </button>
+                            <button type="button" class="hv-gallery-arrow hv-gallery-next" id="galleryNext"
+                                    aria-label="Ảnh tiếp theo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6" />
+                                </svg>
+                            </button>
+                        }
+                        <!-- Bộ đếm ảnh -->
+                        <span class="hv-gallery-counter" id="galleryCounter" aria-live="polite">
+                            1 / @gallery.Count
+                        </span>
+                        <!-- Nút phóng to -->
+                        <button type="button" class="hv-gallery-expand" data-bs-toggle="modal"
+                                data-bs-target="#propertyGalleryModal" aria-label="Phóng to hình ảnh">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 aria-hidden="true">
+                                <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Danh sách ảnh thu nhỏ -->
+                    <div class="hv-gallery-thumbnails" id="galleryThumbnails" aria-label="Chọn hình ảnh"
+                         hidden="@(gallery.Count <= 1)">
+                        @for (int i = 0; i < gallery.Count; i++)
+                        {
+                            <button type="button" class="hv-gallery-thumbnail @(i == 0 ? "is-active" : "")"
+                                    data-gallery-index="@i" data-image-url="@gallery[i].Url" data-image-alt="@gallery[i].Alt"
+                                    aria-label="Xem ảnh @(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")">
+                                <img src="@gallery[i].Url" alt="@gallery[i].Alt" loading="lazy" decoding="async"
+                                     draggable="false" data-fallback="@fallback"
+                                     onerror="this.onerror=null;this.src=this.dataset.fallback;" />
+                            </button>
+                        }
+                    </div>
+                </section>
+            </div>
+
+            <!-- Cột bên phải -->
+            <div class="col-12 col-lg-4">
+                <aside class="hv-detail-card hv-detail-summary">
+                    <!-- Giá bán -->
+                    <div class="hv-detail-price-block">
+                        <span class="hv-detail-price-label">Giá bán</span>
+                        <div class="hv-detail-price">@FormatPrice(property.Price)</div>
+                        <div class="hv-detail-price-full">@property.Price.ToString("N0", vi) đ</div>
+                    </div>
+
+                    <!-- Thông tin bất động sản -->
+                    <dl class="hv-detail-specs">
+                        <div class="hv-detail-spec-row">
+                            <dt>Diện tích</dt>
+                            <dd>@property.Area.ToString("0.##", vi) m²</dd>
+                        </div>
+                        <div class="hv-detail-spec-row">
+                            <dt>Danh mục</dt>
+                            <dd>@categoryName</dd>
+                        </div>
+                        <div class="hv-detail-spec-row">
+                            <dt>Giá trên m²</dt>
+                            <dd>@pricePerArea</dd>
+                        </div>
+                        @if (property.Bedrooms > 0)
+                        {
+                            <div class="hv-detail-spec-row">
+                                <dt>Phòng ngủ</dt>
+                                <dd>@property.Bedrooms phòng</dd>
+                            </div>
+                        }
+                        @if (property.Bathrooms > 0)
+                        {
+                            <div class="hv-detail-spec-row">
+                                <dt>Phòng tắm</dt>
+                                <dd>@property.Bathrooms phòng</dd>
+                            </div>
+                        }
+                        @if (property.Floors > 0)
+                        {
+                            <div class="hv-detail-spec-row">
+                                <dt>Số tầng</dt>
+                                <dd>@property.Floors tầng</dd>
+                            </div>
+                        }
+                        <div class="hv-detail-spec-row">
+                            <dt>Hướng</dt>
+                            <dd>@direction</dd>
+                        </div>
+                        <div class="hv-detail-spec-row">
+                            <dt>Pháp lý</dt>
+                            <dd>@legalStatus</dd>
+                        </div>
+                        <div class="hv-detail-spec-row">
+                            <dt>Mã bất động sản</dt>
+                            <dd>#@property.Id</dd>
+                        </div>
+                        <div class="hv-detail-spec-row">
+                            <dt>Ngày đăng</dt>
+                            <dd>@property.CreatedAt.ToString("dd/MM/yyyy")</dd>
+                        </div>
+
+                        @*
+                           Bổ sung thông tin lượt xem.
+                        *@
+                    </dl>
+
+                    @* Bổ sung nút thêm vào giỏ hàng
+                       và lưu yêu thích khi hoàn thành
+                       nghiệp vụ tương ứng.
+                    *@
+                </aside>
+            </div>
+        </div>
+
+        <!-- Mô tả bất động sản -->
+        <section class="hv-detail-card hv-detail-section" id="property-description">
+            <h2 class="hv-detail-section-title">Mô tả bất động sản</h2>
+            <div class="hv-detail-description">
+                @(string.IsNullOrWhiteSpace(property.Description) ? "Thông tin mô tả đang được cập nhật." :
+                property.Description)
+            </div>
+        </section>
+
+        <!-- Tiện ích bất động sản -->
+        <section class="hv-detail-card hv-detail-section" aria-labelledby="propertyAmenitiesTitle">
+            <h2 class="hv-detail-section-title" id="propertyAmenitiesTitle">Tiện ích bất động sản</h2>
+            @if (Model.Amenities.Count > 0)
+            {
+                <ul class="hv-amenity-grid">
+                    @foreach (var amenity in Model.Amenities)
+                    {
+                        <li class="hv-amenity-item">
+                            <div class="hv-amenity-icon-wrap">
+                                <partial name="_AmenityIcon" model="amenity" />
+                            </div>
+                            <span class="hv-amenity-name">@amenity.Name</span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="hv-detail-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 11v5M12 7v1" />
+                    </svg>
+                    <p>Thông tin tiện ích đang được cập nhật.</p>
+                </div>
+            }
+        </section>
+
+        <!-- Bất động sản liên quan -->
+        <section class="hv-detail-related" aria-labelledby="propertyRelatedTitle">
+            <div class="hv-related-heading">
+                <div>
+                    <h2 class="hv-detail-section-title" id="propertyRelatedTitle">Bất động sản liên quan</h2>
+                    <p class="hv-related-subtitle">Khám phá thêm các bất động sản cùng danh mục</p>
+                </div>
+                <a asp-controller="Property" asp-action="Index" asp-route-CategoryId="@property.CategoryId"
+                   class="hv-related-view-all">
+                    Xem tất cả
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                </a>
+            </div>
+            @if (Model.RelatedProperties.Count > 0)
+            {
+                <div class="hv-related-grid">
+                    @foreach (var relatedProperty in Model.RelatedProperties)
+                    {
+                        <partial name="_PropertyCard" model="relatedProperty" />
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="hv-detail-card hv-detail-empty">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                        <path d="m3 10 9-7 9 7v11H3Z" />
+                        <path d="M9 21v-7h6v7" />
+                    </svg>
+                    <p>Chưa có bất động sản liên quan.</p>
+                    <a asp-controller="Property" asp-action="Index" class="hv-related-empty-link">Khám phá bất động sản
+                        khác</a>
+                    </div>
+                }
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal xem hình ảnh kích thước lớn -->
+    <div class="modal fade hv-gallery-modal" id="propertyGalleryModal" tabindex="-1"
+         aria-labelledby="propertyGalleryModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <!-- Tiêu đề Modal -->
+                <div class="hv-gallery-modal-header">
+                    <div class="hv-gallery-modal-heading">
+                        <h2 id="propertyGalleryModalTitle">@property.Name</h2>
+                        <span id="galleryModalCounter" aria-live="polite">1 / @gallery.Count</span>
+                    </div>
+                    <button type="button" class="hv-gallery-modal-close" data-bs-dismiss="modal"
+                            aria-label="Đóng thư viện ảnh">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="m6 6 12 12M18 6 6 18" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Ảnh kích thước lớn -->
+                <div class="hv-gallery-modal-body" id="galleryModalBody">
+                    <img id="galleryModalImage" alt="@gallery[0].Alt" draggable="false" data-fallback="@fallback"
+                         onerror="this.onerror=null;this.src=this.dataset.fallback;" />
+                    @if (gallery.Count > 1)
+                    {
+                        <button type="button" class="hv-gallery-arrow hv-gallery-prev" id="galleryModalPrev"
+                                aria-label="Ảnh trước">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m15 18-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button type="button" class="hv-gallery-arrow hv-gallery-next" id="galleryModalNext"
+                                aria-label="Ảnh tiếp theo">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script src="~/js/property-detail.js" asp-append-version="true"></script>
+    }
