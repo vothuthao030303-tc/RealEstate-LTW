@@ -1,0 +1,92 @@
+@model FavoriteViewModel
+
+@{
+    ViewData["Title"] = "Bất động sản yêu thích";
+}
+
+<div class="hv-favorite-page" id="favoritePage">
+
+    <div class="container">
+
+        <nav class="hv-favorite-breadcrumb" aria-label="Điều hướng">
+
+            <a asp-area="" asp-controller="Home" asp-action="Index">
+                Trang chủ
+            </a>
+
+            <span>/</span>
+            <span>Yêu thích</span>
+
+        </nav>
+
+        <div class="hv-favorite-heading">
+
+            <div>
+                <h1>Bất động sản yêu thích</h1>
+
+                <p>
+                    Lưu giữ những không gian sống
+                    mà bạn đang quan tâm.
+                </p>
+            </div>
+
+            <div class="hv-favorite-total">
+
+                <span data-favorite-page-count>
+                    @Model.TotalCount
+                </span>
+
+                bất động sản
+
+            </div>
+
+        </div>
+
+        <div class="hv-favorite-grid" id="favoriteGrid" hidden="@Model.IsEmpty">
+
+            @foreach (var property in Model.Properties)
+            {
+                <div class="hv-favorite-card" data-favorite-card="@property.Id">
+
+                    <partial name="_PropertyCard" model="property" />
+
+                </div>
+            }
+
+        </div>
+
+        <section class="hv-favorite-empty" id="favoriteEmpty" hidden="@(!Model.IsEmpty)">
+
+            <div class="hv-favorite-empty-icon">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0
+                    L12 5.67l-1.06-1.06
+                    a5.5 5.5 0 0 0-7.78 7.78
+                    L12 21.23l8.84-8.84
+                    a5.5 5.5 0 0 0 0-7.78z" />
+
+                </svg>
+
+            </div>
+
+            <h2>Chưa có bất động sản yêu thích</h2>
+
+            <p>
+                Khám phá các bất động sản phù hợp
+                và nhấn trái tim để lưu lại.
+            </p>
+
+            <a asp-area="" asp-controller="Property" asp-action="Index" class="hv-favorite-explore">
+
+                Khám phá bất động sản
+
+            </a>
+
+        </section>
+
+    </div>
+
+</div>

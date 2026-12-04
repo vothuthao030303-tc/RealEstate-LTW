@@ -1,0 +1,17 @@
+@{
+    var isAuthenticated =
+        User.Identity?.IsAuthenticated == true;
+}
+
+<div id="hvFavoriteConfig" hidden data-authenticated="@(isAuthenticated ? "true" : "false")"
+     data-add-url="@Url.Action("Add", "Favorite", new { area = "" })"
+     data-remove-url="@Url.Action("Remove", "Favorite", new { area = "" })"
+     data-ids-url="@Url.Action("GetIds", "Favorite", new { area = "" })"
+     data-login-url="@Url.Action("Login", "Account", new { area = "" })">
+
+    @if (isAuthenticated)
+    {
+        @Html.AntiForgeryToken()
+    }
+
+</div>

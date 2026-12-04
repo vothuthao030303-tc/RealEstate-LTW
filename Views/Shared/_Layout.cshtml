@@ -10,11 +10,13 @@
     <link rel="stylesheet" href="~/client/exclusive/css/styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/homeviet.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/toast.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/favorite.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
     <partial name="_Toast" />
+    <partial name="_FavoriteConfig" />
     <partial name="~/Views/Shared/_Header.cshtml" />
 
     <main class="site-main">
@@ -32,6 +34,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/homeviet.js" asp-append-version="true"></script>
     <script src="~/js/toast.js" asp-append-version="true"></script>
+    <script src="~/js/favorite.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 
