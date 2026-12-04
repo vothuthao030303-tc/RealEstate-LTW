@@ -179,12 +179,13 @@
 
                 </div>
 
-                @* Kích hoạt ở giai đoạn 5.5 *@
-                <button type="button" class="hv-cart-checkout" id="cartCheckout" disabled>
 
-                    Tiến hành đặt mua
-
-                </button>
+                <form asp-area="" asp-controller="Order" asp-action="Checkout" method="get">
+                    <button type="submit" class="hv-cart-checkout" id="cartCheckout"
+                            data-can-checkout="@(Model.CanCheckout ? "true" : "false")" disabled="@(!Model.CanCheckout)">
+                        Tiến hành đặt mua
+                    </button>
+                </form>
 
                 <p class="hv-cart-note">
                     Thêm vào giỏ hàng không đồng nghĩa

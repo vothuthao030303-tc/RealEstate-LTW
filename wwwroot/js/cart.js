@@ -117,6 +117,16 @@
                     button.disabled =
                         busy || !ready || redirecting;
                 });
+            const checkout = document.getElementById("cartCheckout");
+
+            if (checkout) {
+
+                checkout.disabled =
+                    busy
+                    || !ready
+                    || redirecting
+                    || checkout.dataset.canCheckout !== "true";
+            }
         }
 
         // Cập nhật nội dung theo selector
@@ -150,9 +160,7 @@
 
         // Cập nhật tổng quan giỏ hàng
         function renderSummary(data) {
-
             if (!cartPage) return;
-
             setText(
                 "[data-cart-available]",
                 data.availableCount
@@ -188,8 +196,7 @@
                 checkout.dataset.canCheckout =
                     String(data.canCheckout);
 
-                // Chưa triển khai đặt mua
-                checkout.disabled = true;
+                checkout.disabled = !data.canCheckout;
             }
         }
 
@@ -238,7 +245,7 @@
                 && Number.isInteger(data.unavailableCount)
                 && data.unavailableCount >= 0
                 && data.availableCount
-                    + data.unavailableCount === data.cartCount
+                + data.unavailableCount === data.cartCount
                 && typeof data.totalPrice === "number"
                 && Number.isFinite(data.totalPrice)
                 && data.totalPrice >= 0
@@ -325,7 +332,7 @@
                     || !Number.isInteger(data.cartCount)
                     || data.cartCount < 0
                     || new Set(data.propertyIds).size
-                        !== data.cartCount) {
+                    !== data.cartCount) {
 
                     throw new Error(
                         "Dữ liệu giỏ hàng không hợp lệ."

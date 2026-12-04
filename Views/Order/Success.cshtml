@@ -1,0 +1,176 @@
+
+@using System.Globalization
+@model Order
+
+@{
+    ViewData["Title"] = "Đặt mua thành công";
+
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/order.css"
+          asp-append-version="true" />
+}
+
+<div class="hv-order-page">
+
+    <div class="container">
+
+        <section class="hv-order-success">
+
+            <div class="hv-order-success-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m5 12 4 4L19 6" />
+
+                </svg>
+
+            </div>
+
+            <h1>Đặt mua thành công!</h1>
+
+            <p class="hv-order-success-description">
+                Yêu cầu giao dịch của bạn đã được ghi nhận.
+                HomeViet sẽ liên hệ để xác nhận thông tin.
+            </p>
+
+            <div class="hv-order-code">
+
+                <span>Mã đơn hàng</span>
+
+                <strong>@Model.OrderCode</strong>
+
+            </div>
+
+            <div class="hv-order-receipt">
+
+                <div>
+                    <span>Khách hàng</span>
+                    <strong>@Model.CustomerName</strong>
+                </div>
+
+                <div>
+                    <span>Số điện thoại</span>
+                    <strong>@Model.CustomerPhone</strong>
+                </div>
+
+                <div>
+                    <span>Email</span>
+                    <strong>@Model.CustomerEmail</strong>
+                </div>
+
+                <div>
+                    <span>Ngày đặt mua</span>
+
+                    <strong>
+                        @Model.CreatedAt.ToString(
+                            "dd/MM/yyyy HH:mm")
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Số bất động sản</span>
+
+                    <strong>
+                        @Model.OrderDetails.Count
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Phương thức giao dịch</span>
+
+                    <strong>
+                        @Model.PaymentMethod
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Trạng thái đơn hàng</span>
+
+                    <strong class="hv-order-pending">
+                        @(Model.Status switch
+                        {
+                            0 => "Chờ xác nhận",
+                            1 => "Đã xác nhận",
+                            2 => "Đã đặt cọc",
+                            3 => "Hoàn thành",
+                            4 => "Đã hủy",
+                            _ => "Chưa xác định"
+                        })
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="hv-order-receipt-items">
+
+                <h2>Bất động sản đã đặt mua</h2>
+
+                @foreach (var item in Model.OrderDetails)
+                {
+                    <div class="hv-order-receipt-item">
+
+                        <span>@item.PropertyName</span>
+
+                        <strong>
+                            @((item.FinalPrice ??
+                                (item.UnitPrice -
+                                 item.DiscountAmount))
+                                .ToString("N0", vi)) đ
+                        </strong>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="hv-order-total">
+
+                <span>Tổng giá trị đơn hàng</span>
+
+                <strong>
+                    @Model.TotalAmount.ToString("N0", vi) đ
+                </strong>
+
+            </div>
+
+            <p class="hv-order-help">
+                Yêu cầu đặt mua không đồng nghĩa
+                với việc đã thanh toán hoặc hoàn tất
+                chuyển quyền sở hữu bất động sản.
+            </p>
+
+            <div class="hv-order-success-actions">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="hv-order-secondary">
+
+                    Về trang chủ
+
+                </a>
+
+                <a asp-controller="Property"
+                   asp-action="Index"
+                   class="hv-order-primary">
+
+                    Tiếp tục khám phá
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
