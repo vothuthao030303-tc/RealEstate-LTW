@@ -483,3 +483,7 @@ $RECYCLE.BIN/
 
 # Deployment
 publish/
+
+# HomeViet - Admin4 icon assets
+!/wwwroot/admin/icon/
+!/wwwroot/admin/icon/**
