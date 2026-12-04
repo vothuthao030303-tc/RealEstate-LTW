@@ -1,0 +1,19 @@
+@{
+    var authenticated =
+        User.Identity?.IsAuthenticated == true;
+}
+
+<div id="hvCartConfig" hidden data-authenticated="@(authenticated ? "true" : "false")"
+     data-add-url="@Url.Action("Add", "Cart", new { area = "" })"
+     data-remove-url="@Url.Action("Remove", "Cart", new { area = "" })"
+     data-ids-url="@Url.Action("GetIds", "Cart", new { area = "" })"
+     data-summary-url="@Url.Action("Summary", "Cart", new { area = "" })"
+     data-index-url="@Url.Action("Index", "Cart", new { area = "" })"
+     data-login-url="@Url.Action("Login", "Account", new { area = "" })">
+
+    @if (authenticated)
+    {
+        @Html.AntiForgeryToken()
+    }
+
+</div>

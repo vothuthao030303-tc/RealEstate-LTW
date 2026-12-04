@@ -324,21 +324,54 @@
         margin-bottom: 8px;
     }
 
-    .hv-detail-address,
-    .hv-detail-views {
-        align-items: center;
-        gap: 4px;
+    .hv-detail-heading-content {
+        width: 100%;
+        min-width: 0;
     }
 
-    .hv-detail-address svg,
-    .hv-detail-views svg {
+    .hv-detail-address {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+        gap: 6px;
+        width: 100%;
+        line-height: 1.5;
+    }
+
+    /* Icon địa chỉ */
+    .hv-detail-address > svg {
         width: 14px;
         height: 14px;
-        flex: 0 0 14px;
-        margin: 0;
+        flex-shrink: 0;
+        margin-top: 2px;
     }
 
-    .hv-detail-views {
+    /* Nội dung địa chỉ */
+    .hv-detail-address > span:first-of-type {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Lượt xem */
+    .hv-detail-address .hv-detail-view-count {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 5px;
+        margin: 0 0 0 4px;
+        white-space: nowrap;
+        line-height: 1.5;
+    }
+
+    /* Icon lượt xem */
+    .hv-detail-view-count svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+    }
+
+    .hv-detail-view-count > span {
         white-space: nowrap;
     }
 

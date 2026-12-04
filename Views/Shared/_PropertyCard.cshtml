@@ -50,8 +50,13 @@
                 <span>@Model.Price.ToString("N0") đ</span>
             }
         </div>
-        <a asp-area="" asp-controller="Property" asp-action="Detail" asp-route-id="@Model.Id" class="property-button">
-            Xem chi tiết
-        </a>
+
+        <div class="hv-property-actions">
+            <a asp-area="" asp-controller="Property" asp-action="Detail" asp-route-id="@Model.Id"
+               class="property-button">
+                Xem chi tiết
+            </a>
+            <partial name="_CartButton" model="Model.Id" />
+        </div>
     </div>
 </article>
