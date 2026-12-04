@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Tổng quan quản trị";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - HomeViet</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .dashboard {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #0b747b;
+        }
+
+        .success {
+            color: #198754;
+        }
+
+        a {
+            color: #0b747b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <h1>HomeViet Admin</h1>
+
+        <h2>Tổng quan quản trị</h2>
+
+        <p class="success">
+            Khởi tạo khu vực quản trị thành công.
+        </p>
+
+        <p>
+            Hệ thống quản lý mua bán bất động sản HomeViet.
+        </p>
+
+        <a asp-area="" asp-controller="Home" asp-action="Index">
+            Quay về trang chủ
+        </a>
+    </div>
+</body>
+
+</html>
