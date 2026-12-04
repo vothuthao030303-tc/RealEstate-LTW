@@ -3,6 +3,7 @@ using RealEstate.Models;
 using RealEstate.Repositories.Interfaces;
 using RealEstate.Services.Interfaces;
 using RealEstate.ViewModels;
+using RealEstate.Helpers;
 
 namespace RealEstate.Services
 {
@@ -90,6 +91,76 @@ namespace RealEstate.Services
         public async Task<Property?> GetDetailAsync(int id)
         {
             return await _repository.GetDetailAsync(id);
+        }
+
+        public async Task<PropertyDetailViewModel?> GetDetailViewModelAsync(int id)
+        {
+            // Kiểm tra ID hợp lệ
+            if (id <= 0)
+                return null;
+            // Lấy thông tin bất động sản
+            var property = await GetDetailAsync(id);
+            // Không tồn tại hoặc không còn khả dụng
+            if (property == null)
+                return null;
+            // Lấy danh sách hình ảnh hợp lệ
+            var images = property.PropertyImages
+                .Where(i => ImageUrlHelper.IsValid(i.ImageUrl))
+                .OrderBy(i => i.SortOrder)
+                .ThenBy(i => i.Id)
+                .ToList();
+            // Chuẩn hóa URL hình ảnh
+            foreach (var image in images)
+            {
+                image.ImageUrl = ImageUrlHelper.Normalize(image.ImageUrl);
+            }
+            // Lấy danh sách tiện ích đang hoạt động
+            var amenities = property.Amenities
+                .Where(a => a.IsActive)
+                .OrderBy(a => a.Name)
+                .ThenBy(a => a.Id)
+                .ToList();
+            // Lấy tối đa 4 bất động sản liên quan
+            var relatedProperties = await GetRelatedAsync(property.Id, property.CategoryId, 4);
+            // Xác định ảnh chính
+            string mainImageUrl;
+            if (!string.IsNullOrWhiteSpace(property.Thumbnail))
+            {
+                mainImageUrl = property.Thumbnail;
+            }
+            else if (images.Count > 0)
+            {
+                mainImageUrl = images[0].ImageUrl;
+            }
+            else
+            {
+                mainImageUrl = ImageUrlHelper.Fallback;
+            }
+            // Tổng hợp dữ liệu cho giao diện Detail
+            return new PropertyDetailViewModel
+            {
+                Property = property,
+                Images = images,
+                Amenities = amenities,
+                RelatedProperties = relatedProperties,
+                MainImageUrl = mainImageUrl
+            };
+        }
+
+        // Ghi nhận lượt xem
+        public async Task<bool> IncrementViewCountAsync(int id)
+        {
+            if (id <= 0)
+                return false;
+            return await _repository.IncrementViewCountAsync(id);
+        }
+
+        // Lấy lượt xem mới nhất
+        public async Task<int?> GetViewCountAsync(int id)
+        {
+            if (id <= 0)
+                return null;
+            return await _repository.GetViewCountAsync(id);
         }
 
         public async Task<List<Property>> GetFeaturedAsync(int count)

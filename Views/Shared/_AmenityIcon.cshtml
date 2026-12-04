@@ -1,0 +1,65 @@
+@model RealEstate.Models.Amenity
+
+@{
+    var iconKey = Model.Name.Trim().ToLowerInvariant();
+}
+
+<svg class="hv-amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    @switch (iconKey)
+    {
+        case "bãi đỗ xe":
+            <path d="m5 11 1.5-5h11l1.5 5" />
+            <rect x="3" y="11" width="18" height="7" rx="2" />
+            <path d="M5 18v2M19 18v2M7 14h2M15 14h2" />
+            break;
+        case "an ninh":
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+            <path d="m9 12 2 2 4-4" />
+            break;
+        case "công viên":
+            <path d="m12 2-6 8h3l-5 7h16l-5-7h3Z" />
+            <path d="M12 17v5" />
+            break;
+        case "hồ bơi":
+            <path d="M7 12V5a2 2 0 0 1 4 0v7" />
+            <path d="M11 8h6M17 12V5a2 2 0 0 1 4 0" />
+            <path d="M2 15c2-3 3 3 5 0s3 3 5 0 3 3 5 0 3 3 5 0" />
+            <path d="M2 20c2-3 3 3 5 0s3 3 5 0 3 3 5 0 3 3 5 0" />
+            break;
+        case "phòng gym":
+            <path d="M6 8v8M3 10v4M18 8v8M21 10v4" />
+            <path d="M6 12h12M3 12h3M18 12h3" />
+            break;
+        case "thang máy":
+            <rect x="3" y="2" width="18" height="20" rx="2" />
+            <path d="M12 2v20" />
+            <path d="M8 15V8m-2 2 2-2 2 2" />
+            <path d="M16 9v7m-2-2 2 2 2-2" />
+            break;
+        case "siêu thị":
+            <path d="M2 3h3l3 13h11l3-9H6" />
+            <circle cx="9" cy="20" r="1.5" />
+            <circle cx="18" cy="20" r="1.5" />
+            break;
+        case "trường học gần":
+            <path d="m2 9 10-5 10 5-10 5Z" />
+            <path d="M6 11v6c3 3 9 3 12 0v-6" />
+            <path d="M22 9v7" />
+            break;
+        case "ban công":
+            <rect x="5" y="3" width="14" height="13" rx="1" />
+            <path d="M12 3v13M3 12h18M3 21h18" />
+            <path d="M4 12v9M9 12v9M15 12v9M20 12v9" />
+            break;
+        case "sân vườn":
+            <path d="M12 22v-9" />
+            <path d="M12 17C5 17 3 13 3 7c6 0 9 4 9 10Z" />
+            <path d="M12 13c0-6 3-10 9-10 0 6-3 10-9 10Z" />
+            break;
+        default:
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 3 3 5-6" />
+            break;
+    }
+</svg>

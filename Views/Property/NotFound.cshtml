@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Không tìm thấy bất động sản";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/property-detail.css" asp-append-version="true" />
+}
+
+<div class="hv-property-error">
+    <div class="container">
+        <section class="hv-property-error-card" aria-labelledby="propertyErrorTitle">
+            <div class="hv-property-error-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v11H3Z" />
+                    <path d="M9 21v-7h6v7" />
+                </svg>
+            </div>
+            <span class="hv-property-error-code">404</span>
+            <h1 id="propertyErrorTitle">Không tìm thấy bất động sản</h1>
+            <p>Bất động sản này không tồn tại hoặc hiện không còn khả dụng. Bạn có thể khám phá các bất động sản khác
+                trên HomeViet.
+            </p>
+            <div class="hv-property-error-actions">
+                <a asp-controller="Property" asp-action="Index" class="hv-error-btn hv-error-btn-primary">Khám phá bất
+                    động sản</a>
+                    <a asp-controller="Home" asp-action="Index" class="hv-error-btn hv-error-btn-outline">Về trang chủ</a>
+                </div>
+            </section>
+        </div>
+    </div>
