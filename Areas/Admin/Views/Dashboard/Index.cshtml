@@ -1,0 +1,6 @@
+@model List<Order>
+@using RealEstate.Helpers
+@{ ViewData["Title"]="Dashboard"; }
+<h1>Tổng quan</h1><div class="metrics"><article>Bất động sản<strong>@ViewBag.Properties</strong></article><article>Đang bán<strong>@ViewBag.Available</strong></article><article>Tài khoản<strong>@ViewBag.Accounts</strong></article><article>Đơn chờ xác nhận<strong>@ViewBag.Pending</strong></article><article>Giá trị đơn hoàn thành<strong>@(((decimal)ViewBag.Revenue).ToString("N0")) đ</strong></article></div>
+<h2>Đơn hàng theo trạng thái</h2><div class="panel">@foreach(var item in (List<KeyValuePair<byte,int>>)ViewBag.StatusCounts){<p>@OrderStatusHelper.GetName(item.Key): <strong>@item.Value</strong></p><progress value="@item.Value" max="@Math.Max(1,((List<KeyValuePair<byte,int>>)ViewBag.StatusCounts).Sum(x=>x.Value))"></progress>}</div>
+<h2>Đơn gần đây</h2><div class="table-responsive"><table class="table"><thead><tr><th>Mã</th><th>Trạng thái</th><th>Tổng tiền</th></tr></thead><tbody>@foreach(var o in Model){<tr><td><a asp-controller="Manage" asp-action="Edit" asp-route-kind="orders" asp-route-id="@o.Id">@o.OrderCode</a></td><td>@OrderStatusHelper.GetName(o.Status)</td><td>@o.TotalAmount.ToString("N0") đ</td></tr>}</tbody></table></div>

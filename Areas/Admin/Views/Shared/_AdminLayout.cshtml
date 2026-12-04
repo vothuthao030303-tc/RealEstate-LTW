@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - HomeViet Admin</title>
+
+    <link rel="icon" href="@Url.Content("~/images/favicon.png")" />
+
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/admin.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/css/toast.css")" asp-append-version="true" />
+</head>
+
+
+<body>
+    <div class="admin-shell">
+        <aside><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><img src="~/images/logo.png"
+                                                                                          alt="HomeViet" /> Quản trị</a>
+            <nav><a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                <details open>
+                    <summary>Quản lý dữ liệu</summary><a asp-controller="Manage" asp-action="Index"
+                                                         asp-route-kind="categories">Danh mục</a><a asp-controller="Manage" asp-action="Index"
+                                                               asp-route-kind="properties">Bất động sản và ảnh</a><a asp-controller="Manage" asp-action="Index"
+                                                                          asp-route-kind="amenities">Tiện ích</a>
+                </details>
+                <details open>
+                    <summary>Giao dịch</summary><a asp-controller="Manage" asp-action="Index"
+                                                   asp-route-kind="orders">Đơn hàng</a><a asp-controller="Manage" asp-action="Index"
+                                                           asp-route-kind="accounts">Tài khoản</a><a asp-controller="Manage" asp-action="Export">Xuất báo
+                    cáo CSV</a>
+                </details><a asp-area="" asp-controller="Home" asp-action="Index">Về website</a>
+            </nav>
+        </aside>
+        <main>
+            <header><strong>HomeViet Admin</strong><span>@User.Identity?.Name</span>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post"><button
+                    class="btn btn-outline-danger">Đăng xuất</button></form>
+                </header>
+                <section class="admin-content">@RenderBody()</section>
+            </main>
+        </div>
+        <partial name="~/Views/Shared/_Toast.cshtml" />
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/js/toast.js"></script>@await RenderSectionAsync("Scripts", required: false)
+    </body>
+
+</html>

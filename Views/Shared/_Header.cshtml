@@ -109,6 +109,7 @@
                                     <span class="hv-favorite-count" data-favorite-count hidden>0</span>
                                 </a>
 
+                                @if (User.IsInRole("Admin")) { <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="hv-account-item">Trang quản trị</a> }
                                 <div class="hv-account-divider"></div>
                                 <form asp-controller="Account" asp-action="Logout" asp-antiforgery="true" method="post">
                                     <button type="submit" class="hv-account-item hv-account-logout">
