@@ -810,6 +810,35 @@ input:focus-visible {
     z-index: 1100;
 }
 
+/* Admin access */
+.hv-admin-access {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    background: #e0f0f0;
+    color: #0b747b !important;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hv-admin-access svg {
+    flex-shrink: 0;
+}
+
+.hv-admin-access:hover {
+    background: #0b747b;
+    color: #ffffff !important;
+}
+
+.hv-admin-access:focus-visible {
+    outline: 2px solid #0b747b;
+    outline-offset: 2px;
+}
+
 /* Thông tin tài khoản */
 .hv-account-heading {
     display: flex;

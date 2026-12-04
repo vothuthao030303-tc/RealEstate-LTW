@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HomeViet Admin</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="~/images/favicon.png" asp-append-version="true" />
+    <!-- Admin4 CSS -->
+    <link rel="stylesheet" href="~/admin/css/animate.min.css" />
+    <link rel="stylesheet" href="~/admin/css/animation.css" />
+    <link rel="stylesheet" href="~/admin/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/admin/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="~/admin/css/style.css" />
+    <!-- Fonts and Icons -->
+    <link rel="stylesheet" href="~/admin/font/fonts.css" />
+    <link rel="stylesheet" href="~/admin/icon/style.css" />
+    <!-- SweetAlert -->
+    <link rel="stylesheet" href="~/admin/css/sweetalert.min.css" />
+    <!-- HomeViet Custom CSS -->
+    <link rel="stylesheet" href="~/admin/css/homeviet-admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="body">
+    <div id="wrapper">
+        <div id="page">
+            <div class="layout-wrap">
+                <!-- Sidebar -->
+                <partial name="_AdminSidebar" />
+                <div class="section-content-right">
+                    <!-- Header -->
+                    <partial name="_AdminHeader" />
+                    <!-- Main Content -->
+                    <div class="main-content">
+                        <div class="main-content-inner">
+                            <div class="main-content-wrap">
+                                @RenderBody()
+                            </div>
+                        </div>
+                        <!-- Footer -->
+                        <partial name="_AdminFooter" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin4 JavaScript -->
+    <script src="~/admin/js/jquery.min.js"></script>
+    <script src="~/admin/js/bootstrap.min.js"></script>
+    <script src="~/admin/js/bootstrap-select.min.js"></script>
+    <script src="~/admin/js/sweetalert.min.js"></script>
+    <script src="~/admin/js/apexcharts/apexcharts.js"></script>
+    <script src="~/admin/js/main.js"></script>
+    <!-- HomeViet Custom JavaScript -->
+    <script src="~/admin/js/homeviet-admin.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

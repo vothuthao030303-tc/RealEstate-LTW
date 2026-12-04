@@ -1,66 +1,154 @@
 @{
     ViewData["Title"] = "Tổng quan quản trị";
-    Layout = null;
+    Layout = "_AdminLayout";
 }
 
-<!DOCTYPE html>
-<html lang="vi">
+<!-- Tiêu đề -->
+<div class="hv-dashboard-heading">
 
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <h3>Tổng quan quản trị</h3>
 
-    <title>@ViewData["Title"] - HomeViet</title>
+    <p>
+        Chào mừng đến với hệ thống quản trị HomeViet.
+    </p>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
-        }
+</div>
 
-        .dashboard {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 900px;
-            margin: auto;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
+<!-- Thẻ thống kê -->
+<div class="hv-stat-grid">
 
-        h1 {
-            color: #0b747b;
-        }
+    <!-- Bất động sản -->
+    <div class="hv-stat-card">
 
-        .success {
-            color: #198754;
-        }
+        <div class="hv-stat-icon">
+            <i class="icon-layers"></i>
+        </div>
 
-        a {
-            color: #0b747b;
-        }
-    </style>
-</head>
+        <div class="hv-stat-label">
+            Tổng bất động sản
+        </div>
 
-<body>
-    <div class="dashboard">
-        <h1>HomeViet Admin</h1>
+        <div class="hv-stat-value">—</div>
 
-        <h2>Tổng quan quản trị</h2>
+        <div class="hv-stat-note">
+            Chưa kết nối thống kê
+        </div>
 
-        <p class="success">
-            Khởi tạo khu vực quản trị thành công.
-        </p>
-
-        <p>
-            Hệ thống quản lý mua bán bất động sản HomeViet.
-        </p>
-
-        <a asp-area="" asp-controller="Home" asp-action="Index">
-            Quay về trang chủ
-        </a>
     </div>
-</body>
 
-</html>
+    <!-- Tài khoản -->
+    <div class="hv-stat-card">
+
+        <div class="hv-stat-icon">
+            <i class="icon-user"></i>
+        </div>
+
+        <div class="hv-stat-label">
+            Tổng tài khoản
+        </div>
+
+        <div class="hv-stat-value">—</div>
+
+        <div class="hv-stat-note">
+            Chưa kết nối thống kê
+        </div>
+
+    </div>
+
+    <!-- Đơn hàng -->
+    <div class="hv-stat-card">
+
+        <div class="hv-stat-icon">
+            <i class="icon-shopping-cart"></i>
+        </div>
+
+        <div class="hv-stat-label">
+            Tổng đơn hàng
+        </div>
+
+        <div class="hv-stat-value">—</div>
+
+        <div class="hv-stat-note">
+            Chưa kết nối thống kê
+        </div>
+
+    </div>
+
+    <!-- Doanh thu -->
+    <div class="hv-stat-card">
+
+        <div class="hv-stat-icon">
+            <i class="icon-file-plus"></i>
+        </div>
+
+        <div class="hv-stat-label">
+            Tổng doanh thu
+        </div>
+
+        <div class="hv-stat-value">—</div>
+
+        <div class="hv-stat-note">
+            Chưa kết nối thống kê
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Nội dung Dashboard -->
+<div class="hv-dashboard-grid">
+
+    <!-- Biểu đồ -->
+    <section class="hv-panel">
+
+        <h5>Thống kê hoạt động</h5>
+
+        <div class="hv-empty-state">
+
+            <i class="icon-grid"></i>
+
+            <p>
+                Chưa có dữ liệu thống kê được kết nối.
+            </p>
+
+            <p>
+                Biểu đồ sẽ được cập nhật khi hoàn thành
+                chức năng Dashboard.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Trạng thái -->
+    <section class="hv-panel">
+
+        <h5>Trạng thái hệ thống</h5>
+
+        <div class="hv-system-status">
+            <span class="hv-status-dot"></span>
+            <span>Giao diện Admin đang hoạt động</span>
+        </div>
+
+        <div class="hv-system-note">
+            Khu vực quản trị HomeViet đã được khởi tạo
+            và tích hợp giao diện Admin4.
+        </div>
+
+        <hr />
+
+        <div class="hv-system-note">
+            Phiên bản: 1.0
+        </div>
+
+        <div class="hv-system-note">
+            Nền tảng: ASP.NET Core MVC .NET 8
+        </div>
+
+        <div class="hv-system-note">
+            Cơ sở dữ liệu: Microsoft SQL Server
+        </div>
+
+    </section>
+
+</div>

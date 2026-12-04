@@ -1,0 +1,112 @@
+<div class="header-dashboard">
+
+    <div class="wrap">
+
+        <div class="header-left">
+
+            <!-- Logo Mobile -->
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="homeviet-mobile-brand">
+
+                <img src="~/images/logo.png" asp-append-version="true" class="homeviet-admin-logo" alt="HomeViet" />
+            </a>
+            <div class="homeviet-header-title">
+                Trang quản trị
+            </div>
+
+        </div>
+
+        <div class="header-grid">
+
+            <!-- Thông báo -->
+            <div class="popup-wrap message type-header">
+
+                <div class="dropdown">
+
+                    <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="Thông báo">
+
+                        <span class="header-item">
+                            <i class="icon-bell"></i>
+                        </span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end has-content">
+
+                        <li>
+                            <h6>Thông báo</h6>
+                        </li>
+
+                        <li>
+                            <div class="homeviet-notification-empty">
+                                Chưa có thông báo.
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tài khoản -->
+            <div class="popup-wrap user type-header">
+
+                <div class="dropdown">
+
+                    <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        <span class="header-user wg-user">
+
+                            <span class="homeviet-avatar">
+                                <i class="icon-user"></i>
+                            </span>
+
+                            <span class="flex flex-column">
+
+                                <span class="body-title mb-2">
+                                    @(User.Identity?.Name ?? "Khách")
+                                </span>
+
+                                <span class="text-tiny">
+                                    Khu vực quản trị
+                                </span>
+
+                            </span>
+                        </span>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="user-item" href="#" data-coming-soon>
+
+                                <div class="icon">
+                                    <i class="icon-user"></i>
+                                </div>
+
+                                <div class="body-title-2">
+                                    Thông tin tài khoản
+                                </div>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="user-item" asp-area="" asp-controller="Home" asp-action="Index">
+
+                                <div class="icon">
+                                    <i class="icon-menu-left"></i>
+                                </div>
+
+                                <div class="body-title-2">
+                                    Về trang chủ
+                                </div>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

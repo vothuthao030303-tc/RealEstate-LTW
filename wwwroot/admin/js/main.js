@@ -39,7 +39,7 @@
 
   var menuleft = function () {
     if ($('div').hasClass('section-menu-left')) {
-      var bt =$(".section-menu-left").find(".has-children");
+      var bt = $(".section-menu-left").find(".has-children");
       bt.on("click", function () {
         var args = { duration: 200 };
         if ($(this).hasClass("active")) {
@@ -52,56 +52,116 @@
           $(this).addClass("active");
         }
       });
-      $('.sub-menu-item').on('click', function(event){
+      $('.sub-menu-item').on('click', function (event) {
         event.stopPropagation();
       });
     }
   };
 
-  var tabs = function(){
-    $('.widget-tabs').each(function(){
-        $(this).find('.widget-content-tab').children().hide();
-        $(this).find('.widget-content-tab').children(".active").show();
-        $(this).find('.widget-menu-tab').find('li').on('click',function(){
-            var liActive = $(this).index();
-            var contentActive=$(this).siblings().removeClass('active').parents('.widget-tabs').find('.widget-content-tab').children().eq(liActive);
-            contentActive.addClass('active').fadeIn("slow");
-            contentActive.siblings().removeClass('active');
-            $(this).addClass('active').parents('.widget-tabs').find('.widget-content-tab').children().eq(liActive).siblings().hide();
-        });
+  var tabs = function () {
+    $('.widget-tabs').each(function () {
+      $(this).find('.widget-content-tab').children().hide();
+      $(this).find('.widget-content-tab').children(".active").show();
+      $(this).find('.widget-menu-tab').find('li').on('click', function () {
+        var liActive = $(this).index();
+        var contentActive = $(this).siblings().removeClass('active').parents('.widget-tabs').find('.widget-content-tab').children().eq(liActive);
+        contentActive.addClass('active').fadeIn("slow");
+        contentActive.siblings().removeClass('active');
+        $(this).addClass('active').parents('.widget-tabs').find('.widget-content-tab').children().eq(liActive).siblings().hide();
+      });
     });
   };
 
-  $('ul.dropdown-menu.has-content').on('click', function(event){
+  $('ul.dropdown-menu.has-content').on('click', function (event) {
     event.stopPropagation();
   });
-  $('.button-close-dropdown').on('click', function(){
+  $('.button-close-dropdown').on('click', function () {
     $(this).closest('.dropdown').find('.dropdown-toggle').removeClass('show');
     $(this).closest('.dropdown').find('.dropdown-menu').removeClass('show');
   });
 
   var progresslevel = function () {
     if ($('div').hasClass('progress-level-bar')) {
-    var bars = document.querySelectorAll('.progress-level-bar > span');
-    setInterval(function(){
-    bars.forEach(function(bar){
-      var t1 = parseFloat(bar.dataset.progress);
-      var t2 = parseFloat(bar.dataset.max);
-      var getWidth = ( t1 / t2) * 100;
-      bar.style.width = getWidth + '%';
-    });
-    }, 500);
-  }}
+      var bars = document.querySelectorAll('.progress-level-bar > span');
+      setInterval(function () {
+        bars.forEach(function (bar) {
+          var t1 = parseFloat(bar.dataset.progress);
+          var t2 = parseFloat(bar.dataset.max);
+          var getWidth = (t1 / t2) * 100;
+          bar.style.width = getWidth + '%';
+        });
+      }, 500);
+    }
+  }
 
   var collapse_menu = function () {
-    $(".button-show-hide").on("click", function () {
-      $('.layout-wrap').toggleClass('full-width');
-    })
-  }
+
+    var layout = $(".layout-wrap");
+
+    function updateSidebar(collapsed) {
+
+      layout.removeClass("full-width");
+
+      layout.toggleClass(
+        "sidebar-collapsed",
+        collapsed
+      );
+
+      $(".button-show-hide").attr({
+        "aria-expanded": String(!collapsed),
+        "aria-label": collapsed
+          ? "Mở rộng Sidebar"
+          : "Thu gọn Sidebar",
+        "title": collapsed
+          ? "Mở rộng Sidebar"
+          : "Thu gọn Sidebar"
+      });
+
+      if (collapsed) {
+        $(".section-menu-left .sub-menu")
+          .stop(true, true)
+          .hide();
+
+        $(".section-menu-left .has-children")
+          .removeClass("active");
+      }
+    }
+
+    // Tablet và Mobile mặc định thu gọn.
+    updateSidebar(window.innerWidth < 1200);
+
+    // Đóng/mở trạng thái thu gọn.
+    $(".button-show-hide").on("click", function (event) {
+
+      event.preventDefault();
+
+      updateSidebar(
+        !layout.hasClass("sidebar-collapsed")
+      );
+    });
+
+    // Nhấn menu cha khi Sidebar đang thu gọn.
+    $(".section-menu-left .menu-item-button")
+      .on("click", function () {
+
+        if (layout.hasClass("sidebar-collapsed")) {
+          updateSidebar(false);
+        }
+      });
+
+    // Điều chỉnh khi chuyển kích thước màn hình.
+    var breakpoint = window.matchMedia(
+      "(max-width: 1199px)"
+    );
+
+    breakpoint.addEventListener("change", function (event) {
+      updateSidebar(event.matches);
+    });
+  };
 
   var fullcheckbox = function () {
     $('.total-checkbox').on('click', function () {
-      if ( $(this).is(':checked') ) {
+      if ($(this).is(':checked')) {
         $(this).closest('.wrap-checkbox').find('.checkbox-item').prop('checked', true);
       } else {
         $(this).closest('.wrap-checkbox').find('.checkbox-item').prop('checked', false);
@@ -109,7 +169,7 @@
     });
   };
 
-  var showpass = function() {
+  var showpass = function () {
     $(".show-pass").on("click", function () {
       $(this).toggleClass("active");
       var input = $(this).parents(".password").find(".password-input");
@@ -122,7 +182,7 @@
     });
   }
 
-  var gallery = function() {
+  var gallery = function () {
     $(".button-list-style").on("click", function () {
       $(".wrap-gallery-item").addClass("list");
     });
@@ -131,7 +191,7 @@
     });
   }
 
-  var coppy = function() {
+  var coppy = function () {
     $(".button-coppy").on("click", function () {
       myFunction()
     });
@@ -162,50 +222,54 @@
     }
   }
 
-  var box_search=function(){
-        
-    $(document).on('click',function(e){
-      var clickID=e.target.id;if((clickID!=='s')){
-          $('.box-content-search').removeClass('active');
-      }});
-    $(document).on('click',function(e){
-        var clickID=e.target.class;if((clickID!=='a111')){
-            $('.show-search').removeClass('active');
-    }});
-        
-    $('.show-search').on('click',function(event){
-      event.stopPropagation();}
+  var box_search = function () {
+
+    $(document).on('click', function (e) {
+      var clickID = e.target.id; if ((clickID !== 's')) {
+        $('.box-content-search').removeClass('active');
+      }
+    });
+    $(document).on('click', function (e) {
+      var clickID = e.target.class; if ((clickID !== 'a111')) {
+        $('.show-search').removeClass('active');
+      }
+    });
+
+    $('.show-search').on('click', function (event) {
+      event.stopPropagation();
+    }
     );
-    $('.search-form').on('click',function(event){
-      event.stopPropagation();}
+    $('.search-form').on('click', function (event) {
+      event.stopPropagation();
+    }
     );
-    var input =  $('.header-dashboard').find('.form-search').find('input');
-    input.on('input', function() {
+    var input = $('.header-dashboard').find('.form-search').find('input');
+    input.on('input', function () {
       if ($(this).val().trim() !== '') {
         $('.box-content-search').addClass('active');
       } else {
         $('.box-content-search').removeClass('active');
       }
     });
-   
+
   }
 
-  var retinaLogos = function() {
+  var retinaLogos = function () {
     var retina = window.devicePixelRatio > 1 ? true : false;
-      if(retina) {
-        if ($(".dark-theme").length > 0) {
-          $('#logo_header').attr({src:'images/logo/logo.png',width:'154px',height:'52px'});
-        } else {
-          $('#logo_header').attr({src:'images/logo/logo.png',width:'154px',height:'52px'});
-        }
+    if (retina) {
+      if ($(".dark-theme").length > 0) {
+        $('#logo_header').attr({ src: 'images/logo/logo.png', width: '154px', height: '52px' });
+      } else {
+        $('#logo_header').attr({ src: 'images/logo/logo.png', width: '154px', height: '52px' });
       }
-  };  
+    }
+  };
 
   var preloader = function () {
     setTimeout(function () {
-    $("#preload").fadeOut("slow", function () {
+      $("#preload").fadeOut("slow", function () {
         $(this).remove();
-    });
+      });
     }, 1000);
   };
 
@@ -226,7 +290,7 @@
     box_search();
     retinaLogos();
     preloader();
-    
+
   });
 
 })(jQuery);
