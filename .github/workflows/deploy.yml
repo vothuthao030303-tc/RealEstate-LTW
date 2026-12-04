@@ -1,3 +1,4 @@
+
 name: HomeViet CI/CD
 
 on:
@@ -16,32 +17,39 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: windows-latest
+    timeout-minutes: 30
 
     steps:
+      # 1. Lay ma nguon
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
+      # 2. Cai dat .NET 8
       - name: Setup .NET 8
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
 
+      # 3. Khoi phuc thu vien
       - name: Restore
         run: dotnet restore RealEstate.csproj
 
+      # 4. Build project
       - name: Build
         run: dotnet build RealEstate.csproj -c Release --no-restore
 
+      # 5. Publish project
       - name: Publish
         run: dotnet publish RealEstate.csproj -c Release --no-build --self-contained false -o ./publish
 
+      # 6. Cau hinh Database
       - name: Configure database
         shell: pwsh
         env:
           DB_CONNECTION_STRING: "${{ secrets.DB_CONNECTION_STRING }}"
         run: |
           if (-not $env:DB_CONNECTION_STRING) {
-            exit 1
+            throw "Missing DB_CONNECTION_STRING"
           }
 
           $config = @{
@@ -50,10 +58,66 @@ jobs:
             }
           }
 
-          $config | ConvertTo-Json -Depth 5 | Set-Content ./publish/appsettings.Production.json -Encoding utf8
+          $config | ConvertTo-Json -Depth 5 |
+            Set-Content ./publish/appsettings.Production.json -Encoding utf8
 
           Remove-Item ./publish/appsettings.Development.json -ErrorAction SilentlyContinue
 
+      # 7. Tam dung website tren Somee
+      - name: Put website offline
+        shell: pwsh
+        env:
+          FTP_SERVER: "${{ secrets.FTP_SERVER }}"
+          FTP_USERNAME: "${{ secrets.FTP_USERNAME }}"
+          FTP_PASSWORD: "${{ secrets.FTP_PASSWORD }}"
+          FTP_SERVER_DIR: "${{ secrets.FTP_SERVER_DIR }}"
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $offlineFile = Join-Path $env:RUNNER_TEMP "app_offline.htm"
+
+          @'
+          <!DOCTYPE html>
+          <html lang="vi">
+          <head>
+              <meta charset="UTF-8">
+              <title>HomeViet - Bao tri</title>
+          </head>
+          <body>
+              <h1>HomeViet dang cap nhat he thong</h1>
+              <p>Vui long quay lai sau it phut.</p>
+          </body>
+          </html>
+          '@ | Set-Content $offlineFile -Encoding utf8
+
+          $directory = $env:FTP_SERVER_DIR.Trim("/")
+          $baseUrl = "ftp://$($env:FTP_SERVER)/"
+
+          if ($directory) {
+            $baseUrl += "$directory/"
+          }
+
+          $credential = "$($env:FTP_USERNAME):$($env:FTP_PASSWORD)"
+
+          curl.exe --fail --silent --show-error `
+            --user "$credential" `
+            --upload-file "$offlineFile" `
+            "${baseUrl}app_offline.htm"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Cannot upload app_offline.htm"
+          }
+
+          Write-Host "Website is offline."
+
+      # 8. Cho IIS giai phong DLL
+      - name: Wait for IIS shutdown
+        shell: pwsh
+        run: |
+          Write-Host "Waiting for IIS to release application files..."
+          Start-Sleep -Seconds 45
+
+      # 9. Trien khai website
       - name: Deploy to Somee
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -64,3 +128,54 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./publish/
+          timeout: 120000
+          log-level: verbose
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/app_offline.htm
+
+      # 10. Khoi dong lai website neu deploy thanh cong
+      - name: Bring website online
+        if: ${{ success() }}
+        shell: pwsh
+        env:
+          FTP_SERVER: "${{ secrets.FTP_SERVER }}"
+          FTP_USERNAME: "${{ secrets.FTP_USERNAME }}"
+          FTP_PASSWORD: "${{ secrets.FTP_PASSWORD }}"
+          FTP_SERVER_DIR: "${{ secrets.FTP_SERVER_DIR }}"
+        run: |
+          $ErrorActionPreference = "Stop"
+
+          $directory = $env:FTP_SERVER_DIR.Trim("/")
+          $baseUrl = "ftp://$($env:FTP_SERVER)/"
+
+          if ($directory) {
+            $baseUrl += "$directory/"
+          }
+
+          $credential = "$($env:FTP_USERNAME):$($env:FTP_PASSWORD)"
+
+          curl.exe --fail --silent --show-error `
+            --user "$credential" `
+            --quote "-DELE app_offline.htm" `
+            --list-only `
+            "$baseUrl"
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Cannot remove app_offline.htm"
+          }
+
+          Write-Host "Website is online."
+
+      # 11. Thong bao thanh cong
+      - name: Deployment successful
+        if: ${{ success() }}
+        run: echo "HomeViet deployment completed successfully."
+
+      # 12. Thong bao that bai
+      - name: Deployment failed
+        if: ${{ failure() }}
+        run: echo "Deployment failed. Check FTP logs and app_offline.htm on Somee."
