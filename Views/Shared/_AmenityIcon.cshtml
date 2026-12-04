@@ -4,6 +4,12 @@
     var iconKey = Model.Name.Trim().ToLowerInvariant();
 }
 
+@if (RealEstate.Helpers.AmenityIconHelper.IsOnline(Model.Icon))
+{
+    <img class="hv-online-amenity" src="@Model.Icon" alt="" loading="lazy" referrerpolicy="no-referrer" data-amenity-online />
+}
+else
+{
 <svg class="hv-amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     @switch (iconKey)
@@ -63,3 +69,5 @@
             break;
     }
 </svg>
+
+}

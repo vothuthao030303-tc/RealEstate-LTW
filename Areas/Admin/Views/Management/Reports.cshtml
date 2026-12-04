@@ -1,0 +1,5 @@
+@model List<RealEstate.ViewModels.Admin.OrderReportRow>
+@using RealEstate.Models
+@using RealEstate.Helpers
+@{ ViewData["Title"]="Thống kê và báo cáo"; }
+<div class="wg-box hv-management hv-module"><h4>Thống kê và báo cáo</h4><p>Tài khoản: @ViewBag.Accounts | Bất động sản: @ViewBag.Properties | Đơn hoàn thành: @ViewBag.Completed</p><p>Giá trị đơn hoàn thành: @(((decimal)ViewBag.Revenue).ToString("N0")) ₫</p><table class="table hv-module-table"><thead><tr><th>Trạng thái</th><th>Số đơn</th><th>Giá trị đơn</th></tr></thead><tbody>@foreach(var r in Model){<tr><td>@OrderStatusHelper.GetName(r.Status)</td><td>@r.Count</td><td>@r.Total.ToString("N0") ₫</td></tr>}</tbody></table></div>

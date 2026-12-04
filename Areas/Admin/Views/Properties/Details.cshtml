@@ -1,0 +1,109 @@
+@model RealEstate.Models.Property
+@using RealEstate.Helpers
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Chi tiết bất động sản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+
+    var details = new (string Label, string Value)[]
+    {
+        ("Mã bất động sản", Model.Id.ToString()),
+        ("Tên bất động sản", Model.Name),
+        ("Slug", Model.Slug),
+        ("Danh mục", Model.Category?.Name ?? "Chưa phân loại"),
+        ("Giá bán", Model.Price.ToString("N0", culture) + " ₫"),
+        ("Diện tích", Model.Area.ToString("0.##", culture) + " m²"),
+        ("Địa chỉ", Model.Address),
+        ("Tỉnh/Thành phố", Model.Province),
+        ("Quận/Huyện", Model.District ?? "Chưa cập nhật"),
+        ("Phường/Xã", Model.Ward ?? "Chưa cập nhật"),
+        ("Phòng ngủ", Model.Bedrooms.ToString()),
+        ("Phòng tắm", Model.Bathrooms.ToString()),
+        ("Số tầng", Model.Floors.ToString()),
+        ("Hướng nhà", Model.Direction ?? "Chưa cập nhật"),
+        ("Pháp lý", Model.LegalStatus ?? "Chưa cập nhật"),
+        ("Trạng thái", PropertyStatusHelper.GetName(Model.Status)),
+        ("Nổi bật", Model.IsFeatured ? "Có" : "Không"),
+        ("Lượt xem", Model.ViewCount.ToString("N0", culture)),
+        ("Ngày tạo", Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")),
+        ("Ngày cập nhật", Model.UpdatedAt?.ToString("dd/MM/yyyy HH:mm")
+            ?? "Chưa cập nhật")
+    };
+}
+
+<div class="homeviet-category-page homeviet-property-page">
+
+    <div class="flex items-center flex-wrap justify-between gap20 mb-27">
+
+        <h3>Chi tiết bất động sản</h3>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="tf-button">
+
+            <i class="icon-edit"></i>
+            Chỉnh sửa
+
+        </a>
+        <a asp-action="Index" class="tf-button style-1">
+            <i class="icon-chevron-left"></i>
+            Quay lại
+        </a>
+
+    </div>
+
+    <div class="wg-box">
+
+        <div class="hv-property-detail-header">
+
+            <img src="@Url.Content(ImageUrlHelper.Normalize(Model.Thumbnail))" alt="@Model.Name"
+                 class="hv-property-detail-image" />
+
+            <div class="hv-property-detail-heading">
+
+                <h4>@Model.Name</h4>
+
+                <div class="hv-property-price">
+                    @Model.Price.ToString("N0", culture) ₫
+                </div>
+
+                <span class="hv-property-status @PropertyStatusHelper.GetCssClass(Model.Status)">
+                    @PropertyStatusHelper.GetName(Model.Status)
+                </span>
+
+                <p>@Model.Address, @Model.Province</p>
+
+            </div>
+
+        </div>
+
+        <div class="hv-property-detail-grid">
+
+            @foreach (var item in details)
+            {
+                <div class="hv-property-detail-item">
+
+                    <div class="hv-property-detail-label">
+                        @item.Label
+                    </div>
+
+                    <div class="hv-property-detail-value">
+                        @item.Value
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="hv-property-description">
+
+            <h5>Mô tả bất động sản</h5>
+
+            <p>@(Model.Description ?? "Chưa có mô tả.")</p>
+
+        </div>
+
+    </div>
+
+</div>

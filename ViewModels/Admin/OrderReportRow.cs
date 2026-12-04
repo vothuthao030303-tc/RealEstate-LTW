@@ -1,0 +1,1 @@
+namespace RealEstate.ViewModels.Admin; public class OrderReportRow { public byte Status {get;set;} public int Count {get;set;} public decimal Total {get;set;} }

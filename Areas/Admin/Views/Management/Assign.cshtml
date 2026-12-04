@@ -1,0 +1,4 @@
+@model RealEstate.Models.Property
+@{ ViewData["Title"]="Quản lý tiện ích"; }
+<div class="wg-box hv-management hv-module"><div class="hv-module-heading"><h4>Quản lý tiện ích</h4><a class="hv-module-button" asp-controller="Properties" asp-action="Edit" asp-route-id="@Model.Id">Quay lại</a></div><p>@Model.Name</p>
+<form asp-action="AssignSave" method="post" class="hv-assign-form"><input type="hidden" name="id" value="@Model.Id"/><div class="hv-amenity-options">@foreach(var item in (List<RealEstate.Models.Amenity>)ViewBag.Amenities){<label><input type="checkbox" name="amenities" value="@item.Id" checked="@Model.Amenities.Any(x=>x.Id==item.Id)"/> @item.Name @(!item.IsActive?"(Ẩn)":"")</label>}</div><button class="hv-module-button hv-module-primary">Lưu tiện ích</button></form></div>

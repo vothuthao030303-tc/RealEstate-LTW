@@ -10,6 +10,10 @@
             currentController,
             "Categories",
             StringComparison.OrdinalIgnoreCase);
+    bool isPropertyActive = string.Equals(
+        currentController,
+        "Properties",
+        StringComparison.OrdinalIgnoreCase);
 }
 
 <div class="section-menu-left" id="adminSidebar">
@@ -81,6 +85,7 @@
 
             <ul class="menu-list">
 
+
                 <!-- Bất động sản -->
                 <li class="menu-item has-children">
 
@@ -91,31 +96,45 @@
                         </div>
 
                         <div class="text">Bất động sản</div>
+
                     </a>
 
                     <ul class="sub-menu">
+
                         <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
+
+                            <a asp-area="Admin" asp-controller="Properties" asp-action="Index"
+                               class="@(isPropertyActive ? "active" : "")">
+
                                 <div class="text">
                                     Danh sách bất động sản
                                 </div>
+
                             </a>
+
                         </li>
 
                         <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
+
+                            <a asp-area="Admin" asp-controller="Properties" asp-action="Create">
+
                                 <div class="text">
                                     Thêm bất động sản
                                 </div>
+
                             </a>
+
                         </li>
+
                     </ul>
+
                 </li>
 
                 <!-- Danh mục -->
-                <li class="menu-item has-children">
+                <li class="menu-item">
 
-                    <a asp-area="Admin" asp-controller="Categories" asp-action="Index">
+                    <a asp-area="Admin" asp-controller="Categories" asp-action="Index"
+                       class="@(isCategoryActive ? "active" : "")">
 
                         <div class="icon">
                             <i class="icon-grid"></i>
@@ -126,151 +145,117 @@
                         </div>
 
                     </a>
-                    <div class="icon">
-                        <i class="icon-layers"></i>
-                    </div>
 
-                    <div class="text">Danh mục</div>
-                </a>
+                </li>
 
-                <ul class="sub-menu">
-                    <li class="sub-menu-item">
-                        <a href="#" data-coming-soon>
-                            <div class="text">
-                                Danh sách danh mục
-                            </div>
-                        </a>
-                    </li>
+                <!-- Hình ảnh và tiện ích -->
+                <li class="menu-item">
+                    <a asp-area="Admin" asp-controller="Management" asp-action="Amenities">
+                        <div class="icon">
+                            <i class="icon-image"></i>
+                        </div>
 
-                    <li class="sub-menu-item">
-                        <a href="#" data-coming-soon>
-                            <div class="text">
-                                Thêm danh mục
-                            </div>
-                        </a>
-                    </li>
-                </ul>
-            </li>
+                        <div class="text">
+                            Hình ảnh và tiện ích
+                        </div>
+                    </a>
+                </li>
 
-            <!-- Hình ảnh và tiện ích -->
-            <li class="menu-item">
-                <a href="#" data-coming-soon>
-                    <div class="icon">
-                        <i class="icon-image"></i>
-                    </div>
+                <!-- Tài khoản -->
+                <li class="menu-item has-children">
 
-                    <div class="text">
-                        Hình ảnh và tiện ích
-                    </div>
-                </a>
-            </li>
+                    <a href="#" class="menu-item-button" aria-expanded="false">
 
-            <!-- Tài khoản -->
-            <li class="menu-item has-children">
+                        <div class="icon">
+                            <i class="icon-user"></i>
+                        </div>
 
-                <a href="#" class="menu-item-button" aria-expanded="false">
+                        <div class="text">Tài khoản</div>
+                    </a>
 
-                    <div class="icon">
-                        <i class="icon-user"></i>
-                    </div>
+                    <ul class="sub-menu">
+                        <li class="sub-menu-item">
+                            <a asp-area="Admin" asp-controller="Management" asp-action="Accounts">
+                                <div class="text">
+                                    Danh sách tài khoản
+                                </div>
+                            </a>
+                        </li>
 
-                    <div class="text">Tài khoản</div>
-                </a>
+                        <li class="sub-menu-item">
+                            <a asp-area="Admin" asp-controller="Management" asp-action="Accounts">
+                                <div class="text">
+                                    Phân quyền tài khoản
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
-                <ul class="sub-menu">
-                    <li class="sub-menu-item">
-                        <a href="#" data-coming-soon>
-                            <div class="text">
-                                Danh sách tài khoản
-                            </div>
-                        </a>
-                    </li>
+                <!-- Đơn hàng -->
+                <li class="menu-item has-children">
 
-                    <li class="sub-menu-item">
-                        <a href="#" data-coming-soon>
-                            <div class="text">
-                                Phân quyền tài khoản
-                            </div>
-                        </a>
-                    </li>
-                </ul>
-            </li>
+                    <a href="#" class="menu-item-button" aria-expanded="false">
 
-            <!-- Đơn hàng -->
-            <li class="menu-item has-children">
+                        <div class="icon">
+                            <i class="icon-shopping-cart"></i>
+                        </div>
 
-                <a href="#" class="menu-item-button" aria-expanded="false">
+                        <div class="text">Đơn hàng</div>
+                    </a>
 
-                    <div class="icon">
-                        <i class="icon-shopping-cart"></i>
-                    </div>
+                    <ul class="sub-menu">
+                        <li class="sub-menu-item">
+                            <a asp-area="Admin" asp-controller="Management" asp-action="Orders">
+                                <div class="text">
+                                    Danh sách đơn hàng
+                                </div>
+                            </a>
+                        </li>
 
-                    <div class="text">Đơn hàng</div>
-                </a>
+                        <li class="sub-menu-item">
+                            <a asp-area="Admin" asp-controller="Management" asp-action="Orders">
+                                <div class="text">
+                                    Theo dõi đơn hàng
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
-                <ul class="sub-menu">
-                    <li class="sub-menu-item">
-                        <a href="#" data-coming-soon>
-                            <div class="text">
-                                Danh sách đơn hàng
-                            </div>
-                        </a>
-                    </li>
+                <!-- Thống kê -->
+                <li class="menu-item">
+                    <a asp-area="Admin" asp-controller="Management" asp-action="Reports">
+                        <div class="icon">
+                            <i class="icon-file-plus"></i>
+                        </div>
 
-                    <li class="sub-menu-item">
-                        <a href="#" data-coming-soon>
-                            <div class="text">
-                                Theo dõi đơn hàng
-                            </div>
-                        </a>
-                    </li>
-                </ul>
-            </li>
+                        <div class="text">
+                            Thống kê và báo cáo
+                        </div>
+                    </a>
+                </li>
 
-            <!-- Khuyến mãi -->
-            <li class="menu-item">
-                <a href="#" data-coming-soon>
-                    <div class="icon">
-                        <i class="icon-grid"></i>
-                    </div>
+            </ul>
+        </div>
 
-                    <div class="text">Khuyến mãi</div>
-                </a>
-            </li>
+        <!-- Điều hướng -->
+        <div class="center-item">
+            <div class="center-heading">HỆ THỐNG</div>
 
-            <!-- Thống kê -->
-            <li class="menu-item">
-                <a href="#" data-coming-soon>
-                    <div class="icon">
-                        <i class="icon-file-plus"></i>
-                    </div>
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <a asp-area="" asp-controller="Home" asp-action="Index">
 
-                    <div class="text">
-                        Thống kê và báo cáo
-                    </div>
-                </a>
-            </li>
+                        <div class="icon">
+                            <i class="icon-menu-left"></i>
+                        </div>
 
-        </ul>
+                        <div class="text">Về trang chủ</div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
     </div>
-
-    <!-- Điều hướng -->
-    <div class="center-item">
-        <div class="center-heading">HỆ THỐNG</div>
-
-        <ul class="menu-list">
-            <li class="menu-item">
-                <a asp-area="" asp-controller="Home" asp-action="Index">
-
-                    <div class="icon">
-                        <i class="icon-menu-left"></i>
-                    </div>
-
-                    <div class="text">Về trang chủ</div>
-                </a>
-            </li>
-        </ul>
-    </div>
-
-</div>
 </div>

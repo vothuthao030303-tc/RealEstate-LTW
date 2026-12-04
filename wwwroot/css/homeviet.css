@@ -1357,3 +1357,12 @@ input:focus-visible {
     }
 }
 
+
+/* Accessible keyboard focus */
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.nav-cart { position:relative; overflow:visible; }
+.nav-cart .hv-cart-count { position:absolute; top:-7px; right:-9px; min-width:19px; height:19px; padding:0 4px; border-radius:12px; background:#0B747B; color:white; font:600 11px/19px "Be Vietnam Pro",sans-serif; text-align:center; z-index:2; }
+.nav-cart .hv-cart-count[hidden] { display:none!important; }
+.hv-online-amenity { width:24px; height:24px; object-fit:contain; }

@@ -1,0 +1,56 @@
+@model RealEstate.ViewModels.Admin.PropertyFormViewModel
+
+@{
+    ViewData["Title"] = "Thêm bất động sản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="homeviet-category-page homeviet-property-page hv-category-form-page">
+
+    <div class="flex items-center flex-wrap justify-between gap20 mb-27">
+
+        <h3>Thêm bất động sản</h3>
+
+        <ul class="breadcrumbs flex items-center flex-wrap gap10">
+
+            <li>
+                <a asp-controller="Dashboard" asp-action="Index">
+                    Dashboard
+                </a>
+            </li>
+
+            <li><i class="icon-chevron-right"></i></li>
+
+            <li>
+                <a asp-action="Index">Bất động sản</a>
+            </li>
+
+            <li><i class="icon-chevron-right"></i></li>
+
+            <li>Thêm mới</li>
+
+        </ul>
+
+    </div>
+
+    <div class="wg-box hv-form-card hv-property-form-card">
+
+        <div class="hv-form-heading">
+            <h5>Thông tin bất động sản</h5>
+            <p>Nhập thông tin bất động sản mới.</p>
+        </div>
+
+        <form asp-area="Admin" asp-controller="Properties" asp-action="Create" method="post" enctype="multipart/form-data"
+              class="hv-category-form hv-property-form">
+
+            <partial name="_PropertyForm" model="Model" />
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}

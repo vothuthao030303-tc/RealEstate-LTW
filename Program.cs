@@ -40,6 +40,8 @@ builder.Services.AddScoped<IFavoriteService, FavoriteService>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IImageService, ImageService>();
+builder.Services.AddScoped<PropertyMediaService>();
+builder.Services.AddScoped<AdminManagementService>();
 
 // Đăng ký PasswordHasher
 builder.Services.AddScoped<IPasswordHasher<Account>, PasswordHasher<Account>>();

@@ -39,7 +39,15 @@ namespace RealEstate.Helpers
             {
                 return false;
             }
-            return decodedPath.StartsWith("images/", StringComparison.OrdinalIgnoreCase);
+            return decodedPath.StartsWith(
+                    "images/",
+                    StringComparison.OrdinalIgnoreCase)
+                || decodedPath.StartsWith(
+                    "uploads/properties/",
+                    StringComparison.OrdinalIgnoreCase)
+                || decodedPath.StartsWith(
+                    "uploads/categories/",
+                    StringComparison.OrdinalIgnoreCase);
         }
 
         public static string Normalize(string? url)

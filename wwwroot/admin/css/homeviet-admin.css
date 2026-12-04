@@ -5,8 +5,8 @@
 
 :root {
     --hv-primary: #0b747b;
-    --hv-primary-hover: #095c62;
-    --hv-sidebar: #12383e;
+    --hv-primary-hover: #095A60;
+    --hv-sidebar: #08374E;
     --hv-background: #f4f6f9;
     --hv-surface: #ffffff;
     --hv-text: #25343b;
@@ -37,7 +37,7 @@ a:focus-visible {
 
 /* Sidebar */
 .layout-wrap .section-menu-left {
-    background: #12383e;
+    background: #08374E;
     border-right: 0;
 }
 
@@ -453,7 +453,7 @@ a:focus-visible {
 #adminSidebar .menu-list .menu-item.active > a:hover,
 #adminSidebar .sub-menu-item > a.active:hover,
 #adminSidebar .sub-menu-item.active > a:hover {
-    background-color: #095c62 !important;
+    background-color: #095A60 !important;
 }
 
 /* Mũi tên menu ở trạng thái bình thường */
@@ -2240,4 +2240,1457 @@ a:focus-visible {
     .hv-admin-toast .hv-admin-toast-title {
         font-size: 12px !important;
     }
+}
+
+
+/* ==========================================
+   HOMEVIET - ADMIN PROPERTY MANAGEMENT
+   ========================================== */
+
+.homeviet-property-page h3 {
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+/* Thống kê */
+.hv-property-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.hv-property-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.hv-property-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #e7f4f4;
+    color: #0b747b;
+    font-size: 20px;
+}
+
+.hv-property-stat-label {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.hv-property-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1e293b;
+}
+
+/* Bộ lọc */
+.hv-property-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.hv-property-filter .hv-search-box {
+    flex: 1 1 210px;
+    min-width: 180px;
+}
+
+.hv-property-filter .form-select {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+    min-width: 125px;
+    height: 38px;
+    min-height: 38px;
+    font-size: 12px;
+    padding: 8px 30px 8px 10px;
+}
+
+.hv-property-filter .tf-button {
+    min-height: 38px;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Bảng bất động sản */
+.homeviet-property-page .hv-category-table-wrapper {
+    overflow-x: auto;
+}
+
+.hv-property-table {
+    min-width: 960px;
+    width: 100%;
+}
+
+.hv-property-table th,
+.hv-property-table td {
+    font-size: 13px;
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.hv-property-thumbnail {
+    width: 56px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #f1f5f9;
+}
+
+.hv-property-info {
+    min-width: 0;
+    max-width: 230px;
+}
+
+.hv-property-info .hv-category-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hv-property-featured {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: #a16207;
+    margin-top: 3px;
+}
+
+.hv-property-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0b747b;
+    white-space: nowrap;
+}
+
+.hv-property-nowrap {
+    white-space: nowrap;
+}
+
+/* Trạng thái */
+.hv-property-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.hv-property-status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.hv-property-status-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.hv-property-status-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.hv-property-status-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Thao tác */
+.hv-property-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hv-property-action-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: #0b747b;
+    background: #e7f4f4;
+}
+
+.hv-property-action-view:hover {
+    color: #fff;
+    background: #0b747b;
+}
+
+/* Trang chi tiết */
+.hv-property-detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.hv-property-detail-image {
+    width: 260px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f1f5f9;
+}
+
+.hv-property-detail-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.hv-property-detail-heading h4 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.hv-property-detail-heading .hv-property-price {
+    font-size: 21px;
+}
+
+.hv-property-detail-heading p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.hv-property-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hv-property-detail-item {
+    min-width: 0;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+.hv-property-detail-label {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 5px;
+}
+
+.hv-property-detail-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.hv-property-description {
+    margin-top: 20px;
+}
+
+.hv-property-description h5 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.hv-property-description p {
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.hv-property-hidden-note {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+    font-size: 11px;
+    color: #b45309;
+    white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .hv-property-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hv-property-filter .form-select {
+        flex: 1 1 135px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .homeviet-property-page h3 {
+        font-size: 20px;
+    }
+
+    .hv-property-stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .hv-property-stat {
+        padding: 12px;
+    }
+
+    .hv-property-stat-value {
+        font-size: 20px;
+    }
+
+    .hv-property-filter .hv-search-box {
+        flex: 1 1 100%;
+    }
+
+    .hv-property-filter .form-select {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+    }
+
+    .hv-property-filter .tf-button {
+        flex: 1 1 auto;
+    }
+
+    .hv-property-detail-header {
+        flex-direction: column;
+    }
+
+    .hv-property-detail-image {
+        width: 100%;
+        height: 210px;
+    }
+
+    .hv-property-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+/* ==========================================
+   HOMEVIET - PROPERTY FILTER
+   ========================================== */
+
+.homeviet-property-page .hv-property-filter {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Ô tìm kiếm chiếm 2 cột */
+.homeviet-property-page .hv-property-filter .hv-search-box {
+    grid-column: span 2;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0;
+}
+
+.homeviet-property-page .hv-property-filter .hv-search-box input {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+    box-sizing: border-box;
+    border: 1px solid #dfe4ea;
+    border-radius: 6px;
+    background: #fff;
+}
+
+/* Dropdown */
+.homeviet-property-page .hv-property-filter select {
+    width: 100% !important;
+    min-width: 0;
+    max-width: none;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    padding: 0 30px 0 12px;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 400;
+    text-transform: none !important;
+    color: #334155;
+    background-color: #fff;
+    border: 1px solid #dfe4ea;
+    border-radius: 6px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.homeviet-property-page .hv-property-filter select option {
+    font-size: 13px !important;
+    font-weight: 400;
+    text-transform: none !important;
+    background: #fff;
+    color: #334155;
+}
+
+/* Focus */
+.homeviet-property-page .hv-property-filter input:focus,
+.homeviet-property-page .hv-property-filter select:focus {
+    outline: none;
+    border-color: #0b747b;
+    box-shadow: 0 0 0 3px rgba(11, 116, 123, .08);
+}
+
+/* Nút thao tác */
+.homeviet-property-page .hv-property-filter .tf-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 12px;
+    margin: 0;
+    border-radius: 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .homeviet-property-page .hv-property-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .homeviet-property-page .hv-property-filter .hv-search-box {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================
+   HOMEVIET - TOM SELECT
+   ========================================== */
+
+.hv-property-select {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+}
+
+.hv-property-select .ts-control {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 32px 0 12px !important;
+    border: 1px solid #dfe4ea;
+    border-radius: 6px;
+    background: #fff !important;
+    color: #334155;
+    font-size: 13px;
+    box-shadow: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.hv-property-select .ts-control .item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.hv-property-select.focus .ts-control,
+.hv-property-select.dropdown-active .ts-control {
+    border-color: #0b747b;
+    box-shadow: 0 0 0 3px rgba(11, 116, 123, .08);
+}
+
+/* Danh sách lựa chọn */
+.hv-property-dropdown {
+    margin-top: 5px;
+    padding: 5px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .12);
+    z-index: 10900 !important;
+    font-size: 13px;
+}
+
+.hv-property-dropdown .ts-dropdown-content {
+    max-height: 260px;
+}
+
+.hv-property-dropdown .option {
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #334155;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.hv-property-dropdown .option.active {
+    background: #f1f5f9;
+    color: #0b747b;
+}
+
+.hv-property-dropdown .option.selected {
+    background: #e7f4f4;
+    color: #0b747b;
+    font-weight: 500;
+}
+
+.hv-property-dropdown .dropdown-input-wrap {
+    padding: 5px;
+    border: none;
+}
+
+.hv-property-dropdown .dropdown-input {
+    width: 100%;
+    height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #dfe4ea;
+    border-radius: 5px;
+    font-size: 13px;
+    outline: none;
+}
+
+.hv-property-dropdown .dropdown-input:focus {
+    border-color: #0b747b;
+}
+
+.hv-property-dropdown .no-results {
+    padding: 12px;
+    font-size: 13px;
+    color: #64748b;
+    text-align: center;
+}
+
+
+/* ==========================================
+   FIX - PROPERTY FILTER ALIGNMENT
+   ========================================== */
+
+.homeviet-property-page .hv-property-filter {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Ô tìm kiếm */
+.homeviet-property-page .hv-property-filter .hv-search-box {
+    grid-column: span 2;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* Đồng nhất chiều cao */
+.homeviet-property-page .hv-property-filter .hv-search-box input,
+.homeviet-property-page .hv-property-filter .tf-button {
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Ẩn select gốc sau khi khởi tạo Tom Select */
+.hv-property-filter select.tomselected {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Xóa lớp viền và padding bên ngoài */
+.homeviet-property-page .hv-property-filter .ts-wrapper {
+    position: relative;
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+/* Dropdown chính */
+.homeviet-property-page .hv-property-filter .ts-control {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+
+    margin: 0 !important;
+    padding: 0 32px 0 12px !important;
+
+    border: 1px solid #dfe4ea !important;
+    border-radius: 6px !important;
+
+    background: #fff !important;
+    box-shadow: none !important;
+
+    font-size: 13px !important;
+    line-height: normal !important;
+
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Nội dung lựa chọn */
+.hv-property-filter .ts-control .item {
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 20px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Mũi tên dropdown */
+.hv-property-filter .ts-wrapper.single .ts-control::after {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    width: 7px;
+    height: 7px;
+    margin: 0;
+    border: solid #64748b;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+    content: "";
+    pointer-events: none;
+}
+
+.hv-property-filter .ts-wrapper.dropdown-active
+.ts-control::after {
+    transform: translateY(-30%) rotate(225deg);
+}
+
+/* Focus */
+.homeviet-property-page .hv-property-filter
+.ts-wrapper.focus .ts-control,
+
+.homeviet-property-page .hv-property-filter
+.ts-wrapper.dropdown-active .ts-control {
+    border-color: #0b747b !important;
+    box-shadow: 0 0 0 3px
+        rgba(11, 116, 123, .08) !important;
+}
+
+/* Nút đặt lại */
+.homeviet-property-page .hv-property-filter a.tf-button {
+    color: #0b747b;
+    background: #fff;
+    border: 1px solid #0b747b;
+}
+
+.homeviet-property-page .hv-property-filter a.tf-button:hover {
+    background: #e7f4f4;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .homeviet-property-page .hv-property-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .homeviet-property-page .hv-property-filter .hv-search-box {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================
+   HOMEVIET - PROPERTY CREATE & EDIT
+   ========================================== */
+
+.homeviet-property-page .hv-property-form-card {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.hv-property-form {
+    width: 100%;
+}
+
+.hv-property-form-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.hv-property-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.hv-property-section-heading i {
+    font-size: 17px;
+    color: #0b747b;
+}
+
+.hv-property-section-heading h5 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    color: #1e293b;
+}
+
+.hv-property-form .hv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hv-property-form .hv-form-full {
+    grid-column: 1 / -1;
+}
+
+.hv-property-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.hv-property-form .hv-form-group {
+    min-width: 0;
+}
+
+.hv-property-form .hv-form-control {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.hv-property-form input.hv-form-control,
+.hv-property-form select.hv-form-control {
+    height: 40px;
+    min-height: 40px;
+}
+
+.hv-property-form textarea.hv-form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.hv-property-form input[readonly] {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.hv-property-form .hv-form-group label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hv-property-price-preview {
+    color: #0b747b;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 18px;
+}
+
+.hv-property-current-image {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.hv-property-current-image img {
+    width: 160px;
+    height: 110px;
+    object-fit: cover;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.hv-property-current-image small {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.hv-property-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.hv-property-form-actions .tf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-width: 110px;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+/* Tom Select trong form */
+.hv-property-form .ts-wrapper {
+    width: 100%;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.hv-property-form .ts-wrapper .ts-control {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 32px 0 12px !important;
+    border: 1px solid #dfe4ea;
+    border-radius: 6px;
+    background: #fff;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.hv-property-form .ts-control .item {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.hv-property-form .ts-wrapper.focus .ts-control {
+    border-color: #0b747b;
+    box-shadow: 0 0 0 3px rgba(11, 116, 123, .08);
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .homeviet-property-page .hv-property-form-card {
+        padding: 15px;
+    }
+
+    .hv-property-form .hv-form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .hv-property-feature-grid {
+        gap: 8px;
+    }
+
+    .hv-property-form-section {
+        padding: 16px 0;
+    }
+
+    .hv-property-form-actions .tf-button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hv-property-current-image {
+        flex-wrap: wrap;
+    }
+}
+.hv-property-action-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.hv-property-action-edit:hover {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* ==========================================
+   HOMEVIET - COMPACT ADD PROPERTY BUTTON
+   ========================================== */
+
+.homeviet-property-page .hv-property-add-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: auto !important;
+    min-width: 0 !important;
+    height: 36px !important;
+    min-height: 36px !important;
+
+    padding: 0 12px !important;
+    margin: 0;
+
+    font-size: 13px !important;
+    font-weight: 500;
+    line-height: 1.2;
+
+    border-radius: 6px;
+    background: #0b747b;
+    color: #fff;
+
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background-color .2s ease;
+}
+
+.homeviet-property-page .hv-property-add-btn i {
+    font-size: 15px !important;
+    line-height: 1;
+    margin: 0;
+}
+
+.homeviet-property-page .hv-property-add-btn span {
+    font-size: 13px !important;
+    font-weight: 500;
+}
+
+.homeviet-property-page .hv-property-add-btn:hover {
+    background: #095e64;
+    color: #fff;
+}
+
+/* ==========================================
+   HOMEVIET - DISABLED PROPERTY CATEGORY
+   ========================================== */
+
+.hv-property-dropdown .option[data-disabled],
+.hv-property-dropdown .option.disabled,
+.hv-property-dropdown [aria-disabled="true"] {
+    color: #94a3b8 !important;
+    background: #f8fafc !important;
+    cursor: not-allowed !important;
+    opacity: 0.75;
+    font-weight: 400;
+}
+
+/* Không đổi màu khi di chuột */
+.hv-property-dropdown .option[data-disabled]:hover,
+.hv-property-dropdown .option.disabled:hover,
+.hv-property-dropdown [aria-disabled="true"]:hover {
+    color: #94a3b8 !important;
+    background: #f8fafc !important;
+}
+
+
+/* ==========================================
+   HOMEVIET - DELETE PROPERTY
+   ========================================== */
+
+.hv-property-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hv-property-delete-form {
+    display: inline-flex;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.hv-property-action-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #fef2f2;
+    color: #dc2626;
+
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.hv-property-action-delete i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.hv-property-action-delete:not(:disabled):hover {
+    background: #dc2626;
+    color: #fff;
+}
+
+.hv-property-action-delete:disabled {
+    background: #f1f5f9;
+    color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* SweetAlert2 Compact */
+
+.swal2-popup.hv-property-delete-popup {
+    width: 380px !important;
+    max-width: calc(100vw - 32px);
+    padding: 20px !important;
+    border-radius: 12px;
+}
+
+.hv-property-delete-popup .swal2-title {
+    font-size: 20px !important;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.hv-property-delete-popup .swal2-html-container {
+    font-size: 14px !important;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.hv-property-delete-popup .swal2-icon {
+    font-size: 10px;
+    margin: 8px auto 12px;
+}
+
+.hv-property-delete-popup .swal2-styled {
+    padding: 10px 15px;
+    font-size: 13px !important;
+    border-radius: 6px;
+}
+
+
+/* ==========================================
+   HOMEVIET - PROPERTY TABLE FIX
+   ========================================== */
+
+.homeviet-property-page .hv-property-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.homeviet-property-page .hv-property-table {
+    width: 100% !important;
+    min-width: 900px !important;
+    table-layout: fixed !important;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.hv-property-table th,
+.hv-property-table td {
+    padding: 10px 6px !important;
+    vertical-align: middle !important;
+    font-size: 13px !important;
+    box-sizing: border-box;
+}
+
+.hv-property-table .col-stt {
+    width: 4% !important;
+    text-align: center;
+}
+
+.hv-property-table .col-property {
+    width: 25% !important;
+}
+
+.hv-property-table .col-category {
+    width: 14% !important;
+}
+
+.hv-property-table .col-price {
+    width: 16% !important;
+    white-space: nowrap;
+}
+
+.hv-property-table .col-area {
+    width: 9% !important;
+    white-space: nowrap;
+}
+
+.hv-property-table .col-status {
+    width: 12% !important;
+    text-align: center;
+}
+
+.hv-property-table .col-views {
+    width: 8% !important;
+    text-align: center;
+}
+
+.hv-property-table .col-actions {
+    width: 12% !important;
+    text-align: center;
+}
+
+/* Tên bất động sản */
+
+.hv-property-table .hv-category-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.hv-property-table .hv-property-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.hv-property-table .hv-category-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hv-property-table .hv-property-thumbnail {
+    width: 48px !important;
+    height: 42px !important;
+    min-width: 48px !important;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 5px;
+}
+
+/* Cột thao tác */
+
+.hv-property-table .hv-property-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+}
+
+.hv-property-table .hv-property-actions a,
+.hv-property-table .hv-property-actions button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+    border-radius: 5px;
+}
+
+.hv-property-table .hv-property-actions i {
+    font-size: 14px !important;
+}
+
+.hv-property-table .hv-property-actions form {
+    display: inline-flex;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Cố định cột thao tác */
+
+.hv-property-table th.col-actions,
+.hv-property-table td.col-actions {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: #fff;
+    box-shadow: -3px 0 6px rgba(0, 0, 0, .04);
+}
+
+.hv-property-table th.col-actions {
+    background: #f7f8fa;
+    z-index: 3;
+}
+
+.hv-property-table tbody tr:hover td.col-actions {
+    background: #f8fafc;
+}
+
+/* ==========================================
+   HOMEVIET - QUICK PROPERTY STATUS
+   ========================================== */
+
+.hv-property-status-form,
+.hv-property-featured-form {
+    display: inline-flex;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: 100%;
+}
+
+/* Dropdown trạng thái */
+
+.hv-property-status-select {
+    display: inline-block;
+
+    width: auto !important;
+    max-width: 100%;
+    min-width: 0 !important;
+
+    height: 28px !important;
+    min-height: 28px !important;
+
+    padding: 0 18px 0 6px !important;
+
+    font-size: 11px !important;
+    font-weight: 500;
+
+    border: none !important;
+    border-radius: 5px;
+
+    cursor: pointer;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.hv-property-status-select:disabled {
+    opacity: .8;
+    cursor: not-allowed;
+}
+
+.hv-property-status-select option {
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+}
+
+.hv-property-status-select option:disabled {
+    color: #94a3b8;
+}
+
+/* Màu trạng thái */
+
+.hv-property-status-select.hv-property-status-active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.hv-property-status-select.hv-property-status-inactive {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+.hv-property-status-select.hv-property-status-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.hv-property-status-select.hv-property-status-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Nút nổi bật */
+
+.hv-property-featured-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    width: auto !important;
+    min-width: 0 !important;
+    height: 20px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    background: transparent !important;
+
+    color: #94a3b8;
+    font-size: 11px !important;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.hv-property-featured-btn i {
+    font-size: 12px !important;
+}
+
+.hv-property-featured-btn.is-featured {
+    color: #a16207;
+}
+
+.hv-property-featured-btn:not(:disabled):hover {
+    color: #ca8a04;
+}
+
+.hv-property-featured-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+
+/* HomeViet shared Admin controls */
+:root { --hv-brand: #08374E; --hv-accent: #0E9F9A; }
+body.body { font-family: "Be Vietnam Pro", "Montserrat", Inter, Arial, sans-serif; }
+body.body .btn { --bs-btn-font-size: 13px; --bs-btn-border-radius: 7px; --bs-btn-padding-x: 12px; --bs-btn-padding-y: 7px; }
+body.body .btn-primary { --bs-btn-bg: var(--hv-primary); --bs-btn-border-color: var(--hv-primary); --bs-btn-hover-bg: var(--hv-primary-hover); --bs-btn-hover-border-color: var(--hv-primary-hover); --bs-btn-active-bg: var(--hv-primary-hover); --bs-btn-active-border-color: var(--hv-primary-hover); }
+body.body .btn-outline-primary { --bs-btn-color: var(--hv-primary); --bs-btn-border-color: var(--hv-primary); --bs-btn-hover-bg: var(--hv-primary); --bs-btn-hover-border-color: var(--hv-primary); --bs-btn-active-bg: var(--hv-primary); --bs-btn-active-border-color: var(--hv-primary); }
+.hv-management, .hv-media-page { min-width: 0; }
+.hv-management h4, .hv-media-page h3 { color: var(--hv-brand); font-size: 20px; margin-bottom: 16px; }
+.hv-management h5 { color: var(--hv-brand); font-size: 15px; margin: 16px 0 8px; }
+.hv-management p, .hv-media-page p { color: var(--hv-muted); font-size: 13px; line-height: 1.6; }
+.hv-management form, .hv-media-page form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.hv-management-form { padding: 16px; border: 1px solid var(--hv-border); border-radius: 10px; background: #f8fafc; align-items: flex-end !important; }
+.hv-management label, .hv-media-page label { font-size: 13px; color: var(--hv-text); }
+.hv-management-form label { flex: 1 1 150px; display: grid; gap: 6px; min-width: 0; }
+.hv-management input:not([type=checkbox]):not([type=hidden]), .hv-management select, .hv-media-page input:not([type=hidden]) { width: auto; max-width: 100%; min-width: 0; min-height: 36px; padding: 7px 10px; font-size: 13px; border: 1px solid var(--hv-border); border-radius: 7px; background: white; color: var(--hv-text); }
+.hv-management-form label input { width: 100% !important; }
+.hv-management input[type=checkbox] { width: 16px; height: 16px; display: inline-block; accent-color: var(--hv-primary); }
+.hv-management .table { font-size: 13px; margin-bottom: 12px; }
+.hv-management .table th { background: #f1f5f9; color: var(--hv-brand); white-space: nowrap; }
+.hv-management .table td, .hv-management .table th { padding: 12px; vertical-align: middle; border-color: var(--hv-border); }
+.hv-management a:not(.btn), .hv-media-page a:not(.btn) { color: var(--hv-primary); font-weight: 600; }
+.hv-thumbnail-upload { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; padding: 16px; border: 1px solid var(--hv-border); border-radius: 10px; background: #f8fafc; }
+.hv-thumbnail-preview { width: 200px; aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; background: white; border: 1px solid var(--hv-border); }
+.hv-thumbnail-preview img { width: 100%; height: 100%; object-fit: cover; }
+.hv-thumbnail-controls { flex: 1 1 180px; min-width: 0; display: grid; gap: 10px; justify-items: start; }
+.hv-thumbnail-buttons, .hv-thumbnail-management { display: flex; flex-wrap: wrap; gap: 8px; }
+.hv-thumbnail-management { margin-top: 12px; }
+.hv-thumbnail-upload [hidden] { display: none !important; }
+.hv-media-page .hv-gallery-card { border: 1px solid var(--hv-border); border-radius: 10px; padding: 12px; height: 100%; }
+.hv-media-page .hv-gallery-image { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; }
+.hv-media-page #galleryPreview img { width: 100px; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; }
+.hv-media-page #galleryFiles { flex: 1 1 240px; }
+.hv-media-page #galleryPreview { flex-basis: 100%; }
+.hv-management :focus-visible, .hv-media-page :focus-visible, .hv-thumbnail-upload :focus-visible { outline: 2px solid var(--hv-primary); outline-offset: 2px; }
+@media(max-width:575px) { .hv-thumbnail-preview { width: 100%; max-width: 320px; } .hv-management-form label { flex-basis: 100%; } .hv-management .table { min-width: 480px; } }
+@media(prefers-reduced-motion:reduce) { .hv-thumbnail-upload *, .hv-management *, .hv-media-page * { transition: none !important; animation: none !important; } }
+
+/* Shared module layout and dashboard */
+.hv-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:16px}.hv-stat-card{padding:18px;overflow-wrap:normal}.hv-stat-icon{margin-bottom:10px}.hv-stat-value{font-variant-numeric:tabular-nums}.hv-stat-value.hv-revenue{white-space:nowrap;font-size:clamp(13px,1.45vw,23px);letter-spacing:-.035em}.hv-profile-online{display:inline-flex;align-items:center;gap:5px;color:#16865d;font-size:11px}.hv-profile-online .hv-status-dot{width:7px;height:7px}.hv-module-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.hv-module-heading h5,.hv-module-heading h4{margin:0}.hv-activity-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(70px,3fr) 40px;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid #e2e8f0;font-size:14px}.hv-activity-row progress{width:100%;height:12px;accent-color:#0B747B}.hv-activity-row strong{text-align:right;color:#08374E}.hv-module-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 13px;border:1px solid #0B747B;border-radius:6px;color:#0B747B;background:white;font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none}.hv-module-button.hv-module-primary{background:#0B747B;color:white}.hv-module-button.hv-module-danger{border-color:#fecaca;color:#b91c1c}.hv-module .hv-module-table{width:100%;border-collapse:collapse;font-size:13px!important}.hv-module .hv-module-table th,.hv-module .hv-module-table td{font-size:13px!important;padding:13px 12px!important;border:0;border-bottom:1px solid #e2e8f0!important;vertical-align:middle}.hv-module .hv-module-table th{background:#f1f5f9;color:#08374E;font-weight:600}.hv-module .hv-module-table tr:hover td{background:#f8fafc}.hv-module .hv-module-table form{margin:0}.hv-module .hv-module-table td{white-space:normal}.hv-module .hv-module-table td:nth-child(3){font-variant-numeric:tabular-nums}.hv-module .hv-assign-form{display:grid;justify-items:start}.hv-amenity-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;width:100%}.hv-amenity-options label{display:flex;align-items:center;gap:9px;border:1px solid #e2e8f0;padding:12px;border-radius:7px}.hv-online-amenity{width:24px;height:24px;object-fit:contain}.hv-module input:focus,.hv-module select:focus{border-color:#0B747B;outline:2px solid #0e9f9a33}.hv-media-page .hv-gallery-card{background:white;box-shadow:0 2px 8px #08374e0a}.hv-media-page .hv-gallery-card form{margin:8px 0}.hv-media-page .hv-gallery-card input[type=number]{width:75px}.hv-module .hv-module-button:hover{filter:brightness(.95)}
+@media(max-width:1199px){.hv-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-stat-value.hv-revenue{font-size:clamp(14px,2vw,23px)}}@media(max-width:575px){.hv-stat-grid{grid-template-columns:minmax(0,1fr)}.hv-stat-value.hv-revenue{font-size:22px}.hv-activity-row{gap:8px;font-size:12px;grid-template-columns:105px minmax(40px,1fr) 25px}.hv-module .hv-module-table{min-width:600px}}
+
+/* Order table */
+.hv-order-table {
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+}
+
+.hv-order-table th:nth-child(1) {
+    width: 23%;
+}
+
+.hv-order-table th:nth-child(2) {
+    width: 25%;
+}
+
+.hv-order-table th:nth-child(3) {
+    width: 23%;
+}
+
+.hv-order-table th:nth-child(4) {
+    width: 19%;
+}
+
+.hv-order-table th:nth-child(5) {
+    width: 10%;
+}
+
+.hv-order-code-cell {
+    overflow: hidden;
+}
+
+.hv-order-code {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+    color: #0B747B;
+}
+
+.hv-order-table td:nth-child(3) {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.hv-order-table th:last-child,
+.hv-order-table td:last-child {
+    text-align: center;
 }
