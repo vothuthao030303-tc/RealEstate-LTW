@@ -9,6 +9,7 @@ using RealEstate.Data;
 using RealEstate.Models;
 using RealEstate.Repositories.Interfaces;
 using RealEstate.ViewModels;
+using RealEstate.Helpers;
 
 namespace RealEstate.Repositories
 {
@@ -312,6 +313,188 @@ namespace RealEstate.Repositories
                 return Fail(
                     "Không thể xác nhận kết quả đặt mua. "
                     + "Vui lòng kiểm tra lại trước khi thực hiện tiếp.");
+            }
+        }
+
+        public async Task<OrderHistoryViewModel> GetHistoryAsync(
+            int accountId,
+            string? keyword,
+            int? status,
+            int page)
+        {
+            var model = new OrderHistoryViewModel
+            {
+                Keyword = keyword?.Trim(),
+                Status = status,
+                Page = Math.Max(1, page),
+                PageSize = 6
+            };
+
+            if (accountId <= 0)
+                return model;
+
+            var query = _context.Orders
+                .AsNoTracking()
+                .Where(o => o.AccountId == accountId);
+
+            // Tìm theo mã đơn hoặc tên bất động sản
+            if (!string.IsNullOrWhiteSpace(model.Keyword))
+            {
+                string search = model.Keyword;
+
+                query = query.Where(o =>
+                    o.OrderCode.Contains(search)
+                    || o.OrderDetails.Any(d =>
+                        d.PropertyName.Contains(search)));
+            }
+
+            // Lọc trạng thái
+            if (status.HasValue)
+            {
+                query = query.Where(o =>
+                    o.Status == status.Value);
+            }
+
+            model.TotalCount = await query.CountAsync();
+
+            model.Page = Math.Clamp(
+                model.Page, 1, model.TotalPages);
+
+            model.Orders = await query
+                .OrderByDescending(o => o.CreatedAt)
+                .ThenByDescending(o => o.Id)
+                .Skip((model.Page - 1) * model.PageSize)
+                .Take(model.PageSize)
+                .Include(o => o.OrderDetails)
+                .ToListAsync();
+
+            return model;
+        }
+
+        public async Task<OrderResultViewModel> CancelAsync(
+            int accountId,
+            int orderId)
+        {
+            if (accountId <= 0 || orderId <= 0)
+                return Fail("Thông tin đơn hàng không hợp lệ.");
+
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
+            try
+            {
+                // 1. Kiểm tra tài khoản
+                bool accountExists =
+                    await _context.Accounts.AnyAsync(a =>
+                        a.Id == accountId && a.IsActive);
+
+                if (!accountExists)
+                    return Fail("Tài khoản không khả dụng.");
+
+                // 2. Lấy đúng đơn hàng của khách hàng
+                var order = await _context.Orders
+                    .AsNoTracking()
+                    .Include(o => o.OrderDetails)
+                    .FirstOrDefaultAsync(o =>
+                        o.Id == orderId
+                        && o.AccountId == accountId);
+
+                if (order == null)
+                    return Fail("Không tìm thấy đơn hàng.");
+
+                // 3. Kiểm tra điều kiện hủy
+                if (!OrderStatusHelper.CanCancel(order))
+                {
+                    return Fail(
+                        "Đơn hàng không còn đủ điều kiện hủy.");
+                }
+
+                var now = DateTime.Now;
+
+                // 4. Cập nhật trạng thái có điều kiện
+                int affectedRows = await _context.Orders
+                    .Where(o =>
+                        o.Id == orderId
+                        && o.AccountId == accountId
+                        && o.Status == 0
+                        && o.PaymentStatus == 0
+                        && o.DepositAmount == 0)
+                    .ExecuteUpdateAsync(setters =>
+                        setters
+                            .SetProperty(
+                                o => o.Status,
+                                (byte)4)
+                            .SetProperty(
+                                o => o.UpdatedAt,
+                                (DateTime?)now));
+
+                if (affectedRows != 1)
+                {
+                    return Fail(
+                        "Trạng thái đơn hàng vừa thay đổi.");
+                }
+
+                // 5. Danh sách BĐS cần giải phóng
+                var propertyIds = order.OrderDetails
+                    .Select(d => d.PropertyId)
+                    .Distinct()
+                    .OrderBy(id => id)
+                    .ToList();
+
+                foreach (int propertyId in propertyIds)
+                {
+                    // Kiểm tra BĐS có thuộc đơn khác
+                    // chưa bị hủy hay không
+                    bool hasOtherOrder =
+                        await _context.OrderDetails
+                            .AnyAsync(d =>
+                                d.PropertyId == propertyId
+                                && d.OrderId != orderId
+                                && d.Order.Status != 4);
+
+                    if (hasOtherOrder)
+                        continue;
+
+                    // Chỉ giải phóng BĐS đang giữ chỗ
+                    await _context.Properties
+                        .Where(p =>
+                            p.Id == propertyId
+                            && p.Status == 2)
+                        .ExecuteUpdateAsync(setters =>
+                            setters
+                                .SetProperty(
+                                    p => p.Status,
+                                    (byte)1)
+                                .SetProperty(
+                                    p => p.UpdatedAt,
+                                    (DateTime?)now));
+                }
+
+                // 6. Hoàn tất giao dịch
+                await transaction.CommitAsync();
+
+                return new OrderResultViewModel
+                {
+                    Success = true,
+                    OrderId = order.Id,
+                    OrderCode = order.OrderCode,
+                    Message = "Hủy đơn hàng thành công."
+                };
+            }
+            catch (Exception ex)
+            {
+                _context.ChangeTracker.Clear();
+
+                _logger.LogError(
+                    ex,
+                    "Lỗi hủy đơn hàng {OrderId} của Account {AccountId}",
+                    orderId,
+                    accountId);
+
+                return Fail(
+                    "Không thể xác nhận kết quả hủy đơn. "
+                    + "Vui lòng kiểm tra lại trạng thái đơn hàng.");
             }
         }
     }

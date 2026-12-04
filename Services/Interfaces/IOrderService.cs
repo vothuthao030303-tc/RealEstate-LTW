@@ -14,5 +14,15 @@ namespace RealEstate.Services.Interfaces
 
         Task<Order?> GetOrderAsync(
             int accountId, int orderId);
+
+        Task<OrderHistoryViewModel> GetHistoryAsync(
+            int accountId,
+            string? keyword,
+            int? status,
+            int page);
+
+        Task<OrderResultViewModel> CancelAsync(
+            int accountId,
+            int orderId);
     }
 }

@@ -1,0 +1,319 @@
+@using System.Globalization
+@using RealEstate.Helpers
+@model OrderHistoryViewModel
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+
+    int firstPage = Math.Max(1, Model.Page - 2);
+    int lastPage = Math.Min(
+        Model.TotalPages, Model.Page + 2);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/order.css" asp-append-version="true" />
+}
+
+<div class="hv-order-page">
+
+    <div class="container">
+
+        <nav class="hv-order-breadcrumb">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+
+            <span>/</span>
+
+            <span>Đơn hàng của tôi</span>
+        </nav>
+
+        <div class="hv-order-heading">
+            <h1>Đơn hàng của tôi</h1>
+
+            <p>
+                Theo dõi và quản lý các yêu cầu
+                giao dịch bất động sản.
+            </p>
+        </div>
+
+        <!-- Bộ lọc -->
+        <form asp-controller="Order" asp-action="Index" method="get" class="hv-history-filter">
+
+            <input type="search" name="keyword" value="@Model.Keyword" maxlength="100" aria-label="Tìm kiếm đơn hàng"
+                   placeholder="Mã đơn, tên bất động sản..." />
+
+
+            <div class="dropdown hv-status-dropdown">
+
+                <input type="hidden" name="status" id="orderStatus" value="@Model.Status" />
+
+                <button type="button" class="hv-status-toggle dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false" id="orderStatusToggle">
+
+                    <span id="orderStatusText">
+                        @(Model.Status.HasValue
+                            ? OrderStatusHelper.GetName(Model.Status.Value)
+                            : "Tất cả trạng thái")
+                    </span>
+
+                </button>
+
+                <ul class="dropdown-menu hv-status-menu" aria-labelledby="orderStatusToggle">
+
+                    <li>
+                        <button type="button" class="dropdown-item @(!Model.Status.HasValue ? "active" : "")"
+                                data-status="">
+
+                            Tất cả trạng thái
+
+                        </button>
+                    </li>
+
+                    @for (int i = 0; i <= 4; i++)
+                    {
+                        <li>
+                            <button type="button" class="dropdown-item @(Model.Status == i ? "active" : "")"
+                                    data-status="@i">
+
+                                @OrderStatusHelper.GetName(i)
+
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <button type="submit" class="hv-order-primary">
+                Tìm kiếm
+            </button>
+
+            <a asp-action="Index" class="hv-order-secondary">
+                Đặt lại
+            </a>
+
+        </form>
+
+        <p class="hv-history-count">
+            Tìm thấy @Model.TotalCount đơn hàng
+        </p>
+
+        @if (Model.IsEmpty)
+        {
+            <section class="hv-history-empty">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+
+                    <path d="M8 8h8M8 12h8M8 16h5" />
+
+                </svg>
+
+                <h2>Không tìm thấy đơn hàng</h2>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Keyword)
+                     || Model.Status.HasValue)
+                {
+                    <p>
+                        Hãy thử thay đổi điều kiện tìm kiếm.
+                    </p>
+
+                    <a asp-action="Index" class="hv-order-primary">
+                        Xem tất cả đơn hàng
+                    </a>
+                }
+                else
+                {
+                    <p>
+                        Bạn chưa có yêu cầu đặt mua
+                        bất động sản nào.
+                    </p>
+
+                    <a asp-controller="Property" asp-action="Index" class="hv-order-primary">
+                        Khám phá bất động sản
+                    </a>
+                }
+
+            </section>
+        }
+        else
+        {
+            <div class="hv-history-list">
+
+                @foreach (var order in Model.Orders)
+                {
+                    <article class="hv-history-card">
+
+                        <div class="hv-history-header">
+
+                            <div>
+                                <a asp-action="Detail" asp-route-id="@order.Id" class="hv-history-code">
+
+                                    @order.OrderCode
+
+                                </a>
+
+                                <p>
+                                    @order.CreatedAt.ToString(
+                                        "dd/MM/yyyy HH:mm")
+                                </p>
+                            </div>
+
+                            <span class="hv-order-status @OrderStatusHelper.GetCssClass(order.Status)">
+
+                                @OrderStatusHelper.GetName(
+                                    order.Status)
+
+                            </span>
+
+                        </div>
+
+                        <div class="hv-history-properties">
+
+                            @foreach (var item in order.OrderDetails
+                                .OrderBy(d => d.Id).Take(2))
+                            {
+                                <div class="hv-history-property">
+
+                                    <span>@item.PropertyName</span>
+
+                                    <strong>
+                                        @((item.UnitPrice -
+                                            item.DiscountAmount)
+                                            .ToString("N0", vi)) đ
+                                    </strong>
+
+                                </div>
+                            }
+
+                            @if (order.OrderDetails.Count > 2)
+                            {
+                                <p class="hv-history-more">
+                                    + @(order.OrderDetails.Count - 2)
+                                    bất động sản khác
+                                </p>
+                            }
+
+                        </div>
+
+                        <div class="hv-history-footer">
+
+                            <div class="hv-history-price">
+
+                                <span>
+                                    @order.OrderDetails.Count
+                                    bất động sản
+                                </span>
+
+                                <strong>
+                                    @order.TotalAmount.ToString(
+                                        "N0", vi) đ
+                                </strong>
+
+                            </div>
+
+                            <div class="hv-history-actions">
+
+                                @if (OrderStatusHelper.CanCancel(order))
+                                {
+                                    <form asp-action="Cancel" asp-route-id="@order.Id" method="post" asp-antiforgery="true"
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này?');">
+
+                                        <button type="submit" class="hv-order-cancel">
+
+                                            Hủy đơn
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                                <a asp-action="Detail" asp-route-id="@order.Id" class="hv-order-primary">
+
+                                    Xem chi tiết
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="hv-history-pagination" aria-label="Phân trang đơn hàng">
+
+                    @if (Model.HasPrevious)
+                    {
+                        <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-status="@Model.Status"
+                           asp-route-page="@(Model.Page - 1)" aria-label="Trang trước">
+
+                            &laquo;
+
+                        </a>
+                    }
+
+                    @for (int i = firstPage; i <= lastPage; i++)
+                    {
+                        <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-status="@Model.Status"
+                           asp-route-page="@i" class="@(i == Model.Page ? "active" : "")"
+                           aria-current="@(i == Model.Page ? "page" : null)">
+
+                            @i
+
+                        </a>
+                    }
+
+                    @if (Model.HasNext)
+                    {
+                        <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-status="@Model.Status"
+                           asp-route-page="@(Model.Page + 1)" aria-label="Trang tiếp theo">
+
+                            &raquo;
+
+                        </a>
+                    }
+
+                </nav>
+            }
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dropdown = document.querySelector(".hv-status-dropdown");
+            const input = document.getElementById("orderStatus");
+            const text = document.getElementById("orderStatusText");
+
+            if (!dropdown || !input || !text) return;
+
+            const items = dropdown.querySelectorAll("[data-status]");
+
+            items.forEach(item => {
+
+                item.addEventListener("click", function () {
+
+                    input.value = this.dataset.status;
+                    text.textContent = this.textContent.trim();
+
+                    items.forEach(x => x.classList.remove("active"));
+
+                    this.classList.add("active");
+
+                });
+
+            });
+
+        });
+    </script>
+}

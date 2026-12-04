@@ -120,5 +120,42 @@ namespace RealEstate.Services
                 Message = message
             };
         }
+
+        public async Task<OrderHistoryViewModel> GetHistoryAsync(
+            int accountId,
+            string? keyword,
+            int? status,
+            int page)
+        {
+            keyword = keyword?.Trim();
+
+            if (keyword?.Length > 100)
+                keyword = keyword[..100];
+
+            if (status.HasValue
+                && (status.Value < 0 || status.Value > 4))
+            {
+                status = null;
+            }
+
+            page = Math.Max(1, page);
+
+            return await _repository.GetHistoryAsync(
+                accountId,
+                keyword,
+                status,
+                page);
+        }
+
+        public async Task<OrderResultViewModel> CancelAsync(
+            int accountId,
+            int orderId)
+        {
+            if (accountId <= 0 || orderId <= 0)
+                return Fail("Thông tin đơn hàng không hợp lệ.");
+
+            return await _repository.CancelAsync(
+                accountId, orderId);
+        }
     }
 }

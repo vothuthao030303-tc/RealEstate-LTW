@@ -13,5 +13,16 @@ namespace RealEstate.Repositories.Interfaces
 
         Task<OrderResultViewModel> CreateAsync(
             int accountId, CheckoutViewModel model);
+
+        Task<OrderHistoryViewModel> GetHistoryAsync(
+            int accountId,
+            string? keyword,
+            int? status,
+            int page);
+
+        Task<OrderResultViewModel> CancelAsync(
+            int accountId,
+            int orderId);
+
     }
 }

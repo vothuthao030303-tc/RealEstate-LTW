@@ -557,3 +557,619 @@
         font-size: 1.2rem;
     }
 }
+
+
+/* ======================================
+   HOMEVIET - ORDER HISTORY & DETAIL
+   ====================================== */
+
+/* Bộ lọc */
+
+.hv-history-filter {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) 210px 130px 100px;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #dce5e8;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.hv-history-filter input,
+.hv-history-filter select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #dce5e8;
+    border-radius: 8px;
+    background: #fff;
+    color: #08374e;
+    font-size: 1.4rem;
+    outline: none;
+}
+
+.hv-history-filter input:focus,
+.hv-history-filter select:focus {
+    border-color: #0b747b;
+    box-shadow: 0 0 0 3px rgba(11,116,123,.1);
+}
+
+.hv-history-count {
+    margin: 20px 0;
+    color: #64748b;
+    font-size: 1.4rem;
+}
+
+/* Danh sách đơn hàng */
+
+.hv-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hv-history-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #dce5e8;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.hv-history-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.hv-history-header > div {
+    min-width: 0;
+}
+
+.hv-history-code {
+    color: #08374e;
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.hv-history-code:hover {
+    color: #0b747b;
+}
+
+.hv-history-header p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 1.3rem;
+}
+
+/* Trạng thái đơn hàng */
+
+.hv-order-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.hv-order-status.pending {
+    background: #fff4d8;
+    color: #a16207;
+}
+
+.hv-order-status.confirmed {
+    background: #e8f1ff;
+    color: #1d4ed8;
+}
+
+.hv-order-status.deposited {
+    background: #e3f2f2;
+    color: #0b747b;
+}
+
+.hv-order-status.completed {
+    background: #e9f7ef;
+    color: #15803d;
+}
+
+.hv-order-status.cancelled {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.hv-order-status.unknown {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Bất động sản trong đơn */
+
+.hv-history-properties {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 20px 0;
+    padding: 20px 0;
+    border-top: 1px solid #e5ecee;
+    border-bottom: 1px solid #e5ecee;
+}
+
+.hv-history-property {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, auto);
+    gap: 16px;
+    color: #08374e;
+    font-size: 1.4rem;
+}
+
+.hv-history-property span,
+.hv-history-property strong {
+    overflow-wrap: anywhere;
+}
+
+.hv-history-property strong {
+    text-align: right;
+    color: #0b747b;
+}
+
+.hv-history-more {
+    margin: 0;
+    color: #64748b;
+    font-size: 1.3rem;
+}
+
+/* Footer đơn hàng */
+
+.hv-history-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.hv-history-price {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.hv-history-price span {
+    color: #64748b;
+    font-size: 1.3rem;
+}
+
+.hv-history-price strong {
+    color: #0b747b;
+    font-size: 2rem;
+    overflow-wrap: anywhere;
+}
+
+.hv-history-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.hv-history-actions form {
+    margin: 0;
+}
+
+.hv-history-actions a,
+.hv-history-actions button {
+    min-width: 115px;
+}
+
+/* Nút hủy đơn */
+
+.hv-order-cancel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    background: #fff;
+    color: #dc2626;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hv-order-cancel:hover {
+    background: #fef2f2;
+}
+
+/* Empty State */
+
+.hv-history-empty {
+    padding: 48px 24px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+}
+
+.hv-history-empty svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    color: #0b747b;
+}
+
+.hv-history-empty h2 {
+    color: #08374e;
+    font-size: 2rem;
+}
+
+.hv-history-empty p {
+    margin: 12px 0 24px;
+    color: #64748b;
+    font-size: 1.4rem;
+}
+
+.hv-history-empty a {
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+/* Phân trang */
+
+.hv-history-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.hv-history-pagination a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid #dce5e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #08374e;
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.hv-history-pagination a.active,
+.hv-history-pagination a:hover {
+    border-color: #0b747b;
+    background: #0b747b;
+    color: #fff;
+}
+
+/* Chi tiết đơn hàng */
+
+.hv-order-tracking {
+    margin-bottom: 24px;
+}
+
+.hv-order-tracking h2 {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.hv-order-tracking .hv-history-header > div > span {
+    color: #64748b;
+    font-size: 1.3rem;
+}
+
+.hv-order-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 32px;
+    padding: 10px 0;
+}
+
+.hv-order-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.hv-order-step:not(:last-child)::after {
+    position: absolute;
+    top: 19px;
+    left: calc(50% + 20px);
+    width: calc(100% - 40px);
+    height: 2px;
+    background: #dce5e8;
+    content: "";
+}
+
+.hv-order-step.done:has(+ .done)::after {
+    background: #0b747b;
+}
+
+.hv-order-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e5ecee;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.hv-order-step.done {
+    color: #0b747b;
+    font-weight: 600;
+}
+
+.hv-order-step.done .hv-order-step-icon {
+    background: #0b747b;
+    color: #fff;
+}
+
+.hv-order-cancelled-message {
+    margin-top: 24px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.hv-detail-order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.hv-detail-order-item {
+    padding: 16px;
+    border: 1px solid #dce5e8;
+    border-radius: 8px;
+}
+
+.hv-detail-order-item h3 {
+    margin: 0 0 16px;
+    color: #08374e;
+    font-size: 1.5rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.hv-order-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hv-order-detail-actions form {
+    margin: 0;
+}
+
+.hv-order-continue {
+    display: block;
+    margin-top: 18px;
+    color: #0b747b;
+    font-size: 1.4rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Tablet */
+
+@media (max-width: 991.98px) {
+
+    .hv-history-filter {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .hv-history-card {
+        padding: 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+
+    .hv-history-filter {
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .hv-history-filter input {
+        grid-column: 1 / -1;
+        font-size: 16px;
+    }
+
+    .hv-history-filter select {
+        grid-column: 1 / -1;
+        font-size: 16px;
+    }
+
+    .hv-history-card {
+        padding: 14px;
+    }
+
+    .hv-history-header {
+        gap: 8px;
+    }
+
+    .hv-history-code {
+        font-size: 1.3rem;
+    }
+
+    .hv-order-status {
+        padding: 6px 8px;
+        font-size: 1.1rem;
+    }
+
+    .hv-history-property {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        font-size: 1.3rem;
+    }
+
+    .hv-history-property strong {
+        text-align: left;
+    }
+
+    .hv-history-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .hv-history-price strong {
+        font-size: 1.8rem;
+    }
+
+    .hv-history-actions > * {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hv-history-actions a,
+    .hv-history-actions button {
+        min-width: 0;
+        padding: 10px 6px;
+        font-size: 1.3rem;
+    }
+
+    .hv-order-tracking h2 {
+        font-size: 1.4rem;
+    }
+
+    .hv-order-timeline {
+        margin-top: 20px;
+    }
+
+    .hv-order-step {
+        gap: 8px;
+        font-size: 1.1rem;
+    }
+
+    .hv-order-step-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 1.3rem;
+    }
+
+    .hv-order-step:not(:last-child)::after {
+        top: 14px;
+        left: calc(50% + 15px);
+        width: calc(100% - 30px);
+    }
+
+    .hv-detail-order-item {
+        padding: 12px;
+    }
+
+    .hv-history-empty {
+        padding: 32px 16px;
+    }
+}
+
+/* ======================================
+    ORDER STATUS DROPDOWN
+   ====================================== */
+.hv-status-dropdown {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.hv-status-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #dce5e8;
+    border-radius: 8px;
+    background: #fff;
+    color: #08374e;
+    font-size: 1.4rem;
+    text-align: left;
+}
+
+.hv-status-toggle:focus,
+.hv-status-toggle.show {
+    border-color: #0b747b;
+    box-shadow: 0 0 0 3px rgba(11, 116, 123, .1);
+}
+
+.hv-status-menu {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px;
+    margin-top: 6px !important;
+    border: 1px solid #dce5e8;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(8, 55, 78, .12);
+}
+
+.hv-status-menu .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 6px;
+    color: #08374e;
+    font-size: 1.4rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.hv-status-menu .dropdown-item:hover,
+.hv-status-menu .dropdown-item:focus {
+    background: #f0f7f7;
+    color: #0b747b;
+}
+
+.hv-status-menu .dropdown-item.active {
+    background: #e3f2f2;
+    color: #0b747b;
+    font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+
+    .hv-status-dropdown {
+        grid-column: 1 / -1;
+    }
+
+    .hv-status-toggle {
+        font-size: 16px;
+    }
+
+    .hv-status-menu .dropdown-item {
+        font-size: 1.4rem;
+        padding: 12px;
+    }
+}
