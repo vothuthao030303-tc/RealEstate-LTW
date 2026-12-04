@@ -156,5 +156,97 @@ namespace RealEstate.Controllers
 
             return View(order);
         }
+
+        // Lịch sử đơn hàng
+        [HttpGet]
+        public async Task<IActionResult> Index(
+            string? keyword,
+            int? status,
+            int page = 1)
+        {
+            int accountId = GetAccountId();
+
+            if (accountId <= 0)
+                return Unauthorized();
+
+            if (!ModelState.IsValid
+                || (status.HasValue
+                    && (status.Value < 0 || status.Value > 4))
+                || keyword?.Length > 100
+                || page < 1)
+            {
+                Response.StatusCode = 400;
+
+                var defaultModel =
+                    await _service.GetHistoryAsync(
+                        accountId, null, null, 1);
+
+                return View(defaultModel);
+            }
+
+            var model = await _service.GetHistoryAsync(
+                accountId,
+                keyword,
+                status,
+                page);
+
+            return View(model);
+        }
+
+        // Chi tiết đơn hàng
+        [HttpGet]
+        public async Task<IActionResult> Detail(int id)
+        {
+            int accountId = GetAccountId();
+
+            if (accountId <= 0)
+                return Unauthorized();
+
+            if (id <= 0)
+                return NotFound();
+
+            var order = await _service.GetOrderAsync(
+                accountId, id);
+
+            if (order == null)
+                return NotFound();
+
+            return View(order);
+        }
+
+        // Hủy đơn hàng
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Cancel(int id)
+        {
+            int accountId = GetAccountId();
+
+            if (accountId <= 0)
+                return Unauthorized();
+
+            if (!ModelState.IsValid || id <= 0)
+                return BadRequest();
+
+            var order = await _service.GetOrderAsync(
+                accountId, id);
+
+            if (order == null)
+                return NotFound();
+
+            var result = await _service.CancelAsync(
+                accountId, id);
+
+            if (result.Success)
+            {
+                TempData["Success"] = result.Message;
+            }
+            else
+            {
+                TempData["Error"] = result.Message;
+            }
+
+            return RedirectToAction(
+                nameof(Detail), new { id });
+        }
     }
 }

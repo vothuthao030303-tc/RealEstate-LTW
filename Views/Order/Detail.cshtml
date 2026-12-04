@@ -1,0 +1,277 @@
+@using System.Globalization
+@using RealEstate.Helpers
+@model Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+
+    string[] steps =
+    {
+        "Đặt mua",
+        "Xác nhận",
+        "Đặt cọc",
+        "Hoàn thành"
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/order.css" asp-append-version="true" />
+}
+
+<div class="hv-order-page">
+
+    <div class="container">
+
+        <nav class="hv-order-breadcrumb">
+
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+
+            <span>/</span>
+
+            <a asp-action="Index">Đơn hàng</a>
+
+            <span>/</span>
+
+            <span>Chi tiết</span>
+
+        </nav>
+
+        <div class="hv-order-heading">
+            <h1>Chi tiết đơn hàng</h1>
+            <p>@Model.OrderCode</p>
+        </div>
+
+        <!-- Trạng thái -->
+        <section class="hv-order-card hv-order-tracking">
+
+            <div class="hv-history-header">
+
+                <div>
+                    <span>Mã đơn hàng</span>
+
+                    <h2>@Model.OrderCode</h2>
+
+                    <p>
+                        @Model.CreatedAt.ToString(
+                            "dd/MM/yyyy HH:mm")
+                    </p>
+                </div>
+
+                <span class="hv-order-status @OrderStatusHelper.GetCssClass(Model.Status)">
+
+                    @OrderStatusHelper.GetName(Model.Status)
+
+                </span>
+
+            </div>
+
+            @if (Model.Status == 4)
+            {
+                <div class="hv-order-cancelled-message">
+                    Đơn hàng này đã được hủy.
+                </div>
+            }
+            else
+            {
+                <div class="hv-order-timeline">
+
+                    @for (int i = 0; i < steps.Length; i++)
+                    {
+                        <div class="hv-order-step @(Model.Status >= i ? "done" : "")">
+
+                            <span class="hv-order-step-icon">
+                                @(Model.Status >= i
+                                    ? "✓"
+                                    : (i + 1).ToString())
+                            </span>
+
+                            <span>@steps[i]</span>
+
+                        </div>
+                    }
+
+                </div>
+            }
+
+        </section>
+
+        <div class="hv-order-layout">
+
+            <section class="hv-order-card">
+
+                <h2>Thông tin khách hàng</h2>
+
+                <div class="hv-order-receipt">
+
+                    <div>
+                        <span>Họ và tên</span>
+                        <strong>@Model.CustomerName</strong>
+                    </div>
+
+                    <div>
+                        <span>Số điện thoại</span>
+                        <strong>@Model.CustomerPhone</strong>
+                    </div>
+
+                    <div>
+                        <span>Email</span>
+                        <strong>@Model.CustomerEmail</strong>
+                    </div>
+
+                    <div>
+                        <span>Địa chỉ liên hệ</span>
+                        <strong>@Model.CustomerAddress</strong>
+                    </div>
+
+                    <div>
+                        <span>Ghi chú</span>
+
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(Model.Note)
+                                ? "Không có"
+                                : Model.Note)
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="hv-order-divider"></div>
+
+                <h2>Bất động sản đã đặt mua</h2>
+
+                <div class="hv-detail-order-items">
+
+                    @foreach (var item in Model.OrderDetails
+                        .OrderBy(d => d.Id))
+                    {
+                        <article class="hv-detail-order-item">
+
+                            <h3>@item.PropertyName</h3>
+
+                            <div class="hv-order-receipt">
+
+                                <div>
+                                    <span>Đơn giá</span>
+
+                                    <strong>
+                                        @item.UnitPrice.ToString(
+                                            "N0", vi) đ
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Giảm giá</span>
+
+                                    <strong>
+                                        @item.DiscountAmount.ToString(
+                                            "N0", vi) đ
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Thành tiền</span>
+
+                                    <strong>
+                                        @((item.UnitPrice -
+                                            item.DiscountAmount)
+                                            .ToString("N0", vi)) đ
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+            </section>
+
+            <aside class="hv-order-card">
+
+                <h2>Thông tin giao dịch</h2>
+
+                <div class="hv-order-receipt">
+
+                    <div>
+                        <span>Số bất động sản</span>
+
+                        <strong>
+                            @Model.OrderDetails.Count
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Phương thức</span>
+                        <strong>@Model.PaymentMethod</strong>
+                    </div>
+
+                    <div>
+                        <span>Đã đặt cọc</span>
+
+                        <strong>
+                            @Model.DepositAmount.ToString(
+                                "N0", vi) đ
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Thanh toán</span>
+
+                        <strong>
+                            @(Model.PaymentStatus == 0
+                                ? "Chưa thanh toán"
+                                : "Đã cập nhật thanh toán")
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="hv-order-total">
+
+                    <span>Tổng giá trị đơn hàng</span>
+
+                    <strong>
+                        @Model.TotalAmount.ToString("N0", vi) đ
+                    </strong>
+
+                </div>
+
+                <div class="hv-order-detail-actions">
+
+                    <a asp-action="Index" class="hv-order-secondary">
+
+                        Quay lại danh sách
+
+                    </a>
+
+                    @if (OrderStatusHelper.CanCancel(Model))
+                    {
+                        <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" asp-antiforgery="true"
+                              onsubmit="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này?');">
+
+                            <button type="submit" class="hv-order-cancel">
+
+                                Hủy đơn hàng
+
+                            </button>
+
+                        </form>
+
+                        <p class="hv-order-help">
+                            Chỉ được hủy đơn đang chờ xác nhận,
+                            chưa đặt cọc và chưa thanh toán.
+                        </p>
+                    }
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</div>

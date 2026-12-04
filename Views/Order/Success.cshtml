@@ -1,4 +1,3 @@
-
 @using System.Globalization
 @model Order
 
@@ -9,9 +8,7 @@
 }
 
 @section Styles {
-    <link rel="stylesheet"
-          href="~/css/order.css"
-          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/order.css" asp-append-version="true" />
 }
 
 <div class="hv-order-page">
@@ -22,13 +19,8 @@
 
             <div class="hv-order-success-icon">
 
-                <svg viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
 
                     <path d="m5 12 4 4L19 6" />
 
@@ -149,25 +141,28 @@
                 chuyển quyền sở hữu bất động sản.
             </p>
 
+
             <div class="hv-order-success-actions">
 
-                <a asp-controller="Home"
-                   asp-action="Index"
-                   class="hv-order-secondary">
+                <a asp-controller="Order" asp-action="Detail" asp-route-id="@Model.Id" class="hv-order-secondary">
 
-                    Về trang chủ
+                    Xem đơn hàng
 
                 </a>
 
-                <a asp-controller="Property"
-                   asp-action="Index"
-                   class="hv-order-primary">
+                <a asp-controller="Order" asp-action="Index" class="hv-order-primary">
 
-                    Tiếp tục khám phá
+                    Lịch sử đơn hàng
 
                 </a>
 
             </div>
+
+            <a asp-controller="Property" asp-action="Index" class="hv-order-continue">
+
+                Tiếp tục khám phá bất động sản
+
+            </a>
 
         </section>
 
