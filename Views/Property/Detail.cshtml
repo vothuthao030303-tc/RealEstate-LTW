@@ -247,16 +247,12 @@
                             <dt>Ngày đăng</dt>
                             <dd>@property.CreatedAt.ToString("dd/MM/yyyy")</dd>
                         </div>
-
-                        @*
-                           Bổ sung thông tin lượt xem.
-                        *@
                     </dl>
 
-                    @* Bổ sung nút thêm vào giỏ hàng
-                       và lưu yêu thích khi hoàn thành
-                       nghiệp vụ tương ứng.
-                    *@
+                    <div class="hv-detail-actions">
+                        <partial name="_FavoriteButton" model="property.Id" />
+                        @* Nút thêm giỏ hàng sẽ bổ sung ở 5.4 *@
+                    </div>
                 </aside>
             </div>
         </div>

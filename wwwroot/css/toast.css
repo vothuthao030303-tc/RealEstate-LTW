@@ -119,6 +119,12 @@
     outline-offset: 2px;
 }
 
+.hv-toast-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 /* Hiệu ứng xuất hiện */
 @keyframes hvToastIn {
     from {
