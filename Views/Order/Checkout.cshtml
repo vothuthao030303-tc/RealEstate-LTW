@@ -1,0 +1,318 @@
+
+@using System.Globalization
+@using RealEstate.Helpers
+@model CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Xác nhận đặt mua";
+
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/order.css"
+          asp-append-version="true" />
+}
+
+<div class="hv-order-page">
+
+    <div class="container">
+
+        <nav class="hv-order-breadcrumb">
+            <a asp-controller="Home"
+               asp-action="Index">Trang chủ</a>
+
+            <span>/</span>
+
+            <a asp-controller="Cart"
+               asp-action="Index">Giỏ hàng</a>
+
+            <span>/</span>
+
+            <span>Đặt mua</span>
+        </nav>
+
+        <div class="hv-order-heading">
+            <h1>Xác nhận đặt mua</h1>
+
+            <p>
+                Kiểm tra thông tin trước khi gửi
+                yêu cầu giao dịch bất động sản.
+            </p>
+        </div>
+
+        <form asp-controller="Order"
+              asp-action="Checkout"
+              method="post"
+              asp-antiforgery="true"
+              id="checkoutForm">
+
+            <input asp-for="CartToken" type="hidden" />
+
+            <div class="hv-order-layout">
+
+                <section class="hv-order-card">
+
+                    <h2>Thông tin khách hàng</h2>
+
+                    <div class="hv-order-fields">
+
+                        <div class="hv-order-field">
+                            <label asp-for="CustomerName">
+                                Họ và tên *
+                            </label>
+
+                            <input asp-for="CustomerName"
+                                   autocomplete="name"
+                                   maxlength="100" />
+
+                            <span asp-validation-for="CustomerName">
+                            </span>
+                        </div>
+
+                        <div class="hv-order-field">
+                            <label asp-for="CustomerPhone">
+                                Số điện thoại *
+                            </label>
+
+                            <input asp-for="CustomerPhone"
+                                   type="tel"
+                                   autocomplete="tel"
+                                   maxlength="10" />
+
+                            <span asp-validation-for="CustomerPhone">
+                            </span>
+                        </div>
+
+                        <div class="hv-order-field">
+                            <label asp-for="CustomerEmail">
+                                Email *
+                            </label>
+
+                            <input asp-for="CustomerEmail"
+                                   type="email"
+                                   autocomplete="email"
+                                   maxlength="150" />
+
+                            <span asp-validation-for="CustomerEmail">
+                            </span>
+                        </div>
+
+                        <div class="hv-order-field">
+                            <label asp-for="CustomerAddress">
+                                Địa chỉ liên hệ *
+                            </label>
+
+                            <input asp-for="CustomerAddress"
+                                   autocomplete="street-address"
+                                   maxlength="255" />
+
+                            <span asp-validation-for="CustomerAddress">
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="hv-order-divider"></div>
+
+                    <h2>Phương thức giao dịch</h2>
+
+                    <label class="hv-order-payment">
+
+                        <input asp-for="PaymentMethod"
+                               type="radio"
+                               id="paymentDirect"
+                               value="Direct" />
+
+                        <span>
+                            <strong>Giao dịch trực tiếp</strong>
+
+                            <small>
+                                Nhân viên liên hệ để tư vấn
+                                và thực hiện giao dịch.
+                            </small>
+                        </span>
+
+                    </label>
+
+                    <label class="hv-order-payment">
+
+                        <input asp-for="PaymentMethod"
+                               type="radio"
+                               id="paymentBank"
+                               value="BankTransfer" />
+
+                        <span>
+                            <strong>Chuyển khoản</strong>
+
+                            <small>
+                                Thông tin thanh toán sẽ được
+                                cung cấp sau khi xác nhận đơn.
+                            </small>
+                        </span>
+
+                    </label>
+
+                    <span asp-validation-for="PaymentMethod">
+                    </span>
+
+                    <div class="hv-order-field hv-order-note">
+
+                        <label asp-for="Note">Ghi chú</label>
+
+                        <textarea asp-for="Note"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="Yêu cầu bổ sung của bạn...">
+                        </textarea>
+
+                        <span asp-validation-for="Note"></span>
+
+                    </div>
+
+                </section>
+
+                <aside class="hv-order-card hv-order-summary">
+
+                    <h2>Thông tin đơn hàng</h2>
+
+                    <div class="hv-order-items">
+
+                        @foreach (var item in Model.Cart.Items)
+                        {
+                            var property = item.Property;
+
+                            <article class="hv-order-item">
+
+                                <img src="@Url.Content(
+                                    ImageUrlHelper.Normalize(
+                                        property.Thumbnail))"
+                                     alt="@property.Name"
+                                     loading="lazy"
+                                     onerror="this.onerror=null;this.src='@Url.Content("~/images/no-image.svg")';" />
+
+                                <div>
+
+                                    <h3>@property.Name</h3>
+
+                                    <p>@property.Area m²</p>
+
+                                    <strong>
+                                        @property.Price.ToString("N0", vi) đ
+                                    </strong>
+
+                                </div>
+
+                            </article>
+                        }
+
+                    </div>
+
+                    <div class="hv-order-summary-row">
+                        <span>Số bất động sản</span>
+
+                        <strong>
+                            @Model.Cart.TotalCount
+                        </strong>
+                    </div>
+
+                    <div class="hv-order-total">
+
+                        <span>Tổng giá trị đơn hàng</span>
+
+                        <strong>
+                            @Model.Cart.TotalPrice.ToString("N0", vi) đ
+                        </strong>
+
+                    </div>
+
+                    <label class="hv-order-confirm">
+
+                        <input asp-for="ConfirmInformation" />
+
+                        <span>
+                            Tôi xác nhận thông tin và đồng ý
+                            gửi yêu cầu đặt mua bất động sản.
+                        </span>
+
+                    </label>
+
+                    <span asp-validation-for="ConfirmInformation">
+                    </span>
+
+                    <button type="submit"
+                            id="placeOrderButton"
+                            class="hv-order-primary">
+
+                        Xác nhận đặt mua
+
+                    </button>
+
+                    <p class="hv-order-help">
+                        Chưa phát sinh thanh toán trực tuyến.
+                        Nhân viên sẽ liên hệ để xác nhận giao dịch.
+                    </p>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="hv-order-secondary">
+
+                        Quay lại giỏ hàng
+
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        (() => {
+            const form =
+                document.getElementById("checkoutForm");
+
+            const button =
+                document.getElementById("placeOrderButton");
+
+            if (!form || !button) return;
+
+            let submitting = false;
+
+            form.addEventListener("submit", function (event) {
+
+                if (event.defaultPrevented)
+                    return;
+
+                if (submitting) {
+                    event.preventDefault();
+                    return;
+                }
+
+                submitting = true;
+
+                button.disabled = true;
+
+                button.textContent = "Đang xử lý...";
+            });
+
+            window.addEventListener("pageshow", function () {
+
+                submitting = false;
+
+                button.disabled = false;
+
+                button.textContent = "Xác nhận đặt mua";
+            });
+        })();
+    </script>
+}
