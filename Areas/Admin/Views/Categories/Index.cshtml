@@ -1,0 +1,372 @@
+@model RealEstate.ViewModels.Admin.CategoryListViewModel
+
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="homeviet-category-page">
+
+    <!-- Tiêu đề -->
+    <div class="flex items-center flex-wrap justify-between gap20 mb-27">
+        <h3>Quản lý danh mục</h3>
+
+        <ul class="breadcrumbs flex items-center flex-wrap justify-start gap10">
+            <li>
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <div class="text-tiny">Dashboard</div>
+                </a>
+            </li>
+
+            <li>
+                <i class="icon-chevron-right"></i>
+            </li>
+
+            <li>
+                <div class="text-tiny">
+                    Quản lý danh mục
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="wg-box">
+        <!-- Thanh công cụ -->
+        <div class="hv-category-toolbar">
+
+            <form asp-area="Admin" asp-controller="Categories" asp-action="Index" method="get"
+                  class="hv-category-filter">
+
+                <!-- Tìm kiếm -->
+                <div class="hv-search-box">
+                    <input type="text" name="keyword" value="@Model.Keyword" placeholder="Tìm tên hoặc Slug..."
+                           aria-label="Tìm kiếm danh mục" />
+                </div>
+
+                <!-- Lọc trạng thái -->
+                <select name="isActive" class="form-select" aria-label="Lọc trạng thái">
+
+                    <option value="">
+                        Tất cả trạng thái
+                    </option>
+
+                    <option value="true" selected="@(Model.IsActive == true)">
+                        Hoạt động
+                    </option>
+
+                    <option value="false" selected="@(Model.IsActive == false)">
+                        Ngừng hoạt động
+                    </option>
+                </select>
+
+                <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+                <button type="submit" class="tf-button">
+                    <i class="icon-search"></i>
+                    Tìm kiếm
+                </button>
+
+                <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="tf-button style-1">
+                    Đặt lại
+                </a>
+
+            </form>
+
+            <!-- Thêm danh mục -->
+            <a asp-area="Admin" asp-controller="Categories" asp-action="Create"
+               class="tf-button style-1 hv-add-category">
+                <i class="icon-plus"></i>
+                Thêm danh mục
+            </a>
+
+        </div>
+
+        <!-- Bảng danh mục -->
+        <div class="hv-category-table-wrapper">
+
+            <table class="hv-category-table">
+
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Danh mục</th>
+                        <th>Slug</th>
+                        <th>Mô tả</th>
+                        <th>Trạng thái</th>
+                        <th class="text-center">
+                            Thao tác
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Categories.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6">
+                                <div class="hv-category-empty">
+
+                                    <i class="icon-search"></i>
+
+                                    <h5>
+                                        Không tìm thấy danh mục
+                                    </h5>
+
+                                    <p>
+                                        Thử thay đổi từ khóa
+                                        hoặc bộ lọc tìm kiếm.
+                                    </p>
+
+                                    <a asp-action="Index" class="tf-button style-1">
+                                        Xem tất cả
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int stt = Model.StartItem;
+
+                        @foreach (var item in Model.Categories)
+                        {
+                            <tr>
+
+                                <td>@(stt++)</td>
+
+                                <!-- Tên và hình ảnh -->
+                                <td>
+                                    <div class="hv-category-info">
+
+                                        @if (!string.IsNullOrWhiteSpace(item.Image))
+                                        {
+                                            <img src="@Url.Content(item.Image)" alt="@item.Name" class="hv-category-image"
+                                                 loading="lazy" />
+                                        }
+                                        else
+                                        {
+                                            <div class="hv-category-placeholder">
+                                                <i class="icon-image"></i>
+                                            </div>
+                                        }
+
+                                        <div>
+                                            <div class="hv-category-name">
+                                                @item.Name
+                                            </div>
+
+                                            <div class="hv-category-id">
+                                                ID: @item.Id
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <!-- Slug -->
+                                <td>
+                                    <span class="hv-category-slug">
+                                        @item.Slug
+                                    </span>
+                                </td>
+
+                                <!-- Mô tả -->
+                                <td>
+                                    <div class="hv-category-description" title="@item.Description">
+
+                                        @(string.IsNullOrWhiteSpace(item.Description)
+                                            ? "Chưa có mô tả"
+                                            : item.Description)
+
+                                    </div>
+                                </td>
+
+                                <!-- Trạng thái -->
+                                <td>
+
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="hv-status hv-status-active">
+                                            Hoạt động
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="hv-status hv-status-inactive">
+                                            Ngừng hoạt động
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <!-- Thao tác -->
+                                <td>
+                                    <div class="hv-category-actions">
+
+                                        <!-- Sửa -->
+                                        <a asp-area="Admin" asp-controller="Categories" asp-action="Edit"
+                                           asp-route-id="@item.Id" class="hv-action hv-action-edit" title="Chỉnh sửa"
+                                           aria-label="Chỉnh sửa @item.Name">
+                                            <i class="icon-edit-3"></i>
+                                        </a>
+
+                                        <!-- Đổi trạng thái -->
+                                        <form asp-area="Admin" asp-controller="Categories" asp-action="ToggleStatus"
+                                              method="post" class="hv-inline-form hv-confirm-form" data-action="toggle"
+                                              data-title="@(item.IsActive
+                                              ? "Ngừng hoạt động?"
+                                              : "Kích hoạt danh mục?")" data-message="@(item.IsActive
+                                              ? $"Bạn có muốn ngừng hoạt động danh mục {item.Name}?"
+                                              : $"Bạn có muốn kích hoạt danh mục {item.Name}?")">
+
+                                            <input type="hidden" name="id" value="@item.Id" />
+
+                                            <input type="hidden" name="keyword" value="@Model.Keyword" />
+
+                                            <input type="hidden" name="isActive" value="@Model.IsActive" />
+
+                                            <input type="hidden" name="page" value="@Model.Page" />
+
+                                            <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+                                            <button type="submit" class="hv-action hv-action-status" title="Thay đổi trạng thái"
+                                                    aria-label="Đổi trạng thái @item.Name">
+
+                                                @if (item.IsActive)
+                                                {
+                                                    <i class="icon-eye"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="icon-eye-off"></i>
+                                                }
+
+                                            </button>
+
+                                        </form>
+
+                                        <!-- Xóa -->
+                                        <form asp-area="Admin" asp-controller="Categories" asp-action="Delete" method="post"
+                                              class="hv-inline-form hv-confirm-form" data-action="delete"
+                                              data-title="Xóa danh mục?"
+                                              data-message="Bạn có chắc chắn muốn xóa danh mục @item.Name không?">
+
+                                            <input type="hidden" name="id" value="@item.Id" />
+
+                                            <input type="hidden" name="keyword" value="@Model.Keyword" />
+
+                                            <input type="hidden" name="isActive" value="@Model.IsActive" />
+
+                                            <input type="hidden" name="page" value="@Model.Page" />
+
+                                            <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+                                            <button type="submit" class="hv-action hv-action-delete" title="Xóa danh mục"
+                                                    aria-label="Xóa @item.Name">
+
+                                                <i class="icon-trash-2"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- Phân trang -->
+        <div class="hv-category-pagination">
+
+            <div class="text-tiny">
+                Hiển thị @Model.StartItem -
+                @Model.EndItem /
+                @Model.TotalItems danh mục
+            </div>
+
+            <!-- Số bản ghi mỗi trang -->
+            <form asp-action="Index" method="get" class="hv-page-size-form">
+
+                <input type="hidden" name="keyword" value="@Model.Keyword" />
+
+                <input type="hidden" name="isActive" value="@Model.IsActive" />
+
+                <label for="pageSize">
+                    Hiển thị:
+                </label>
+
+                <select id="pageSize" name="pageSize" class="form-select" onchange="this.form.submit()">
+
+                    @foreach (int size in new[] { 5, 10, 20, 50 })
+                    {
+                        <option value="@size" selected="@(Model.PageSize == size)">
+                            @size
+                        </option>
+                    }
+
+                </select>
+
+            </form>
+
+            <!-- Nút phân trang -->
+            @if (Model.TotalPages > 1)
+            {
+                <ul class="wg-pagination">
+
+                    @if (Model.HasPreviousPage)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-isActive="@Model.IsActive"
+                               asp-route-pageSize="@Model.PageSize" asp-route-page="@(Model.Page - 1)"
+                               aria-label="Trang trước">
+
+                                <i class="icon-chevron-left"></i>
+
+                            </a>
+                        </li>
+                    }
+
+                    @for (
+                        int i = Math.Max(1, Model.Page - 2);
+                        i <= Math.Min(Model.TotalPages, Model.Page + 2);
+                        i++)
+                    {
+                        <li class="@(i == Model.Page ? "active" : "")">
+
+                            <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-isActive="@Model.IsActive"
+                               asp-route-pageSize="@Model.PageSize" asp-route-page="@i">
+                                @i
+                            </a>
+
+                        </li>
+                    }
+
+                    @if (Model.HasNextPage)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-isActive="@Model.IsActive"
+                               asp-route-pageSize="@Model.PageSize" asp-route-page="@(Model.Page + 1)" aria-label="Trang sau">
+
+                                <i class="icon-chevron-right"></i>
+
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            }
+
+        </div>
+
+    </div>
+
+</div>

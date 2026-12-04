@@ -1,0 +1,205 @@
+@model RealEstate.ViewModels.Admin.CategoryFormViewModel
+
+@{
+    bool isEdit = Model.Id > 0;
+}
+
+<input asp-for="Id" type="hidden" />
+
+<div asp-validation-summary="ModelOnly" class="hv-validation-summary text-danger">
+</div>
+
+<div class="hv-form-grid">
+
+    <!-- Tên danh mục -->
+    <div class="hv-form-group">
+
+        <label asp-for="Name">
+            Tên danh mục
+            <span class="hv-required">*</span>
+        </label>
+
+        <input asp-for="Name" class="hv-form-control" placeholder="Nhập tên danh mục" maxlength="100" />
+
+        <span asp-validation-for="Name" class="text-danger">
+        </span>
+
+        <small class="hv-form-hint">
+            Tối đa 100 ký tự.
+        </small>
+
+    </div>
+
+    <!-- Slug -->
+    <div class="hv-form-group">
+
+        <label asp-for="Slug">Slug</label>
+
+        <input asp-for="Slug" class="hv-form-control" placeholder="vi-du-ten-danh-muc" maxlength="150" />
+
+        <span asp-validation-for="Slug" class="text-danger">
+        </span>
+
+        <small class="hv-form-hint">
+            Tự động tạo từ tên danh mục nếu để trống.
+        </small>
+
+    </div>
+
+    <!-- Mô tả -->
+    <div class="hv-form-group hv-form-full">
+
+        <label asp-for="Description">Mô tả</label>
+
+        <textarea asp-for="Description" class="hv-form-control" rows="4" maxlength="500"
+                  placeholder="Nhập mô tả danh mục...">
+        </textarea>
+
+        <span asp-validation-for="Description" class="text-danger">
+        </span>
+
+        <small class="hv-form-hint">
+            Tối đa 500 ký tự.
+        </small>
+
+    </div>
+
+
+    <!-- Hình ảnh danh mục -->
+    <div class="hv-form-group hv-form-full">
+
+        <label asp-for="ImageFile">
+            Hình ảnh danh mục
+        </label>
+
+        <div class="hv-image-upload">
+
+            <div class="hv-image-preview">
+
+                <img id="categoryImagePreview" src="@(string.IsNullOrWhiteSpace(Model.Image)
+                        ? ""
+                        : Url.Content(Model.Image))" alt="Ảnh danh mục"
+                     hidden="@string.IsNullOrWhiteSpace(Model.Image)" />
+
+                <div id="categoryImagePlaceholder" class="hv-image-placeholder"
+                     hidden="@(!string.IsNullOrWhiteSpace(Model.Image))">
+
+                    <i class="icon-image"></i>
+
+                </div>
+
+            </div>
+
+            <div class="hv-image-upload-content">
+
+                <input asp-for="ImageFile" type="file" id="categoryImageInput" accept=".jpg,.jpeg,.png,.webp"
+                       class="hv-image-input" />
+
+                <small class="hv-form-hint">
+                    JPG, JPEG, PNG, WebP.
+                    Tối đa 2 MB.
+                </small>
+
+                <small class="hv-form-hint">
+                    Khuyến nghị ảnh vuông 400 × 400px.
+                </small>
+
+                <span asp-validation-for="ImageFile" class="text-danger">
+                </span>
+
+                <span id="categoryImageError" class="text-danger" role="alert">
+                </span>
+                <input asp-for="RemoveImage" type="hidden" id="categoryRemoveImage" />
+
+                @if (!string.IsNullOrWhiteSpace(Model.Image))
+                {
+                    <div class="hv-image-actions">
+
+                        <button type="button" id="categoryRemoveImageBtn" class="hv-remove-image-btn">
+
+                            <i class="icon-trash-2"></i>
+                            Xóa ảnh
+
+                        </button>
+
+                        <button type="button" id="categoryRestoreImageBtn" class="hv-restore-image-btn" hidden>
+
+                            Hoàn tác
+
+                        </button>
+
+                    </div>
+
+                    <small id="categoryRemoveImageNotice" class="text-danger" hidden>
+                        Ảnh sẽ được xóa khi lưu thay đổi.
+                    </small>
+                }
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Trạng thái -->
+    <div class="hv-form-group hv-form-full">
+
+        <label>Trạng thái</label>
+
+        <div class="hv-status-control">
+
+            <label class="hv-switch">
+                <input asp-for="IsActive" />
+                <span class="hv-switch-slider"></span>
+            </label>
+
+            <div>
+                <div class="hv-status-label" id="categoryStatusLabel">
+
+                    @(Model.IsActive
+                        ? "Hoạt động"
+                        : "Ngừng hoạt động")
+
+                </div>
+
+                <small class="hv-form-hint">
+                    Cho phép hiển thị danh mục trên website.
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Ảnh hiện tại khi sửa -->
+    @if (isEdit && !string.IsNullOrWhiteSpace(Model.Image))
+    {
+        <div class="hv-form-group hv-form-full">
+
+            <label>Hình ảnh hiện tại</label>
+
+            <img src="@Url.Content(Model.Image)" alt="@Model.Name" class="hv-current-image" />
+
+        </div>
+    }
+
+</div>
+
+<!-- Nút chức năng -->
+<div class="hv-form-actions">
+
+    <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="hv-form-button hv-button-cancel">
+
+        <i class="icon-x"></i>
+        Hủy bỏ
+
+    </a>
+
+    <button type="submit" class="hv-form-button hv-button-save">
+
+        <i class="icon-save"></i>
+
+        @(isEdit ? "Lưu thay đổi" : "Lưu danh mục")
+
+    </button>
+
+</div>

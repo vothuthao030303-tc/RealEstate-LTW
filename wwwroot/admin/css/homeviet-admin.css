@@ -811,3 +811,1433 @@ a:focus-visible {
     }
 }
 
+
+/* ==========================================
+   HOMEVIET - CATEGORY MANAGEMENT
+   Giai đoạn 6.4.6
+   ========================================== */
+
+/* Thanh công cụ */
+
+.homeviet-category-page .hv-category-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.homeviet-category-page .hv-category-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex: 1;
+}
+
+.homeviet-category-page .hv-search-box {
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
+}
+
+.homeviet-category-page .hv-search-box input {
+    width: 100%;
+    height: 44px;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.homeviet-category-page .hv-category-filter select {
+    width: 180px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.homeviet-category-page .hv-category-toolbar .tf-button {
+    min-height: 44px;
+    width: auto;
+    padding: 10px 16px;
+    white-space: nowrap;
+}
+
+.homeviet-category-page .hv-add-category {
+    flex-shrink: 0;
+}
+
+/* Bảng danh mục */
+
+.homeviet-category-page .hv-category-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.homeviet-category-page .hv-category-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.homeviet-category-page .hv-category-table thead {
+    background: #f8fafc;
+}
+
+.homeviet-category-page .hv-category-table th {
+    padding: 16px;
+    color: #334155;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.homeviet-category-page .hv-category-table td {
+    padding: 16px;
+    border-top: 1px solid #edf2f7;
+    vertical-align: middle;
+    color: #475569;
+}
+
+.homeviet-category-page .hv-category-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Thông tin danh mục */
+
+.homeviet-category-page .hv-category-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.homeviet-category-page .hv-category-image,
+.homeviet-category-page .hv-category-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.homeviet-category-page .hv-category-image {
+    object-fit: cover;
+}
+
+.homeviet-category-page .hv-category-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 22px;
+}
+
+.homeviet-category-page .hv-category-name {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.homeviet-category-page .hv-category-id {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.homeviet-category-page .hv-category-slug {
+    font-size: 13px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.homeviet-category-page .hv-category-description {
+    max-width: 240px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #64748b;
+}
+
+/* Trạng thái */
+
+.homeviet-category-page .hv-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.homeviet-category-page .hv-status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.homeviet-category-page .hv-status-inactive {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Nút thao tác */
+
+.homeviet-category-page .hv-category-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.homeviet-category-page .hv-inline-form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+}
+
+.homeviet-category-page .hv-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.homeviet-category-page .hv-action-edit {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.homeviet-category-page .hv-action-edit:hover {
+    background: #dbeafe;
+}
+
+.homeviet-category-page .hv-action-status {
+    color: #15803d;
+    background: #f0fdf4;
+}
+
+.homeviet-category-page .hv-action-status:hover {
+    background: #dcfce7;
+}
+
+.homeviet-category-page .hv-action-delete {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.homeviet-category-page .hv-action-delete:hover {
+    background: #fee2e2;
+}
+
+/* Phân trang */
+
+.homeviet-category-page .hv-category-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.homeviet-category-page .hv-page-size-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.homeviet-category-page .hv-page-size-form label {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.homeviet-category-page .hv-page-size-form select {
+    width: 80px;
+    height: 38px;
+}
+
+/* Empty State */
+
+.homeviet-category-page .hv-category-empty {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.homeviet-category-page .hv-category-empty > i {
+    display: block;
+    font-size: 42px;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+.homeviet-category-page .hv-category-empty h5 {
+    margin-bottom: 10px;
+}
+
+.homeviet-category-page .hv-category-empty p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.homeviet-category-page .hv-category-empty .tf-button {
+    display: inline-flex;
+    width: auto;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .homeviet-category-page .hv-category-toolbar {
+        align-items: stretch;
+    }
+
+    .homeviet-category-page .hv-category-filter {
+        flex-basis: 100%;
+    }
+
+    .homeviet-category-page .hv-search-box {
+        max-width: none;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .homeviet-category-page .hv-category-toolbar,
+    .homeviet-category-page .hv-category-filter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .homeviet-category-page .hv-search-box,
+    .homeviet-category-page .hv-category-filter select,
+    .homeviet-category-page .hv-category-toolbar .tf-button {
+        width: 100%;
+        max-width: none;
+    }
+
+    .homeviet-category-page .hv-category-toolbar .tf-button {
+        justify-content: center;
+    }
+
+    .homeviet-category-page .hv-category-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .homeviet-category-page .hv-category-table th,
+    .homeviet-category-page .hv-category-table td {
+        padding: 12px;
+    }
+
+    .homeviet-category-page .hv-category-empty {
+        padding: 30px 15px;
+    }
+}
+
+
+/* ==========================================
+   HOMEVIET - COMPACT CATEGORY DASHBOARD
+   ========================================== */
+
+.homeviet-category-page {
+    font-size: 13px;
+    min-width: 0;
+}
+
+/* Tiêu đề trang */
+
+.homeviet-category-page h3 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.homeviet-category-page .mb-27 {
+    margin-bottom: 18px !important;
+}
+
+.homeviet-category-page .wg-box {
+    padding: 20px;
+    gap: 16px;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+/* Thanh công cụ */
+
+.homeviet-category-page .hv-category-toolbar {
+    gap: 12px;
+    margin-bottom: 0;
+}
+
+.homeviet-category-page .hv-category-filter {
+    gap: 10px;
+}
+
+.homeviet-category-page .hv-search-box {
+    min-width: 160px;
+    max-width: 280px;
+}
+
+.homeviet-category-page .hv-search-box input {
+    height: 36px;
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.homeviet-category-page .hv-category-filter select {
+    width: 160px;
+    height: 36px;
+    min-height: 36px;
+    padding: 6px 28px 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.homeviet-category-page .hv-category-toolbar .tf-button {
+    height: 36px;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    border-radius: 6px;
+    gap: 6px;
+}
+
+.homeviet-category-page .hv-category-toolbar .tf-button i {
+    font-size: 16px;
+}
+
+/* Nút thêm danh mục */
+
+.homeviet-category-page .hv-add-category {
+    background: #0b747b;
+    border: 1px solid #0b747b;
+    color: #fff;
+}
+
+.homeviet-category-page .hv-add-category:hover {
+    background: #095e64;
+    border-color: #095e64;
+    color: #fff;
+}
+
+/* Nút đặt lại */
+
+.homeviet-category-page .hv-category-filter a.tf-button {
+    color: #475569;
+    background: #fff;
+    border: 1px solid #dbe2e8;
+}
+
+.homeviet-category-page .hv-category-filter a.tf-button:hover {
+    background: #f1f5f9;
+    color: #0b747b;
+}
+
+/* ==========================================
+   BẢNG DỮ LIỆU
+   ========================================== */
+
+.homeviet-category-page .hv-category-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.homeviet-category-page .hv-category-table {
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: none !important;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Loại bỏ viền đen mặc định */
+
+.homeviet-category-page .hv-category-table tr,
+.homeviet-category-page .hv-category-table th,
+.homeviet-category-page .hv-category-table td {
+    border: none !important;
+}
+
+/* Tiêu đề bảng */
+
+.homeviet-category-page .hv-category-table thead {
+    background: #f8fafc;
+}
+
+.homeviet-category-page .hv-category-table th {
+    padding: 12px;
+    height: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Dữ liệu bảng */
+
+.homeviet-category-page .hv-category-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 18px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f3 !important;
+}
+
+.homeviet-category-page .hv-category-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.homeviet-category-page .hv-category-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ==========================================
+   PHÂN BỔ CHIỀU RỘNG CỘT
+   ========================================== */
+
+/* STT */
+
+.homeviet-category-page .hv-category-table th:nth-child(1) {
+    width: 6%;
+    text-align: center;
+}
+
+.homeviet-category-page .hv-category-table td:nth-child(1):not([colspan]) {
+    text-align: center;
+}
+
+/* Danh mục */
+
+.homeviet-category-page .hv-category-table th:nth-child(2) {
+    width: 25%;
+}
+
+/* Slug */
+
+.homeviet-category-page .hv-category-table th:nth-child(3) {
+    width: 16%;
+}
+
+/* Mô tả */
+
+.homeviet-category-page .hv-category-table th:nth-child(4) {
+    width: 21%;
+}
+
+/* Trạng thái */
+
+.homeviet-category-page .hv-category-table th:nth-child(5) {
+    width: 17%;
+}
+
+/* Thao tác */
+
+.homeviet-category-page .hv-category-table th:nth-child(6) {
+    width: 15%;
+    text-align: center;
+}
+
+/* ==========================================
+   THÔNG TIN DANH MỤC
+   ========================================== */
+
+.homeviet-category-page .hv-category-info {
+    min-width: 0;
+    gap: 10px;
+}
+
+.homeviet-category-page .hv-category-info > div:last-child {
+    min-width: 0;
+}
+
+.homeviet-category-page .hv-category-image,
+.homeviet-category-page .hv-category-placeholder {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+}
+
+.homeviet-category-page .hv-category-placeholder {
+    font-size: 18px;
+    background: #edf3f5;
+}
+
+.homeviet-category-page .hv-category-name {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.homeviet-category-page .hv-category-id {
+    font-size: 11px;
+    line-height: 15px;
+    margin-top: 2px;
+}
+
+.homeviet-category-page .hv-category-slug {
+    font-size: 12px;
+}
+
+.homeviet-category-page .hv-category-description {
+    max-width: 100%;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Trạng thái */
+
+.homeviet-category-page .hv-status {
+    padding: 4px 8px;
+    font-size: 11px;
+    line-height: 16px;
+    border-radius: 5px;
+}
+
+/* ==========================================
+   NÚT THAO TÁC
+   ========================================== */
+
+.homeviet-category-page .hv-category-actions {
+    gap: 6px;
+}
+
+.homeviet-category-page .hv-inline-form {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.homeviet-category-page .hv-action {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    min-height: 30px;
+    padding: 0;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.homeviet-category-page .hv-action i {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ==========================================
+   THÔNG BÁO
+   ========================================== */
+
+.homeviet-category-page .alert {
+    font-size: 13px;
+    line-height: 20px;
+    padding: 10px 14px;
+    margin: 0;
+    border-radius: 6px;
+}
+
+/* ==========================================
+   PHÂN TRANG
+   ========================================== */
+
+.homeviet-category-page .hv-category-pagination {
+    margin-top: 0;
+    gap: 12px;
+}
+
+.homeviet-category-page .hv-category-pagination .text-tiny {
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.homeviet-category-page .hv-page-size-form {
+    gap: 8px;
+}
+
+.homeviet-category-page .hv-page-size-form label {
+    font-size: 12px;
+}
+
+.homeviet-category-page .hv-page-size-form select {
+    width: 70px;
+    height: 32px;
+    min-height: 32px;
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+.homeviet-category-page .wg-pagination {
+    gap: 6px;
+    margin: 0;
+}
+
+.homeviet-category-page .wg-pagination li a {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE - TABLET
+   ========================================== */
+
+@media (max-width: 1024px) {
+
+    .homeviet-category-page .wg-box {
+        padding: 16px;
+    }
+
+    .homeviet-category-page h3 {
+        font-size: 20px;
+    }
+
+    .homeviet-category-page .hv-search-box {
+        max-width: none;
+    }
+
+    .homeviet-category-page .hv-category-table {
+        min-width: 760px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+   ========================================== */
+
+@media (max-width: 576px) {
+
+    .homeviet-category-page .wg-box {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .homeviet-category-page h3 {
+        font-size: 18px;
+    }
+
+    .homeviet-category-page .hv-category-toolbar,
+    .homeviet-category-page .hv-category-filter {
+        gap: 8px;
+    }
+
+    .homeviet-category-page .hv-search-box,
+    .homeviet-category-page .hv-category-filter select {
+        width: 100%;
+        max-width: none;
+    }
+
+    .homeviet-category-page .hv-search-box input,
+    .homeviet-category-page .hv-category-filter select,
+    .homeviet-category-page .hv-category-toolbar .tf-button {
+        min-height: 44px;
+    }
+
+    .homeviet-category-page .hv-category-table td,
+    .homeviet-category-page .hv-category-table th {
+        padding: 8px 10px;
+    }
+
+    .homeviet-category-page .hv-category-actions {
+        gap: 4px;
+    }
+
+    .homeviet-category-page .hv-category-pagination {
+        gap: 10px;
+    }
+}
+
+
+/* ==========================================
+   HOMEVIET - COMPACT CATEGORY FORM
+   Giai đoạn 6.4.7 - 6.4.8
+   ========================================== */
+
+.hv-category-form-page {
+    --hv-primary: #0b747b;
+    --hv-border: #e2e8f0;
+    --hv-text: #334155;
+    --hv-muted: #64748b;
+}
+
+/* Khung form */
+
+.hv-category-form-page .hv-form-card {
+    width: 100%;
+    max-width: 960px;
+    padding: 24px;
+    border-radius: 10px;
+    gap: 20px;
+}
+
+.hv-category-form-page .hv-form-heading {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hv-border);
+}
+
+.hv-category-form-page .hv-form-heading h5 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #1e293b;
+    margin-bottom: 5px;
+}
+
+.hv-category-form-page .hv-form-heading p {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--hv-muted);
+    margin: 0;
+}
+
+/* Bố cục form */
+
+.hv-category-form-page .hv-category-form {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.hv-category-form-page .hv-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.hv-category-form-page .hv-form-full {
+    grid-column: 1 / -1;
+}
+
+.hv-category-form-page .hv-form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+}
+
+.hv-category-form-page .hv-form-group > label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    color: var(--hv-text);
+    margin: 0;
+}
+
+.hv-category-form-page .hv-required {
+    color: #dc2626;
+}
+
+/* Ô nhập liệu */
+
+.hv-category-form-page .hv-form-control {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--hv-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--hv-text);
+    font-size: 13px;
+    line-height: 20px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+.hv-category-form-page textarea.hv-form-control {
+    height: 110px;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.hv-category-form-page .hv-form-control:focus {
+    border-color: var(--hv-primary);
+    box-shadow: 0 0 0 3px rgba(11, 116, 123, 0.08);
+}
+
+.hv-category-form-page .hv-form-control::placeholder {
+    color: #94a3b8;
+}
+
+.hv-category-form-page .hv-form-hint {
+    display: block;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--hv-muted);
+}
+
+/* Validation */
+
+.hv-category-form-page .text-danger {
+    font-size: 12px;
+    line-height: 18px;
+    color: #dc2626 !important;
+}
+
+.hv-category-form-page .field-validation-valid,
+.hv-category-form-page .validation-summary-valid {
+    display: none;
+}
+
+.hv-category-form-page .input-validation-error {
+    border-color: #dc2626;
+}
+
+.hv-category-form-page .validation-summary-errors {
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background: #fef2f2;
+}
+
+.hv-category-form-page .validation-summary-errors ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Công tắc trạng thái */
+
+.hv-category-form-page .hv-status-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+.hv-category-form-page .hv-switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 22px;
+    flex-shrink: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.hv-category-form-page .hv-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.hv-category-form-page .hv-switch-slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 20px;
+    pointer-events: none;
+    transition: background 0.2s;
+}
+
+.hv-category-form-page .hv-switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.hv-category-form-page
+.hv-switch input:checked + .hv-switch-slider {
+    background: var(--hv-primary);
+}
+
+.hv-category-form-page
+.hv-switch input:checked + .hv-switch-slider::before {
+    transform: translateX(16px);
+}
+
+.hv-category-form-page
+.hv-switch input:focus-visible + .hv-switch-slider {
+    outline: 2px solid var(--hv-primary);
+    outline-offset: 3px;
+}
+
+.hv-category-form-page .hv-status-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--hv-text);
+    line-height: 20px;
+}
+
+/* Hình ảnh hiện tại */
+
+.hv-category-form-page .hv-current-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 1px solid var(--hv-border);
+    border-radius: 8px;
+}
+
+/* Nút chức năng */
+
+.hv-category-form-page .hv-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    margin-top: 22px;
+    border-top: 1px solid var(--hv-border);
+}
+
+.hv-category-form-page .hv-form-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    width: auto;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.hv-category-form-page .hv-form-button i {
+    font-size: 15px;
+}
+
+.hv-category-form-page .hv-button-save {
+    background: var(--hv-primary);
+    border: 1px solid var(--hv-primary);
+    color: #fff;
+}
+
+.hv-category-form-page .hv-button-save:hover {
+    background: #095e64;
+    border-color: #095e64;
+    color: #fff;
+}
+
+.hv-category-form-page .hv-button-cancel {
+    background: #fff;
+    border: 1px solid var(--hv-border);
+    color: #475569;
+}
+
+.hv-category-form-page .hv-button-cancel:hover {
+    background: #f1f5f9;
+    color: var(--hv-primary);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+    .hv-category-form-page .hv-form-card {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .hv-category-form-page .hv-form-grid {
+        gap: 16px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .hv-category-form-page .hv-form-card {
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .hv-category-form-page .hv-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .hv-category-form-page .hv-form-control {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .hv-category-form-page .hv-form-actions {
+        margin-top: 16px;
+        padding-top: 14px;
+    }
+
+    .hv-category-form-page .hv-form-button {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .hv-category-form-page .hv-switch {
+        width: 44px;
+        height: 26px;
+    }
+
+    .hv-category-form-page .hv-switch-slider::before {
+        width: 20px;
+        height: 20px;
+    }
+
+    .hv-category-form-page
+    .hv-switch input:checked + .hv-switch-slider::before {
+        transform: translateX(18px);
+    }
+}
+
+
+/* ==========================================
+   HOMEVIET - COMPACT SWEETALERT
+   ========================================== */
+
+.hv-swal-popup {
+    width: 380px !important;
+    max-width: calc(100vw - 32px) !important;
+    border-radius: 12px !important;
+    font-family: inherit;
+}
+
+/* Tiêu đề */
+
+.hv-swal-popup .swal-title,
+.hv-swal-popup .swal2-title {
+    font-size: 19px !important;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1e293b;
+}
+
+/* Nội dung */
+
+.hv-swal-popup .swal-text,
+.hv-swal-popup .swal2-html-container {
+    font-size: 13px !important;
+    line-height: 1.6;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Nút chức năng */
+
+.hv-swal-popup .swal-button,
+.hv-swal-popup .swal2-styled {
+    min-height: 36px;
+    padding: 8px 16px;
+    font-size: 13px !important;
+    font-weight: 500;
+    border-radius: 6px;
+    line-height: 20px;
+}
+
+.hv-swal-popup .swal-button--cancel {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.hv-swal-popup .hv-swal-confirm {
+    background: #0b747b !important;
+    color: #fff;
+}
+
+.hv-swal-popup .hv-swal-delete {
+    background: #dc2626 !important;
+    color: #fff;
+}
+
+.hv-swal-popup .swal-footer {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.hv-swal-popup .swal2-actions {
+    margin-top: 18px;
+}
+
+/* Loading */
+
+.hv-action:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.hv-spin {
+    display: inline-block;
+    animation: hv-spin 0.8s linear infinite;
+}
+
+@keyframes hv-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 576px) {
+
+    .hv-swal-popup .swal-button,
+    .hv-swal-popup .swal2-styled {
+        min-height: 44px;
+    }
+}
+
+
+/* ==========================================
+   HOMEVIET - CATEGORY IMAGE UPLOAD
+   ========================================== */
+
+.hv-category-form-page .hv-image-upload {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.hv-category-form-page .hv-image-preview {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.hv-category-form-page .hv-image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hv-category-form-page .hv-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #94a3b8;
+}
+
+.hv-category-form-page .hv-image-placeholder i {
+    font-size: 30px;
+}
+
+.hv-category-form-page .hv-image-preview [hidden] {
+    display: none !important;
+}
+
+.hv-category-form-page .hv-image-upload-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+}
+
+.hv-category-form-page .hv-image-input {
+    width: 100%;
+    max-width: 100%;
+    font-size: 12px;
+    color: #475569;
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.hv-category-form-page
+.hv-image-input::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #0b747b;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.hv-category-form-page
+.hv-image-input::file-selector-button:hover {
+    background: #edf5f5;
+}
+
+@media (max-width: 576px) {
+
+    .hv-category-form-page .hv-image-upload {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .hv-category-form-page .hv-image-preview {
+        width: 90px;
+        height: 90px;
+    }
+
+    .hv-category-form-page .hv-image-upload-content {
+        width: 100%;
+    }
+
+    .hv-category-form-page
+    .hv-image-input::file-selector-button {
+        min-height: 44px;
+    }
+}
+
+/* HOMEVIET - CATEGORY IMAGE ACTIONS */
+
+.hv-image-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.hv-remove-image-btn,
+.hv-restore-image-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.hv-remove-image-btn {
+    color: #dc2626;
+    background: #fff;
+    border: 1px solid #fecaca;
+}
+
+.hv-remove-image-btn:hover {
+    background: #fef2f2;
+}
+
+.hv-restore-image-btn {
+    color: #0b747b;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+}
+
+.hv-restore-image-btn:hover {
+    background: #edf5f5;
+}
+
+.hv-image-actions [hidden],
+#categoryRemoveImageNotice[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   HOMEVIET - ADMIN TOAST
+   ========================================== */
+
+.swal2-container {
+    z-index: 11000 !important;
+}
+
+.swal2-container.swal2-top-end {
+    padding-top: 18px;
+    padding-right: 18px;
+}
+
+.swal2-popup.swal2-toast.hv-admin-toast {
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    padding: 12px 14px !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px !important;
+    background: #fff !important;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+}
+
+.hv-admin-toast .hv-admin-toast-title {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    color: #334155 !important;
+    margin: 0 8px !important;
+    overflow-wrap: anywhere;
+}
+
+.hv-admin-toast .swal2-icon {
+    font-size: 10px !important;
+}
+
+.hv-admin-toast .hv-admin-toast-close {
+    font-size: 20px !important;
+    color: #94a3b8 !important;
+}
+
+.hv-admin-toast .swal2-timer-progress-bar {
+    background: #0b747b !important;
+    height: 3px !important;
+}
+
+@media (max-width: 576px) {
+
+    .swal2-container.swal2-top-end {
+        padding: 12px !important;
+    }
+
+    .swal2-popup.swal2-toast.hv-admin-toast {
+        width: 100%;
+        padding: 10px 12px !important;
+    }
+
+    .hv-admin-toast .hv-admin-toast-title {
+        font-size: 12px !important;
+    }
+}

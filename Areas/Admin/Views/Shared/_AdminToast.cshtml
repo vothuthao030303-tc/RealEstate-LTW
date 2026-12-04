@@ -1,0 +1,10 @@
+@{
+    var success = TempData["Success"]?.ToString();
+    var error = TempData["Error"]?.ToString();
+    var warning = TempData["Warning"]?.ToString();
+    var info = TempData["Info"]?.ToString();
+}
+
+<div id="hv-admin-toast-data" data-success="@success" data-error="@error" data-warning="@warning" data-info="@info"
+     hidden>
+</div>

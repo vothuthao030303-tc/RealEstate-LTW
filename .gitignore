@@ -487,3 +487,10 @@ publish/
 # HomeViet - Admin4 icon assets
 !/wwwroot/admin/icon/
 !/wwwroot/admin/icon/**
+
+# HomeViet - User uploaded files
+/wwwroot/uploads/
+
+# HomeViet - Runtime uploaded images
+/wwwroot/uploads/categories/*
+!/wwwroot/uploads/categories/.gitkeep

@@ -1,8 +1,15 @@
 @{
     var controller = ViewContext.RouteData
         .Values["controller"]?.ToString();
-
     var isDashboard = controller == "Dashboard";
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    bool isCategoryActive =
+        string.Equals(
+            currentController,
+            "Categories",
+            StringComparison.OrdinalIgnoreCase);
 }
 
 <div class="section-menu-left" id="adminSidebar">
@@ -108,153 +115,162 @@
                 <!-- Danh mục -->
                 <li class="menu-item has-children">
 
-                    <a href="#" class="menu-item-button" aria-expanded="false">
+                    <a asp-area="Admin" asp-controller="Categories" asp-action="Index">
 
-                        <div class="icon">
-                            <i class="icon-layers"></i>
-                        </div>
-
-                        <div class="text">Danh mục</div>
-                    </a>
-
-                    <ul class="sub-menu">
-                        <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
-                                <div class="text">
-                                    Danh sách danh mục
-                                </div>
-                            </a>
-                        </li>
-
-                        <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
-                                <div class="text">
-                                    Thêm danh mục
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Hình ảnh và tiện ích -->
-                <li class="menu-item">
-                    <a href="#" data-coming-soon>
-                        <div class="icon">
-                            <i class="icon-image"></i>
-                        </div>
-
-                        <div class="text">
-                            Hình ảnh và tiện ích
-                        </div>
-                    </a>
-                </li>
-
-                <!-- Tài khoản -->
-                <li class="menu-item has-children">
-
-                    <a href="#" class="menu-item-button" aria-expanded="false">
-
-                        <div class="icon">
-                            <i class="icon-user"></i>
-                        </div>
-
-                        <div class="text">Tài khoản</div>
-                    </a>
-
-                    <ul class="sub-menu">
-                        <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
-                                <div class="text">
-                                    Danh sách tài khoản
-                                </div>
-                            </a>
-                        </li>
-
-                        <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
-                                <div class="text">
-                                    Phân quyền tài khoản
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Đơn hàng -->
-                <li class="menu-item has-children">
-
-                    <a href="#" class="menu-item-button" aria-expanded="false">
-
-                        <div class="icon">
-                            <i class="icon-shopping-cart"></i>
-                        </div>
-
-                        <div class="text">Đơn hàng</div>
-                    </a>
-
-                    <ul class="sub-menu">
-                        <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
-                                <div class="text">
-                                    Danh sách đơn hàng
-                                </div>
-                            </a>
-                        </li>
-
-                        <li class="sub-menu-item">
-                            <a href="#" data-coming-soon>
-                                <div class="text">
-                                    Theo dõi đơn hàng
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Khuyến mãi -->
-                <li class="menu-item">
-                    <a href="#" data-coming-soon>
                         <div class="icon">
                             <i class="icon-grid"></i>
                         </div>
 
-                        <div class="text">Khuyến mãi</div>
-                    </a>
-                </li>
-
-                <!-- Thống kê -->
-                <li class="menu-item">
-                    <a href="#" data-coming-soon>
-                        <div class="icon">
-                            <i class="icon-file-plus"></i>
-                        </div>
-
                         <div class="text">
-                            Thống kê và báo cáo
-                        </div>
-                    </a>
-                </li>
-
-            </ul>
-        </div>
-
-        <!-- Điều hướng -->
-        <div class="center-item">
-            <div class="center-heading">HỆ THỐNG</div>
-
-            <ul class="menu-list">
-                <li class="menu-item">
-                    <a asp-area="" asp-controller="Home" asp-action="Index">
-
-                        <div class="icon">
-                            <i class="icon-menu-left"></i>
+                            Quản lý danh mục
                         </div>
 
-                        <div class="text">Về trang chủ</div>
                     </a>
-                </li>
-            </ul>
-        </div>
+                    <div class="icon">
+                        <i class="icon-layers"></i>
+                    </div>
 
+                    <div class="text">Danh mục</div>
+                </a>
+
+                <ul class="sub-menu">
+                    <li class="sub-menu-item">
+                        <a href="#" data-coming-soon>
+                            <div class="text">
+                                Danh sách danh mục
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="sub-menu-item">
+                        <a href="#" data-coming-soon>
+                            <div class="text">
+                                Thêm danh mục
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Hình ảnh và tiện ích -->
+            <li class="menu-item">
+                <a href="#" data-coming-soon>
+                    <div class="icon">
+                        <i class="icon-image"></i>
+                    </div>
+
+                    <div class="text">
+                        Hình ảnh và tiện ích
+                    </div>
+                </a>
+            </li>
+
+            <!-- Tài khoản -->
+            <li class="menu-item has-children">
+
+                <a href="#" class="menu-item-button" aria-expanded="false">
+
+                    <div class="icon">
+                        <i class="icon-user"></i>
+                    </div>
+
+                    <div class="text">Tài khoản</div>
+                </a>
+
+                <ul class="sub-menu">
+                    <li class="sub-menu-item">
+                        <a href="#" data-coming-soon>
+                            <div class="text">
+                                Danh sách tài khoản
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="sub-menu-item">
+                        <a href="#" data-coming-soon>
+                            <div class="text">
+                                Phân quyền tài khoản
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Đơn hàng -->
+            <li class="menu-item has-children">
+
+                <a href="#" class="menu-item-button" aria-expanded="false">
+
+                    <div class="icon">
+                        <i class="icon-shopping-cart"></i>
+                    </div>
+
+                    <div class="text">Đơn hàng</div>
+                </a>
+
+                <ul class="sub-menu">
+                    <li class="sub-menu-item">
+                        <a href="#" data-coming-soon>
+                            <div class="text">
+                                Danh sách đơn hàng
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="sub-menu-item">
+                        <a href="#" data-coming-soon>
+                            <div class="text">
+                                Theo dõi đơn hàng
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- Khuyến mãi -->
+            <li class="menu-item">
+                <a href="#" data-coming-soon>
+                    <div class="icon">
+                        <i class="icon-grid"></i>
+                    </div>
+
+                    <div class="text">Khuyến mãi</div>
+                </a>
+            </li>
+
+            <!-- Thống kê -->
+            <li class="menu-item">
+                <a href="#" data-coming-soon>
+                    <div class="icon">
+                        <i class="icon-file-plus"></i>
+                    </div>
+
+                    <div class="text">
+                        Thống kê và báo cáo
+                    </div>
+                </a>
+            </li>
+
+        </ul>
     </div>
+
+    <!-- Điều hướng -->
+    <div class="center-item">
+        <div class="center-heading">HỆ THỐNG</div>
+
+        <ul class="menu-list">
+            <li class="menu-item">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+
+                    <div class="icon">
+                        <i class="icon-menu-left"></i>
+                    </div>
+
+                    <div class="text">Về trang chủ</div>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</div>
 </div>

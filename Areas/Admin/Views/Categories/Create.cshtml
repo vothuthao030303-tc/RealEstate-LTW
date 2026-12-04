@@ -1,0 +1,79 @@
+@model RealEstate.ViewModels.Admin.CategoryFormViewModel
+
+@{
+    ViewData["Title"] = "Thêm danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="homeviet-category-page hv-category-form-page">
+
+    <!-- Tiêu đề -->
+    <div class="flex items-center flex-wrap justify-between gap20 mb-27">
+
+        <h3>Thêm danh mục</h3>
+
+        <ul class="breadcrumbs flex items-center flex-wrap gap10">
+
+            <li>
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <i class="icon-chevron-right"></i>
+            </li>
+
+            <li>
+                <a asp-action="Index">
+                    Quản lý danh mục
+                </a>
+            </li>
+
+            <li>
+                <i class="icon-chevron-right"></i>
+            </li>
+
+            <li>Thêm danh mục</li>
+
+        </ul>
+
+    </div>
+
+    <!-- Form -->
+    <div class="wg-box hv-form-card">
+
+        <div class="hv-form-heading">
+
+            <h5>Thông tin danh mục</h5>
+
+            <p>Nhập thông tin danh mục bất động sản mới.</p>
+
+        </div>
+
+        <form asp-area="Admin" asp-controller="Categories" asp-action="Create" method="post"
+              enctype="multipart/form-data" class="hv-category-form">
+
+            <partial name="_CategoryForm" model="Model" />
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+
+    <script>
+        const statusInput = document.getElementById("IsActive");
+        const statusLabel = document.getElementById("categoryStatusLabel");
+
+        statusInput?.addEventListener("change", function () {
+            statusLabel.textContent = this.checked
+                ? "Hoạt động"
+                : "Ngừng hoạt động";
+        });
+    </script>
+}

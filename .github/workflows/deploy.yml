@@ -158,6 +158,7 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/app_offline.htm
+            wwwroot/uploads/**
 
       # 10. Khoi dong lai website neu deploy thanh cong
       - name: Bring website online
