@@ -1,0 +1,7 @@
+@model List<Amenity>
+@using RealEstate.Models
+@using RealEstate.Helpers
+@{ ViewData["Title"]="Quản lý tiện ích"; }
+<div class="wg-box hv-management hv-module"><h4>Quản lý tiện ích</h4><p>Nhập URL HTTPS của icon online (tối đa 100 ký tự) hoặc tên icon. Icon lỗi sẽ dùng biểu tượng dự phòng.</p>@foreach(var a in Model.Prepend(new Amenity{IsActive=true})){<form asp-action="Amenity" method="post" class="hv-management-form"><input type="hidden" name="id" value="@a.Id"/><label>Tên<input name="name" value="@a.Name" maxlength="100" required/></label><label>Icon @if(RealEstate.Helpers.AmenityIconHelper.IsOnline(a.Icon)){<img class="hv-online-amenity" src="@a.Icon" alt="" referrerpolicy="no-referrer" data-amenity-online />}<input name="icon" value="@a.Icon" maxlength="100" placeholder="URL HTTPS hoặc tên icon"/></label><select name="active"><option value="true" selected="@a.IsActive">Hoạt động</option><option value="false" selected="@(!a.IsActive)">Ẩn</option></select><button class="hv-module-button hv-module-primary">@(a.Id==0?"Thêm":"Lưu")</button></form>
+@if(a.Id != 0){<form asp-action="DeleteAmenity" method="post" onsubmit="return confirm('Xác nhận xóa?')"><input type="hidden" name="id" value="@a.Id"/><button type="submit" class="hv-module-button hv-module-danger">Xóa</button></form>}
+}</div>

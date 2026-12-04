@@ -1,4 +1,3 @@
-
 using System.ComponentModel.DataAnnotations;
 using RealEstate.Models;
 using RealEstate.Repositories;

@@ -466,5 +466,13 @@ namespace RealEstate.Services
                     imagePath);
             }
         }
+        public async Task<List<Category>> GetAllCategoriesAsync()
+        {
+            var categories = await _repository.GetAllAsync();
+
+            return categories
+                .OrderBy(c => c.Name)
+                .ToList();
+        }
     }
 }

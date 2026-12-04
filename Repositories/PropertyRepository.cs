@@ -73,5 +73,58 @@ namespace RealEstate.Repositories
                 .Take(count)
                 .ToListAsync();
         }
+
+        // ========================================
+        // ADMIN - QUẢN LÝ BẤT ĐỘNG SẢN
+        // ========================================
+
+        // Lấy toàn bộ bất động sản cho Admin
+        public IQueryable<Property> GetAdminProperties()
+        {
+            return _dbSet
+                .AsNoTracking()
+                .Include(p => p.Category);
+        }
+
+        // Lấy chi tiết bất động sản cho Admin
+        public async Task<Property?> GetAdminDetailAsync(int id)
+        {
+            if (id <= 0)
+                return null;
+
+            return await GetAdminProperties().Include(p => p.PropertyImages)
+                .FirstOrDefaultAsync(p => p.Id == id);
+        }
+
+        // Kiểm tra Slug trùng lặp
+        public async Task<bool> SlugExistsAsync(
+            string slug,
+            int? excludeId = null)
+        {
+            return await _dbSet.AnyAsync(p =>
+                p.Slug == slug &&
+                (!excludeId.HasValue ||
+                 p.Id != excludeId.Value));
+        }
+
+        // Kiểm tra dữ liệu liên quan trước khi xóa
+        public async Task<bool> HasRelatedDataAsync(int id)
+        {
+            return await _dbSet.AnyAsync(p =>
+                p.Id == id &&
+                (
+                    p.OrderDetails.Any() ||
+                    p.CartDetails.Any() ||
+                    p.Favorites.Any() ||
+                    p.PropertyImages.Any() ||
+                    p.Amenities.Any() ||
+                    p.Promotions.Any()
+                ));
+        }
+        public async Task<bool> HasOrdersAsync(int id)
+        {
+            return await _dbSet.AnyAsync(p =>
+                p.Id == id && p.OrderDetails.Any(d => d.Order.Status != 4));
+        }
     }
 }

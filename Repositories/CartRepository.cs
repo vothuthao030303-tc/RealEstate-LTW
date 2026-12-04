@@ -35,6 +35,7 @@ namespace RealEstate.Repositories
                 .AsNoTracking()
                 .Include(x => x.Property)
                 .ThenInclude(p => p.Category)
+                    .Include(x => x.Property)
                 .OrderByDescending(x => x.AddedAt)
                 .ThenByDescending(x => x.Id)
                 .ToListAsync();

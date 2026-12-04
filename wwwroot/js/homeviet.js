@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Menu danh mục cấp 2
-    const dropdownButtons = document.querySelectorAll(".dropdown-toggle");
+    const dropdownButtons = document.querySelectorAll(".has-dropdown > .dropdown-toggle");
     dropdownButtons.forEach(function (button) {
         button.addEventListener("click", function () {
             const parent = button.closest(".has-dropdown");
@@ -109,3 +109,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+// Remote amenity icon fallback (no HTML injection).
+(function(){ function fallback(img){ const span=document.createElement('span'); span.className='hv-online-amenity'; span.textContent='✓'; span.setAttribute('aria-hidden','true'); img.replaceWith(span); } function init(){document.querySelectorAll('img[data-amenity-online]').forEach(img=>{img.addEventListener('error',()=>fallback(img),{once:true});if(img.complete&&!img.naturalWidth)fallback(img);});} if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init(); })();

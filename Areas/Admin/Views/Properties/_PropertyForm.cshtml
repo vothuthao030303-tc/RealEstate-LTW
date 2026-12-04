@@ -1,0 +1,334 @@
+@model RealEstate.ViewModels.Admin.PropertyFormViewModel
+@using RealEstate.Helpers
+
+@{
+    bool isEdit = Model.Id > 0;
+}
+
+<input asp-for="Id" type="hidden" />
+
+<div asp-validation-summary="ModelOnly" class="hv-validation-summary text-danger">
+</div>
+
+<!-- 1. Thông tin cơ bản -->
+<section class="hv-property-form-section">
+
+    <div class="hv-property-section-heading">
+        <i class="icon-info"></i>
+        <h5>Thông tin cơ bản</h5>
+    </div>
+
+    <div class="hv-form-grid">
+
+        <div class="hv-form-group">
+            <label asp-for="Name">
+                Tên bất động sản
+                <span class="hv-required">*</span>
+            </label>
+
+            <input asp-for="Name" class="hv-form-control" maxlength="200" placeholder="Nhập tên bất động sản" />
+
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="CategoryId">
+                Danh mục
+                <span class="hv-required">*</span>
+            </label>
+
+            <select asp-for="CategoryId" class="hv-form-control hv-property-form-select">
+
+                <option value="">Chọn danh mục</option>
+
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" disabled="@(!category.IsActive &&
+                                category.Id != Model.OriginalCategoryId)">
+
+                        @category.Name
+                        @(!category.IsActive ? " (Ngừng hoạt động)" : "")
+
+                    </option>
+                }
+
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
+        @if (isEdit)
+        {
+            <div class="hv-form-group hv-form-full">
+                <label>Slug</label>
+
+                <input value="@Model.Slug" class="hv-form-control" readonly />
+
+                <small class="hv-form-hint">
+                    Giữ nguyên Slug để bảo toàn đường dẫn hiện tại.
+                </small>
+            </div>
+        }
+
+        <div class="hv-form-group hv-form-full">
+            <label asp-for="Description"></label>
+
+            <textarea asp-for="Description" class="hv-form-control" rows="5"
+                      placeholder="Nhập mô tả chi tiết bất động sản...">
+            </textarea>
+
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 2. Giá bán và diện tích -->
+<section class="hv-property-form-section">
+
+    <div class="hv-property-section-heading">
+        <i class="icon-dollar-sign"></i>
+        <h5>Giá bán và diện tích</h5>
+    </div>
+
+    <div class="hv-form-grid">
+
+        <div class="hv-form-group">
+            <label asp-for="Price">
+                Giá bán (VNĐ)
+                <span class="hv-required">*</span>
+            </label>
+
+            <input asp-for="Price" type="number" min="0.01" step="0.01" class="hv-form-control"
+                   placeholder="Ví dụ: 3500000000" />
+
+            <small id="propertyPricePreview" class="hv-form-hint hv-property-price-preview">
+            </small>
+
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="Area">
+                Diện tích (m²)
+                <span class="hv-required">*</span>
+            </label>
+
+            <input asp-for="Area" type="number" min="0.01" step="0.01" class="hv-form-control"
+                   placeholder="Ví dụ: 85.5" />
+
+            <span asp-validation-for="Area" class="text-danger"></span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 3. Vị trí -->
+<section class="hv-property-form-section">
+
+    <div class="hv-property-section-heading">
+        <i class="icon-map-pin"></i>
+        <h5>Vị trí bất động sản</h5>
+    </div>
+
+    <div class="hv-form-grid">
+
+        <div class="hv-form-group hv-form-full">
+            <label asp-for="Address">
+                Địa chỉ
+                <span class="hv-required">*</span>
+            </label>
+
+            <input asp-for="Address" class="hv-form-control" maxlength="255" placeholder="Số nhà, tên đường..." />
+
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="Province">
+                Tỉnh/Thành phố
+                <span class="hv-required">*</span>
+            </label>
+
+            <input asp-for="Province" class="hv-form-control" maxlength="100" placeholder="TP. Hồ Chí Minh" />
+
+            <span asp-validation-for="Province" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="District"></label>
+
+            <input asp-for="District" class="hv-form-control" maxlength="100" placeholder="Nhập quận/huyện" />
+
+            <span asp-validation-for="District" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="Ward"></label>
+
+            <input asp-for="Ward" class="hv-form-control" maxlength="100" placeholder="Nhập phường/xã" />
+
+            <span asp-validation-for="Ward" class="text-danger"></span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 4. Đặc điểm -->
+<section class="hv-property-form-section">
+
+    <div class="hv-property-section-heading">
+        <i class="icon-home"></i>
+        <h5>Đặc điểm bất động sản</h5>
+    </div>
+
+    <div class="hv-property-feature-grid">
+
+        <div class="hv-form-group">
+            <label asp-for="Bedrooms"></label>
+
+            <input asp-for="Bedrooms" type="number" min="0" step="1" class="hv-form-control" />
+
+            <span asp-validation-for="Bedrooms" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="Bathrooms"></label>
+
+            <input asp-for="Bathrooms" type="number" min="0" step="1" class="hv-form-control" />
+
+            <span asp-validation-for="Bathrooms" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="Floors"></label>
+
+            <input asp-for="Floors" type="number" min="0" step="1" class="hv-form-control" />
+
+            <span asp-validation-for="Floors" class="text-danger"></span>
+        </div>
+
+    </div>
+
+    <div class="hv-form-grid">
+
+        <div class="hv-form-group">
+            <label asp-for="Direction"></label>
+
+            <input asp-for="Direction" class="hv-form-control" maxlength="50" placeholder="Ví dụ: Đông Nam" />
+
+            <span asp-validation-for="Direction" class="text-danger"></span>
+        </div>
+
+        <div class="hv-form-group">
+            <label asp-for="LegalStatus"></label>
+
+            <input asp-for="LegalStatus" class="hv-form-control" maxlength="100" placeholder="Ví dụ: Sổ hồng riêng" />
+
+            <span asp-validation-for="LegalStatus" class="text-danger"></span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 5. Hình ảnh -->
+<section class="hv-property-form-section">
+
+    <div class="hv-property-section-heading">
+        <i class="icon-image"></i>
+        <h5>Ảnh đại diện</h5>
+    </div>
+
+    <div class="hv-thumbnail-upload">
+        <div class="hv-thumbnail-preview">
+            <img id="hvThumbnailPreview" src="@Url.Content(ImageUrlHelper.Normalize(Model.Thumbnail))" data-fallback="@Url.Content(ImageUrlHelper.Fallback)" alt="Ảnh đại diện" />
+        </div>
+        <div class="hv-thumbnail-controls">
+            <input asp-for="ThumbnailFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="visually-hidden" />
+            <input asp-for="RemoveThumbnail" type="hidden" value="false" />
+            <div class="hv-thumbnail-buttons">
+                <label for="ThumbnailFile" class="btn btn-outline-primary"><i class="icon-upload"></i> Chọn ảnh</label>
+                <button type="button" id="hvThumbnailRemove" class="btn btn-outline-danger" hidden="@(string.IsNullOrWhiteSpace(Model.Thumbnail))">Xóa ảnh</button>
+                <button type="button" id="hvThumbnailRestore" class="btn btn-outline-primary" hidden>Hoàn tác</button>
+            </div>
+            <small class="hv-form-hint">JPG, JPEG, PNG, WebP · Tối đa 2 MB</small>
+            <span id="hvThumbnailError" class="text-danger" role="alert" hidden></span>
+            <span asp-validation-for="ThumbnailFile" class="text-danger"></span>
+            <small id="hvThumbnailNotice" class="text-danger" hidden>Ảnh sẽ được xóa khi lưu.</small>
+        </div>
+    </div>
+    @if (isEdit)
+    {
+        <div class="hv-thumbnail-management">
+            <a asp-controller="PropertyMedia" asp-action="Index" asp-route-id="@Model.Id" class="btn btn-outline-primary">Quản lý album ảnh</a>
+            <a asp-controller="Management" asp-action="Assign" asp-route-id="@Model.Id" class="btn btn-outline-primary">Quản lý tiện ích</a>
+        </div>
+    }
+</section>
+
+<!-- 6. Hiển thị -->
+<section class="hv-property-form-section">
+
+    <div class="hv-property-section-heading">
+        <i class="icon-settings"></i>
+        <h5>Thiết lập hiển thị</h5>
+    </div>
+
+    <div class="hv-form-grid">
+
+        <div class="hv-form-group">
+
+            <label>Trạng thái</label>
+
+            <div>
+                <span class="hv-property-status @PropertyStatusHelper.GetCssClass(Model.Status)">
+                    @PropertyStatusHelper.GetName(Model.Status)
+                </span>
+            </div>
+
+        </div>
+
+        <div class="hv-form-group">
+
+            <label asp-for="IsFeatured"></label>
+
+            <div class="hv-status-control">
+
+                <label class="hv-switch">
+                    <input asp-for="IsFeatured" />
+                    <span class="hv-switch-slider"></span>
+                </label>
+
+                <span id="propertyFeaturedLabel">
+                    @(Model.IsFeatured ? "Nổi bật" : "Không nổi bật")
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Nút thao tác -->
+<div class="hv-property-form-actions">
+
+    <a asp-action="Index" class="tf-button style-1">
+
+        <i class="icon-x"></i>
+        Hủy bỏ
+
+    </a>
+
+    <button type="submit" class="tf-button">
+
+        <i class="icon-save"></i>
+        @(isEdit ? "Lưu thay đổi" : "Thêm bất động sản")
+
+    </button>
+
+</div>

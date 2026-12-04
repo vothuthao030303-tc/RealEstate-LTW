@@ -1,0 +1,503 @@
+@model RealEstate.ViewModels.Admin.PropertyListViewModel
+@using RealEstate.Helpers
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Quản lý bất động sản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+
+    var routeValues = new Dictionary<string, string>
+    {
+        ["keyword"] = Model.Keyword ?? "",
+        ["categoryId"] = Model.CategoryId?.ToString() ?? "",
+        ["status"] = Model.Status?.ToString() ?? "",
+        ["isFeatured"] = Model.IsFeatured?.ToString() ?? "",
+        ["sortBy"] = Model.SortBy,
+        ["pageSize"] = Model.PageSize.ToString()
+    };
+}
+
+<div class="homeviet-category-page homeviet-property-page">
+
+    <!-- Tiêu đề -->
+    <div class="flex items-center flex-wrap justify-between gap20 mb-27">
+        <h3>Quản lý bất động sản</h3>
+
+        <ul class="breadcrumbs flex items-center flex-wrap gap10">
+            <li>
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <div class="text-tiny">Dashboard</div>
+                </a>
+            </li>
+            <li>
+                <i class="icon-chevron-right"></i>
+            </li>
+            <li>
+                <div class="text-tiny">Quản lý bất động sản</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Thống kê -->
+    <div class="hv-property-stats">
+
+        <div class="hv-property-stat">
+            <div class="hv-property-stat-icon">
+                <i class="icon-layers"></i>
+            </div>
+            <div>
+                <div class="hv-property-stat-label">
+                    Tổng bất động sản
+                </div>
+                <div class="hv-property-stat-value">
+                    @Model.TotalProperties
+                </div>
+            </div>
+        </div>
+
+        <div class="hv-property-stat">
+            <div class="hv-property-stat-icon">
+                <i class="icon-eye"></i>
+            </div>
+            <div>
+                <div class="hv-property-stat-label">
+                    Khả dụng
+                </div>
+                <div class="hv-property-stat-value">
+                    @Model.AvailableProperties
+                </div>
+            </div>
+        </div>
+
+        <div class="hv-property-stat">
+            <div class="hv-property-stat-icon">
+                <i class="icon-star"></i>
+            </div>
+            <div>
+                <div class="hv-property-stat-label">
+                    Nổi bật
+                </div>
+                <div class="hv-property-stat-value">
+                    @Model.FeaturedProperties
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="wg-box">
+        <div class="flex items-center justify-between flex-wrap gap10 mb-20">
+            <h5>Danh sách bất động sản</h5>
+            <a asp-area="Admin" asp-controller="Properties" asp-action="Create" class="tf-button hv-property-add-btn">
+
+                <i class="icon-plus"></i>
+                <span>Thêm bất động sản</span>
+
+            </a>
+
+        </div>
+        <!-- Bộ lọc -->
+        <div class="hv-category-toolbar">
+
+            <form asp-area="Admin" asp-controller="Properties" asp-action="Index" method="get"
+                  class="hv-property-filter">
+
+                <div class="hv-search-box">
+                    <input type="text" name="keyword" value="@Model.Keyword" maxlength="200"
+                           placeholder="Tìm tên, địa chỉ..." aria-label="Tìm bất động sản" />
+                </div>
+
+                <select name="categoryId" class="form-select" aria-label="Danh mục">
+
+                    <option value="">Tất cả danh mục</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">
+                            @category.Name
+                        </option>
+                    }
+                </select>
+
+                <select name="status" class="form-select" aria-label="Trạng thái">
+
+                    <option value="">Tất cả trạng thái</option>
+
+                    @foreach (byte status in new byte[] { 0, 1, 2, 3 })
+                    {
+                        <option value="@status" selected="@(Model.Status == status)">
+                            @PropertyStatusHelper.GetName(status)
+                        </option>
+                    }
+                </select>
+
+                <select name="isFeatured" class="form-select" aria-label="Nổi bật">
+
+                    <option value="">Tất cả loại</option>
+
+                    <option value="true" selected="@(Model.IsFeatured == true)">
+                        Nổi bật
+                    </option>
+
+                    <option value="false" selected="@(Model.IsFeatured == false)">
+                        Không nổi bật
+                    </option>
+
+                </select>
+
+                <select name="sortBy" class="form-select" aria-label="Sắp xếp">
+
+                    <option value="newest" selected="@(Model.SortBy == "newest")">
+                        Mới nhất
+                    </option>
+
+                    <option value="oldest" selected="@(Model.SortBy == "oldest")">
+                        Cũ nhất
+                    </option>
+
+                    <option value="name-asc" selected="@(Model.SortBy == "name-asc")">
+                        Tên A-Z
+                    </option>
+
+                    <option value="name-desc" selected="@(Model.SortBy == "name-desc")">
+                        Tên Z-A
+                    </option>
+
+                    <option value="price-asc" selected="@(Model.SortBy == "price-asc")">
+                        Giá tăng dần
+                    </option>
+
+                    <option value="price-desc" selected="@(Model.SortBy == "price-desc")">
+                        Giá giảm dần
+                    </option>
+
+                    <option value="area-asc" selected="@(Model.SortBy == "area-asc")">
+                        Diện tích tăng dần
+                    </option>
+
+                    <option value="area-desc" selected="@(Model.SortBy == "area-desc")">
+                        Diện tích giảm dần
+                    </option>
+
+                    <option value="views-desc" selected="@(Model.SortBy == "views-desc")">
+                        Nhiều lượt xem
+                    </option>
+
+                </select>
+
+                <input type="hidden" name="pageSize" value="@Model.PageSize" />
+
+                <button type="submit" class="tf-button">
+                    <i class="icon-search"></i>
+                    Tìm kiếm
+                </button>
+
+                <a asp-action="Index" class="tf-button style-1">
+                    Đặt lại
+                </a>
+
+            </form>
+
+        </div>
+
+        <!-- Bảng dữ liệu -->
+        <div class="hv-category-table-wrapper hv-property-table-wrapper">
+            <table class="hv-category-table hv-property-table">
+
+                <thead>
+                    <tr>
+                        <th class="col-stt">STT</th>
+                        <th class="col-property">Bất động sản</th>
+                        <th class="col-category">Danh mục</th>
+                        <th class="col-price">Giá bán</th>
+                        <th class="col-area">Diện tích</th>
+                        <th class="col-status">Trạng thái</th>
+                        <th class="col-views">Lượt xem</th>
+                        <th class="col-actions">Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Properties.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8">
+                                <div class="hv-category-empty">
+                                    <i class="icon-search"></i>
+                                    <h5>Không tìm thấy bất động sản</h5>
+                                    <p>Thử thay đổi từ khóa hoặc bộ lọc.</p>
+
+                                    <a asp-action="Index" class="tf-button style-1">
+                                        Xem tất cả
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int stt = Model.StartItem;
+
+
+                        foreach (var item in Model.Properties)
+                        {
+                            <tr>
+                                <!-- 1. STT -->
+                                <td class="col-stt">
+                                    @(stt++)
+                                </td>
+
+                                <!-- 2. Bất động sản -->
+                                <td class="col-property">
+                                    <div class="hv-category-info">
+
+                                        <img src="@Url.Content(ImageUrlHelper.Normalize(item.Thumbnail))" alt="@item.Name"
+                                             class="hv-property-thumbnail" loading="lazy" />
+
+                                        <div class="hv-property-info">
+
+                                            <div class="hv-category-name" title="@item.Name">
+                                                @item.Name
+                                            </div>
+
+                                            <div class="hv-category-id">
+                                                ID: @item.Id · @item.Province
+                                            </div>
+
+
+                                            <form asp-action="SetFeatured" asp-route-id="@item.Id" method="post"
+                                                  class="hv-property-featured-form">
+
+                                                <input type="hidden" name="isFeatured"
+                                                       value="@((!item.IsFeatured).ToString().ToLowerInvariant())" />
+
+                                                <button type="submit" class="hv-property-featured-btn
+                                                    @(item.IsFeatured ? "is-featured" : "")" disabled="@(!item.IsFeatured &&
+                                                        (item.Status != 1 ||
+                                                         item.Category?.IsActive != true))" title="@(item.IsFeatured
+                                                            ? "Bỏ nổi bật"
+                                                            : "Đặt nổi bật")">
+
+                                                    <i class="icon-star"></i>
+
+                                                    <span>
+                                                        @(item.IsFeatured
+                                                            ? "Nổi bật"
+                                                            : "Đặt nổi bật")
+                                                    </span>
+
+                                                </button>
+
+                                            </form>
+
+
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <!-- 3. Danh mục -->
+                                <td class="col-category">
+
+                                    @(item.Category?.Name ?? "Chưa phân loại")
+
+                                    @if (item.Category?.IsActive == false)
+                                    {
+                                        <div class="hv-category-id">
+                                            Ngừng hoạt động
+                                        </div>
+                                    }
+
+                                </td>
+
+                                <!-- 4. Giá bán -->
+                                <td class="col-price">
+                                    <span class="hv-property-price">
+                                        @item.Price.ToString("N0", culture) ₫
+                                    </span>
+                                </td>
+
+                                <!-- 5. Diện tích -->
+                                <td class="col-area hv-property-nowrap">
+                                    @item.Area.ToString("0.##", culture) m²
+                                </td>
+
+                                <!-- 6. Trạng thái -->
+
+                                <td class="col-status">
+
+                                    <form asp-action="UpdateStatus" asp-route-id="@item.Id" method="post"
+                                          class="hv-property-status-form" data-property-name="@item.Name">
+
+                                        <select name="status" class="hv-property-status-select
+                                            @PropertyStatusHelper.GetCssClass(item.Status)"
+                                                data-original-status="@item.Status" aria-label="Thay đổi trạng thái @item.Name"
+                                                disabled="@(item.Status == 3)">
+
+                                            <option value="@item.Status" selected>
+                                                @PropertyStatusHelper.GetName(item.Status)
+                                            </option>
+
+                                            @foreach (byte status in PropertyStatusHelper
+                                                .GetAllowedTransitions(item.Status))
+                                            {
+                                                <option value="@status" disabled="@(status == 1 &&
+                                                            item.Category?.IsActive != true)">
+                                                    @PropertyStatusHelper.GetName(status)
+                                                </option>
+                                            }
+
+                                        </select>
+
+                                    </form>
+
+                                    @if (item.Status == 1 &&
+                                         item.Category?.IsActive == false)
+                                    {
+                                        <div class="hv-property-hidden-note">
+                                            <i class="icon-eye-off"></i>
+                                            Ẩn do danh mục
+                                        </div>
+                                    }
+
+                                </td>
+
+
+                                <!-- 7. Lượt xem -->
+                                <td class="col-views">
+                                    @item.ViewCount.ToString("N0", culture)
+                                </td>
+
+                                <!-- 8. Thao tác -->
+                                <td class="col-actions">
+
+                                    <div class="hv-property-actions">
+
+                                        <!-- Xem chi tiết -->
+                                        <a asp-action="Details" asp-route-id="@item.Id"
+                                           class="hv-action hv-property-action-view" title="Xem chi tiết"
+                                           aria-label="Xem chi tiết @item.Name">
+
+                                            <i class="icon-eye"></i>
+
+                                        </a>
+
+                                        <!-- Chỉnh sửa -->
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="hv-action hv-property-action-edit"
+                                           title="Chỉnh sửa" aria-label="Chỉnh sửa @item.Name">
+
+                                            <i class="icon-edit"></i>
+
+                                        </a>
+
+                                        <!-- Xóa -->
+                                        <form asp-area="Admin" asp-controller="Properties" asp-action="Delete"
+                                              asp-route-id="@item.Id" method="post" class="hv-property-delete-form"
+                                              data-property-name="@item.Name">
+
+                                            <button type="submit" class="hv-action hv-property-action-delete"
+                                                    title="Xóa bất động sản" aria-label="Xóa @item.Name"
+                                                    disabled="@(item.Status is 2 or 3)">
+
+                                                <i class="icon-trash-2"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- Phân trang -->
+        <div class="hv-category-pagination">
+
+            <div class="text-tiny">
+                Hiển thị @Model.StartItem -
+                @Model.EndItem /
+                @Model.TotalItems bất động sản
+            </div>
+
+            <!-- Kích thước trang -->
+            <form asp-action="Index" method="get" class="hv-page-size-form">
+
+                <input type="hidden" name="keyword" value="@Model.Keyword" />
+
+                <input type="hidden" name="categoryId" value="@Model.CategoryId" />
+
+                <input type="hidden" name="status" value="@Model.Status" />
+
+                <input type="hidden" name="isFeatured" value="@Model.IsFeatured" />
+
+                <input type="hidden" name="sortBy" value="@Model.SortBy" />
+
+                <label for="pageSize">Hiển thị:</label>
+
+                <select id="pageSize" name="pageSize" class="form-select" onchange="this.form.submit()">
+
+                    @foreach (int size in new[] { 5, 10, 20, 50 })
+                    {
+                        <option value="@size" selected="@(Model.PageSize == size)">
+                            @size
+                        </option>
+                    }
+
+                </select>
+
+            </form>
+
+            @if (Model.TotalPages > 1)
+            {
+                <ul class="wg-pagination">
+
+                    @if (Model.HasPreviousPage)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-all-route-data="@routeValues" asp-route-page="@(Model.Page - 1)"
+                               aria-label="Trang trước">
+                                <i class="icon-chevron-left"></i>
+                            </a>
+                        </li>
+                    }
+
+                    @for (
+                        int i = Math.Max(1, Model.Page - 2);
+                        i <= Math.Min(Model.TotalPages, Model.Page + 2);
+                        i++)
+                    {
+                        <li class="@(i == Model.Page ? "active" : "")">
+                            <a asp-action="Index" asp-all-route-data="@routeValues" asp-route-page="@i">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    @if (Model.HasNextPage)
+                    {
+                        <li>
+                            <a asp-action="Index" asp-all-route-data="@routeValues" asp-route-page="@(Model.Page + 1)"
+                               aria-label="Trang sau">
+                                <i class="icon-chevron-right"></i>
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            }
+
+        </div>
+
+    </div>
+
+</div>

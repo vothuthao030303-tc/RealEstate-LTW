@@ -35,5 +35,6 @@ namespace RealEstate.Services.Interfaces
 
         // Tạo Slug từ tên danh mục
         string GenerateSlug(string name);
+        Task<List<Category>> GetAllCategoriesAsync();
     }
 }

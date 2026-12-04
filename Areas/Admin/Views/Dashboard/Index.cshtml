@@ -28,11 +28,7 @@
             Tổng bất động sản
         </div>
 
-        <div class="hv-stat-value">—</div>
-
-        <div class="hv-stat-note">
-            Chưa kết nối thống kê
-        </div>
+        <div class="hv-stat-value">@ViewBag.Properties</div>
 
     </div>
 
@@ -47,11 +43,7 @@
             Tổng tài khoản
         </div>
 
-        <div class="hv-stat-value">—</div>
-
-        <div class="hv-stat-note">
-            Chưa kết nối thống kê
-        </div>
+        <div class="hv-stat-value">@ViewBag.Accounts</div>
 
     </div>
 
@@ -66,11 +58,7 @@
             Tổng đơn hàng
         </div>
 
-        <div class="hv-stat-value">—</div>
-
-        <div class="hv-stat-note">
-            Chưa kết nối thống kê
-        </div>
+        <div class="hv-stat-value">@ViewBag.Orders</div>
 
     </div>
 
@@ -85,70 +73,18 @@
             Tổng doanh thu
         </div>
 
-        <div class="hv-stat-value">—</div>
-
-        <div class="hv-stat-note">
-            Chưa kết nối thống kê
-        </div>
+        <div class="hv-stat-value hv-revenue">@(((decimal)ViewBag.Revenue).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))) ₫</div>
 
     </div>
 
 </div>
 
-<!-- Nội dung Dashboard -->
-<div class="hv-dashboard-grid">
-
-    <!-- Biểu đồ -->
-    <section class="hv-panel">
-
-        <h5>Thống kê hoạt động</h5>
-
-        <div class="hv-empty-state">
-
-            <i class="icon-grid"></i>
-
-            <p>
-                Chưa có dữ liệu thống kê được kết nối.
-            </p>
-
-            <p>
-                Biểu đồ sẽ được cập nhật khi hoàn thành
-                chức năng Dashboard.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- Trạng thái -->
-    <section class="hv-panel">
-
-        <h5>Trạng thái hệ thống</h5>
-
-        <div class="hv-system-status">
-            <span class="hv-status-dot"></span>
-            <span>Giao diện Admin đang hoạt động</span>
-        </div>
-
-        <div class="hv-system-note">
-            Khu vực quản trị HomeViet đã được khởi tạo
-            và tích hợp giao diện Admin4.
-        </div>
-
-        <hr />
-
-        <div class="hv-system-note">
-            Phiên bản: 1.0
-        </div>
-
-        <div class="hv-system-note">
-            Nền tảng: ASP.NET Core MVC .NET 8
-        </div>
-
-        <div class="hv-system-note">
-            Cơ sở dữ liệu: Microsoft SQL Server
-        </div>
-
-    </section>
-
-</div>
+<section class="hv-panel hv-activity">
+ <div class="hv-module-heading"><h5>Thống kê hoạt động</h5><a class="hv-module-button" asp-controller="Management" asp-action="Reports">Xem báo cáo</a></div>
+ @{ var rows = (List<RealEstate.ViewModels.Admin.OrderReportRow>)ViewBag.StatusCounts; var total = rows.Sum(x => x.Count); }
+ @foreach (var row in rows.OrderBy(x => x.Status)) {
+ var percent = total == 0 ? 0 : row.Count * 100 / total;
+ <div class="hv-activity-row"><span>@RealEstate.Helpers.OrderStatusHelper.GetName(row.Status)</span><progress max="100" value="@percent" aria-label="@RealEstate.Helpers.OrderStatusHelper.GetName(row.Status)"></progress><strong>@row.Count</strong></div>
+ }
+ @if(total == 0){<p>Chưa có đơn hàng.</p>}
+</section>

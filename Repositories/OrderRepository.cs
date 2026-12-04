@@ -53,6 +53,7 @@ namespace RealEstate.Repositories
         public static string BuildCartToken(
             IEnumerable<CartDetail> items)
         {
+            var now = DateTime.Now;
             var content = string.Join("|", items
                 .OrderBy(x => x.PropertyId)
                 .Select(x =>
@@ -61,7 +62,7 @@ namespace RealEstate.Repositories
                     + ":"
                     + x.Property.Price.ToString(
                         "0.00",
-                        CultureInfo.InvariantCulture)));
+                        CultureInfo.InvariantCulture) + ":" + x.Property.Price.ToString("0.00", CultureInfo.InvariantCulture)));
 
             return Convert.ToHexString(
                 SHA256.HashData(
@@ -112,6 +113,7 @@ namespace RealEstate.Repositories
                     .AsNoTracking()
                     .Include(x => x.Property)
                     .ThenInclude(p => p.Category)
+                    .Include(x => x.Property)
                     .Where(x => x.CartId == cart.Id)
                     .OrderBy(x => x.PropertyId)
                     .ToListAsync();
@@ -140,6 +142,7 @@ namespace RealEstate.Repositories
                         + "Vui lòng kiểm tra và xác nhận lại.");
                 }
 
+                var pricingTime = DateTime.Now;
                 // 6. Tính tổng tiền từ Database
                 decimal totalAmount =
                     items.Sum(x => x.Property.Price);
@@ -170,6 +173,7 @@ namespace RealEstate.Repositories
                                     .SetProperty(
                                         p => p.Status,
                                         (byte)2)
+                                    .SetProperty(p => p.IsFeatured, false)
                                     .SetProperty(
                                         p => p.UpdatedAt,
                                         (DateTime?)now));

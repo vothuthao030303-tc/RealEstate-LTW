@@ -1,0 +1,21 @@
+@model RealEstate.Models.Property
+@using RealEstate.Helpers
+@{ ViewData["Title"]="Album bất động sản"; }
+<div class="wg-box hv-media-page">
+<h3>Album: @Model.Name</h3>
+<a asp-controller="Properties" asp-action="Edit" asp-route-id="@Model.Id">Quay lại chỉnh sửa</a>
+<p>@Model.PropertyImages.Count / 10 ảnh</p>
+<form asp-action="Add" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+<label for="galleryFiles">Chọn ảnh (tối đa 2 MB/ảnh)</label>
+<input id="galleryFiles" data-remaining="@(Math.Max(0, 10 - Model.PropertyImages.Count))" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp" required />
+<div id="galleryPreview" class="d-flex flex-wrap gap-2"></div>
+<button class="btn btn-primary" type="submit">Tải ảnh lên</button>
+</form>
+<div class="row g-3 mt-3">
+@foreach(var image in Model.PropertyImages.OrderBy(i=>i.SortOrder).ThenBy(i=>i.Id)){
+<div class="col-12 col-md-4"><div class="hv-gallery-card">
+<img src="@Url.Content(ImageUrlHelper.Normalize(image.ImageUrl))" alt="@(image.AltText ?? Model.Name)" class="hv-gallery-image" />
+<form asp-action="Sort" asp-route-id="@Model.Id" method="post"><input type="hidden" name="imageId" value="@image.Id"/><label>Thứ tự <input type="number" name="sortOrder" min="0" max="10000" value="@image.SortOrder" required /></label><button class="btn btn-outline-primary">Lưu</button></form>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Xóa ảnh này?')"><input type="hidden" name="imageId" value="@image.Id"/><button class="btn btn-outline-danger">Xóa ảnh</button></form>
+</div></div>}
+</div></div>

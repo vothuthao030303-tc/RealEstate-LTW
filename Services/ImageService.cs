@@ -11,11 +11,21 @@ namespace RealEstate.Services
 
         private const long MaxFileSize = 2 * 1024 * 1024;
 
-        private const string UploadPath = "/uploads/categories/";
+        private const string CategoryPath =
+            "/uploads/categories/";
+
+        private const string PropertyThumbnailPath =
+            "/uploads/properties/thumbnails/";
+
+        private const string PropertyGalleryPath =
+            "/uploads/properties/gallery/";
 
         private static readonly string[] AllowedExtensions =
         {
-            ".jpg", ".jpeg", ".png", ".webp"
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".webp"
         };
 
         public ImageService(IWebHostEnvironment environment)
@@ -23,8 +33,64 @@ namespace RealEstate.Services
             _environment = environment;
         }
 
-        public async Task<string> UploadCategoryImageAsync(
+        // ========================================
+        // 1. ẢNH DANH MỤC
+        // ========================================
+
+        public Task<string> UploadCategoryImageAsync(
             IFormFile file)
+        {
+            return UploadImageAsync(file, CategoryPath);
+        }
+
+        public void DeleteCategoryImage(string? imagePath)
+        {
+            DeleteImage(imagePath, CategoryPath);
+        }
+
+        // ========================================
+        // 2. ẢNH ĐẠI DIỆN BẤT ĐỘNG SẢN
+        // ========================================
+
+        public Task<string> UploadPropertyThumbnailAsync(
+            IFormFile file)
+        {
+            return UploadImageAsync(
+                file, PropertyThumbnailPath);
+        }
+
+        public void DeletePropertyThumbnail(
+            string? imagePath)
+        {
+            DeleteImage(
+                imagePath, PropertyThumbnailPath);
+        }
+
+        // ========================================
+        // 3. ALBUM BẤT ĐỘNG SẢN
+        // ========================================
+
+        public Task<string> UploadPropertyGalleryImageAsync(
+            IFormFile file)
+        {
+            return UploadImageAsync(
+                file, PropertyGalleryPath);
+        }
+
+        public void DeletePropertyGalleryImage(
+            string? imagePath)
+        {
+            DeleteImage(
+                imagePath, PropertyGalleryPath);
+        }
+
+        // ========================================
+        // 4. UPLOAD ẢNH DÙNG CHUNG
+        // ========================================
+
+        private async Task<string> UploadImageAsync(
+            IFormFile file,
+            string uploadPath)
         {
             if (file == null || file.Length == 0)
             {
@@ -38,7 +104,8 @@ namespace RealEstate.Services
                     "Dung lượng ảnh không được vượt quá 2 MB.");
             }
 
-            string extension = Path.GetExtension(file.FileName)
+            string extension = Path
+                .GetExtension(file.FileName)
                 .ToLowerInvariant();
 
             if (!AllowedExtensions.Contains(extension))
@@ -53,7 +120,9 @@ namespace RealEstate.Services
                 byte[] header = new byte[12];
 
                 int count = await stream.ReadAtLeastAsync(
-                    header, 12, throwOnEndOfStream: false);
+                    header,
+                    12,
+                    throwOnEndOfStream: false);
 
                 if (!IsValidImage(header, count, extension))
                 {
@@ -62,38 +131,49 @@ namespace RealEstate.Services
                 }
             }
 
-            string folder = Path.Combine(
-                _environment.WebRootPath,
-                "uploads",
-                "categories");
+            // Tạo thư mục nếu chưa tồn tại
+            string folder = GetPhysicalFolder(uploadPath);
 
             Directory.CreateDirectory(folder);
 
+            // Tạo tên file duy nhất
             string fileName =
                 Guid.NewGuid().ToString("N") + extension;
 
-            string filePath = Path.Combine(folder, fileName);
+            string filePath =
+                Path.Combine(folder, fileName);
+
+            bool fileCreated = false;
 
             try
             {
                 using var stream = new FileStream(
-                    filePath, FileMode.CreateNew);
+                    filePath,
+                    FileMode.CreateNew);
+
+                fileCreated = true;
 
                 await file.CopyToAsync(stream);
             }
             catch
             {
-                if (File.Exists(filePath))
+                if (fileCreated && File.Exists(filePath))
                     File.Delete(filePath);
 
                 throw;
             }
 
-            return UploadPath + fileName;
+            return uploadPath + fileName;
         }
 
+        // ========================================
+        // 5. KIỂM TRA ĐỊNH DẠNG ẢNH
+        // ========================================
+
         private static bool IsValidImage(
-            byte[] header, int count, string extension)
+            byte[] header,
+            int count,
+            string extension)
         {
             return extension switch
             {
@@ -123,40 +203,69 @@ namespace RealEstate.Services
             };
         }
 
-        public void DeleteCategoryImage(string? imagePath)
+        // ========================================
+        // 6. XÓA ẢNH AN TOÀN
+        // ========================================
+
+        private void DeleteImage(
+            string? imagePath,
+            string uploadPath)
         {
             if (string.IsNullOrWhiteSpace(imagePath))
                 return;
 
+            // Chỉ xóa ảnh trong đúng thư mục upload
             if (!imagePath.StartsWith(
-                UploadPath, StringComparison.Ordinal))
+                uploadPath,
+                StringComparison.Ordinal))
                 return;
 
-            string fileName = Path.GetFileName(imagePath);
+            string fileName =
+                Path.GetFileName(imagePath);
 
-            if (imagePath != UploadPath + fileName)
+            // Ngăn truy cập đường dẫn ngoài thư mục
+            if (imagePath != uploadPath + fileName)
                 return;
 
-            string extension = Path.GetExtension(fileName);
+            string extension =
+                Path.GetExtension(fileName);
 
             if (!AllowedExtensions.Contains(extension))
                 return;
 
+            // Chỉ xóa file do hệ thống tạo
             if (!Guid.TryParseExact(
                 Path.GetFileNameWithoutExtension(fileName),
-                "N", out _))
+                "N",
+                out _))
                 return;
 
-            string filePath = Path.Combine(
-                _environment.WebRootPath,
-                "uploads",
-                "categories",
-                fileName);
+            string folder =
+                GetPhysicalFolder(uploadPath);
+
+            string filePath =
+                Path.Combine(folder, fileName);
 
             if (File.Exists(filePath))
             {
                 File.Delete(filePath);
             }
+        }
+
+        // ========================================
+        // 7. CHUYỂN URL THÀNH ĐƯỜNG DẪN VẬT LÝ
+        // ========================================
+
+        private string GetPhysicalFolder(
+            string uploadPath)
+        {
+            string relativePath = uploadPath
+                .Trim('/')
+                .Replace('/', Path.DirectorySeparatorChar);
+
+            return Path.Combine(
+                _environment.WebRootPath,
+                relativePath);
         }
     }
 }
